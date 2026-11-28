@@ -64,7 +64,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/ferdowsi-shahnameh">github.com/hamedyaghoobian/ferdowsi-shahnameh</a> است (MIT): <code>tools/fetch.py</code> متن را می‌گیرد، <code>tools/lexicon.py</code> واژه‌نامه را می‌سازد، <code>tools/candidates.py</code> ریخت‌ها را پیش می‌کشد، <code>data/decisions.tsv</code> هر تصمیم را با دلیلش دارد، و <code>tools/shape.py</code> واژه‌ها را جای می‌دهد و مرگ‌ها را می‌یابد. داده‌ای که اثر بر آن می‌گردد، هر سطر با واژه‌های عربی‌اش و جای آن‌ها، در <a href="../data/text.json"><code>data/text.json</code></a> است. اصلاح یک تصمیم تغییری یک‌سطری در <code>decisions.tsv</code> است.</p>`,
+      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/ferdowsi-shahnameh">github.com/hamedyaghoobian/ferdowsi-shahnameh</a> است (MIT): <code>tools/fetch.py</code> متن را می‌گیرد، <code>tools/lexicon.py</code> واژه‌نامه را می‌سازد، <code>tools/candidates.py</code> ریخت‌ها را پیش می‌کشد، <code>data/decisions.tsv</code> هر تصمیم را با دلیلش دارد، و <code>tools/shape.py</code> واژه‌ها را جای می‌دهد و مرگ‌ها را می‌یابد. داده‌ای که اثر بر آن می‌گردد، هر سطر با واژه‌های عربی‌اش و جای آن‌ها، در <a href="../data/text.json"><code>data/text.json</code></a> است. اصلاح یک تصمیم تغییری یک‌سطری در <code>decisions.tsv</code> است. <code>notes/figures.py</code> هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">

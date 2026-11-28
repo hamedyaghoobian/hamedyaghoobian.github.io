@@ -68,7 +68,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/what-the-animals-know">github.com/hamedyaghoobian/what-the-animals-know</a> است (MIT): <code>tools/fetch.py</code> و <code>tools/corpus.py</code> متن‌ها را می‌سازند، <code>data/animals.tsv</code> فهرست واژه‌هاست، <code>tools/mentions.py</code> موردها را می‌یابد، <code>data/scheme.md</code> طرحی است که مدل خواند، <code>tools/annotate.py</code> موردها را می‌فرستد، و <code>data/hand-check.tsv</code> و <code>data/corrections.json</code> وارسی و اصلاح‌ها را نگه می‌دارند. <a href="../atlas/">اطلس</a> هر جانور را با بیت یا عبارتش و داوری درباره‌اش می‌آورد.</p>`,
+      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/what-the-animals-know">github.com/hamedyaghoobian/what-the-animals-know</a> است (MIT): <code>tools/fetch.py</code> و <code>tools/corpus.py</code> متن‌ها را می‌سازند، <code>data/animals.tsv</code> فهرست واژه‌هاست، <code>tools/mentions.py</code> موردها را می‌یابد، <code>data/scheme.md</code> طرحی است که مدل خواند، <code>tools/annotate.py</code> موردها را می‌فرستد، و <code>data/hand-check.tsv</code> و <code>data/corrections.json</code> وارسی و اصلاح‌ها را نگه می‌دارند. <a href="../atlas/">اطلس</a> هر جانور را با بیت یا عبارتش و داوری درباره‌اش می‌آورد. <code>notes/figures.py</code> هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">

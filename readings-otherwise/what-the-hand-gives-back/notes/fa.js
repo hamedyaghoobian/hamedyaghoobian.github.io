@@ -75,7 +75,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>موتور و متن در <a href="https://github.com/hamedyaghoobian/dastkhat">github.com/hamedyaghoobian/dastkhat</a> است (MIT): <code>tools/fetch-ganjoor.mjs</code> نامه‌ها را می‌گیرد، <code>tools/skeletonize.mjs</code> نویسه‌ها را باریک می‌کند، <code>tools/check-coverage.mjs</code> وارسی می‌کند که هر واژه خطی داشته باشد، <code>app/src/engine/</code> شکل‌دهنده، دست‌ها، حرکت‌شناسی و مرکب را دارد، و <code>content/letters.json</code> ۱۲۳ نامه را با مشخصاتشان. موتور زنده، نامه‌ها و اسکلت‌ها همراه اثر در پوشهٔ <code>data/</code> آن ارائه می‌شوند.</p>`,
+      <p>موتور و متن در <a href="https://github.com/hamedyaghoobian/dastkhat">github.com/hamedyaghoobian/dastkhat</a> است (MIT): <code>tools/fetch-ganjoor.mjs</code> نامه‌ها را می‌گیرد، <code>tools/skeletonize.mjs</code> نویسه‌ها را باریک می‌کند، <code>tools/check-coverage.mjs</code> وارسی می‌کند که هر واژه خطی داشته باشد، <code>app/src/engine/</code> شکل‌دهنده، دست‌ها، حرکت‌شناسی و مرکب را دارد، و <code>content/letters.json</code> ۱۲۳ نامه را با مشخصاتشان. موتور زنده، نامه‌ها و اسکلت‌ها همراه اثر در پوشهٔ <code>data/</code> آن ارائه می‌شوند. پوشهٔ <code>notes-figures/</code> در همین مخزن موتورِ منتشرشده را بر همهٔ نامه‌ها اجرا می‌کند و هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">

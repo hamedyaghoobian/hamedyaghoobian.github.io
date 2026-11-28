@@ -73,7 +73,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/attar-conference-of-birds">github.com/hamedyaghoobian/attar-conference-of-birds</a> است (MIT): <code>data/manteq-ganjoor.json</code> و <code>data/fitzgerald.json</code> متن‌ها را دارند، <code>tools/fitzgerald.py</code> متن انگلیسی را تجزیه می‌کند، و <code>tools/extract.py</code> هر سطر را شکل می‌دهد، نقطه‌ها را می‌یابد و دسته‌بندی می‌کند، سنجش حرفی را اجرا می‌کند و داده را می‌نویسد. داده‌ای که اثر بر آن می‌گردد در سایت در <code>data/naskh/</code>، <code>data/nastaliq/</code> و <code>data/english/</code> است: نقطه‌ها به صورت مختصات فشرده با پرچمی برای لایه‌شان، متن هر سطر، و قلم‌ها.</p>`,
+      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/attar-conference-of-birds">github.com/hamedyaghoobian/attar-conference-of-birds</a> است (MIT): <code>data/manteq-ganjoor.json</code> و <code>data/fitzgerald.json</code> متن‌ها را دارند، <code>tools/fitzgerald.py</code> متن انگلیسی را تجزیه می‌کند، و <code>tools/extract.py</code> هر سطر را شکل می‌دهد، نقطه‌ها را می‌یابد و دسته‌بندی می‌کند، سنجش حرفی را اجرا می‌کند و داده را می‌نویسد. داده‌ای که اثر بر آن می‌گردد در سایت در <code>data/naskh/</code>، <code>data/nastaliq/</code> و <code>data/english/</code> است: نقطه‌ها به صورت مختصات فشرده با پرچمی برای لایه‌شان، متن هر سطر، و قلم‌ها. <code>notes/figures.py</code> هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">
