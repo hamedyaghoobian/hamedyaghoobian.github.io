@@ -35,7 +35,7 @@ permalink: /readings-otherwise/
         <dt>loudest</dt><dd>the covenant before creation, 7:172, <bdi lang="ar">أَلَسْتُ بِرَبِّكُمْ</bdi>, heard 65 times</dd>
       </dl>
       <p class="ro-note">Rumi was a preacher before he was a poet, and the Quran runs all through the <em>Divan-e Shams</em>, <bdi lang="fa">دیوان شمس</bdi>. Here are the 806 couplets found to quote, paraphrase or allude to an ayah, each a thread from the Quran above to the Divan below. Most of the Quran is never heard: 284 ayahs are, 168 of them once. The ones heard again and again are the stories: the souls answering <em>yes</em> before creation, Moses asking to see God, the women who cut their hands at the sight of Joseph. The citations are Saber Soleymani's; a blind review confirmed 792 of 809, and two models reading the other 17 again settled 11 of them.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-rumi-recited/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-rumi-recited/atlas/' | relative_url }}">The atlas</a> <a href="https://ganjoor.net/moulavi/shams">Read the Divan on Ganjoor</a> <a href="https://github.com/noghte/shams-quran-link">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-rumi-recited/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-rumi-recited/atlas/' | relative_url }}">The atlas</a> <a href="{{ '/readings-otherwise/what-rumi-recited/notes/' | relative_url }}">Notes on method</a> <a href="https://ganjoor.net/moulavi/shams">Read the Divan on Ganjoor</a> <a href="https://github.com/noghte/shams-quran-link">Code</a></p>
     </div>
   </li>
 
@@ -53,8 +53,8 @@ permalink: /readings-otherwise/
         <dt>left</dt><dd>every ghazal on Ganjoor, from Rudaki to the twentieth century, each flashing on its own beat</dd>
         <dt>in step</dt><dd>1,989 ghazals that answer an earlier poet's, flashing with what they answer</dd>
       </dl>
-      <p class="ro-note">For a thousand years Persian poets wrote ghazals to one another, taking up an earlier ghazal's metre, rhyme and opening words: <bdi lang="fa">استقبال</bdi>, going out to meet it. Here every ghazal on Ganjoor is a firefly, and an answer falls into step with what it answers and flashes with it, centuries apart. Sharing a metre and rhyme is mostly chance; sharing the opening is not. The field falls into step slowly, from 4 answers in 1,886 ghazals in the 1100s to one in fifteen in the 1900s, and never all the way. Hafez is answered most for what he wrote: more than one ghazal in four.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-poets-answered/' | relative_url }}">See it</a> <a href="https://ganjoor.net">Read the ghazals on Ganjoor</a> <a href="https://github.com/hamedyaghoobian/ghazal-answers">Code</a></p>
+      <p class="ro-note">For a thousand years Persian poets wrote ghazals to one another, taking up an earlier ghazal's metre, rhyme and opening words: <bdi lang="fa">استقبال</bdi>, going out to meet it. Here every ghazal on Ganjoor is a firefly, and an answer falls into step with what it answers and flashes with it, centuries apart. Sharing a metre and rhyme is mostly chance; sharing the opening is not. The field falls into step slowly, from 4 answers in 1,886 ghazals in the 1100s to one in fifteen in the 1900s, and never all the way. Hafez is answered most for what he wrote: more than one ghazal in five.</p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-poets-answered/' | relative_url }}">See it</a> <a href="https://ganjoor.net">Read the ghazals on Ganjoor</a> <a href="{{ '/readings-otherwise/what-the-poets-answered/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/ghazal-answers">Code</a></p>
     </div>
   </li>
 
@@ -176,4 +176,4 @@ permalink: /readings-otherwise/
 
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}?v=1">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}?v=2"></script>
-<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=8"></script>
+<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=9"></script>

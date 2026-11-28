@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · What Rumi Recited · Readings, Otherwise</title>
+<meta name="description" content="How What Rumi Recited finds the Quranic citations in the Divan-e Shams: screening, retrieval, model review, a blind second review and a second reading, findings and limits.">
+<script>
+  (function () {
+    var s; try { s = localStorage.getItem("theme"); } catch (e) {}
+    var m = (s === "light" || s === "dark") ? s : "system";
+    var d = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+  })();
+  window.FP = window.FP || { _q: [], add: function (k) { this._q.push(k); } };
+  try { var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ro-lang"); if (l === "fa") document.documentElement.setAttribute("data-lang", "fa"); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/main.css?v=fp6">
+<link rel="stylesheet" href="../../notes.css?v=1">
+<link rel="stylesheet" href="../../lang.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=key3">
+<script src="/assets/js/faceplate.js?v=fp6" defer></script>
+</head>
+<body class="fp fp-depth-2 fp-sec-6 ro-notes">
+<a class="fp-skip" href="#content" data-t="skip-content">skip to content</a>
+
+<header class="fp-plate ro-plate" role="banner">
+  <div class="fp-plate__row">
+    <nav class="fp-strip" aria-label="Sections">
+      <a class="fp-key" href="/" data-key="0"><span class="fp-key__n">0</span><span class="fp-key__t">home</span></a>
+      <a class="fp-key" href="/pedagogy/" data-key="1"><span class="fp-key__n">1</span><span class="fp-key__t">teaching</span></a>
+      <a class="fp-key" href="/student-research/" data-key="2"><span class="fp-key__n">2</span><span class="fp-key__t">research</span></a>
+      <a class="fp-key" href="/publications/" data-key="3"><span class="fp-key__n">3</span><span class="fp-key__t">publications</span></a>
+      <a class="fp-key" href="/news/" data-key="4"><span class="fp-key__n">4</span><span class="fp-key__t">news</span></a>
+      <a class="fp-key" href="/tools/" data-key="5"><span class="fp-key__n">5</span><span class="fp-key__t">tools</span></a>
+      <a class="fp-key is-down" href="/readings-otherwise/" data-key="6" aria-current="true"><span class="fp-key__n">6</span><span class="fp-key__t">readings</span></a>
+      <a class="fp-key" href="/poems/" data-key="7"><span class="fp-key__n">7</span><span class="fp-key__t">poems</span></a>
+    </nav>
+    <div class="fp-knob" role="group" aria-label="Theme">
+      <span class="fp-knob__marks">
+        <button type="button" data-theme-set="light" title="Light">L</button>
+        <button type="button" data-theme-set="dark" title="Dark">D</button>
+        <button type="button" data-theme-set="system" title="Auto: follow the system">A</button>
+      </span>
+      <button type="button" class="fp-knob__dial" aria-label="Turn the theme knob (\)" title="Theme · \"></button>
+    </div>
+  </div>
+  <div class="fp-crumb">
+    <p class="fp-crumb__path">
+      <a href="/" data-t="crumb-home">hamed yaghoobian</a><span class="fp-crumb__sep">/</span><a href="../../" data-t="crumb-readings"><span class="fp-crumb__n">06</span> readings</a><span class="fp-crumb__sep">/</span><a href="../" data-t="crumb-piece"><span class="fp-crumb__n">08</span> what rumi recited</a><span class="fp-crumb__sep">/</span><span class="fp-crumb__here" aria-current="page" data-t="crumb-here">notes</span>
+    </p>
+    <p class="fp-crumb__keys">
+      <a class="fp-crumb__up" rel="up" href="../" data-t="up"><span class="fp-k">esc</span>up</a>
+      <button type="button" class="fp-crumb__help" data-fp-help data-t="keys"><span class="fp-k">i</span>keys</button>
+    </p>
+  </div>
+</header>
+
+<main class="fp-main nt-main" id="content">
+  <header class="ro-head">
+    <p class="ro-head__n" data-t="head-n">06.8 · No. 8 · notes</p>
+    <h1 data-t="h1">The Quran, cited</h1>
+    <div class="ro-head__lines">
+      <p class="meta" data-t="head-meta">Notes on <a href="../">What Rumi Recited</a>: how the citations were found and checked, what they show and what they cannot</p>
+      <p class="meta" data-t="head-meta2">Hamed Yaghoobian and Saber Soleymani · 2026</p>
+    </div>
+  </header>
+
+  <article class="nt-text">
+    <section data-t="s-abstract">
+      <h2>abstract</h2>
+      <p class="nt-abstract">Rumi's <em>Divan-e Shams</em> draws constantly on the Quran, through quotation, paraphrase and allusion. A pipeline built by Saber Soleymani screened its couplets, retrieved candidate ayahs and had a language model verify each link against the text; 806 couplets in 608 poems survive, citing 284 ayahs from 94 surahs. A blind review by a second model confirmed 792 of the first 809 links, and a second, non-blind reading by two further models settled 11 of the remaining 17. The citations are steep: ten ayahs carry a third of all links, and the most cited, the covenant of 7:172, is recalled in 65 couplets. Meccan and Medinan ayahs are cited in almost exactly their share of the Quran. The pipeline's recall is unknown, and no link has yet been checked by a human scholar.</p>
+    </section>
+
+    <section data-t="s-question">
+      <h2>the question</h2>
+      <p>Readers of Rumi have always known that the Quran runs through his poetry; the commentaries mark it couplet by couplet. What a commentary cannot easily give is the shape of the whole: which ayahs Rumi returns to, how often, in what kind of poem, and whether his Quran is the Quran's own proportion of Meccan and Medinan, narrative and law. The aim here is a citation index at the scale of the Divan, built so that each link can be read and checked, and a picture of its shape.</p>
+    </section>
+
+    <section data-t="s-corpus">
+      <h2>corpus</h2>
+      <p>The Divan-e Shams as Ganjoor gives it: 3,229 ghazals (about 34,600 couplets), 44 strophic poems (<span lang="fa">ترجیعات</span>, about 1,670 couplets) and 1,995 quatrains (about 3,990 couplets), in Ganjoor's order, which follows the rhyme letter, not the order of composition. The couplets came with AI-written meanings from a pinned revision of the <code>armanj/ganjoor-commentary</code> dataset. The Quran is the Uthmani text of Tanzil as served by alquran.cloud, with the Basmala that the edition prefixes to ayah 1 of surahs 2–114 removed, and Mohammad-Mahdi Fooladvand's Persian translation.</p>
+    </section>
+
+    <section data-t="s-pipeline">
+      <h2>how the citations were found</h2>
+      <ol>
+        <li><b>Screening.</b> A couplet became a candidate if its AI-written meaning matched Persian keywords for quotation and allusion (62 couplets), or if Jev, a classification model, judged that it contained a distinctive quotation, image or event traceable to a particular ayah (3,721). 3,783 Shams couplets became candidates.</li>
+        <li><b>Retrieval.</b> For each candidate, ayahs were shortlisted by Arabic quotation search, Persian lexical search over the translation, and multilingual embeddings (<code>text-embedding-3-large</code>).</li>
+        <li><b>Review.</b> GPT-5.4, in two batch stages, proposed an ayah (it could go outside the shortlist), and a separate verification required a supporting span in the couplet itself and checked the ayah against the edition text, the translation and competing passages. 865 links were supported.</li>
+        <li><b>Reconciliation.</b> Against a clean checkout of Ganjoor's data, a link was kept only if the poem, its URL, its ordered hemistichs and its AI-written meaning all matched exactly; 56 were dropped this way, leaving 809.</li>
+      </ol>
+    </section>
+
+    <section data-t="s-checks">
+      <h2>how they were checked</h2>
+      <table class="nt-table">
+        <thead><tr><th>check</th><th>what it does</th><th>result</th></tr></thead>
+        <tbody>
+          <tr><td>deterministic audit</td><td>each link's Arabic, translation, surah and ayah against the editions; each couplet against the Ganjoor snapshot</td><td>809 / 809 match; found the Basmala defect (59 quotations), fixed</td></tr>
+          <tr><td>blind review</td><td>Claude Opus 5.5 sees each couplet in its poem with the cited ayah shuffled among its neighbours and lexical look-alikes, and picks what the couplet draws on</td><td>792 / 809 picked the cited ayah and only it; one wrong reference found and corrected (41:35 → 28:80)</td></tr>
+          <tr><td>calibration</td><td>the same blind task on 50 known negatives: 20 real links with the true ayah removed, 30 couplets the pipeline had rejected</td><td>no decoy picked with confidence when the true ayah was missing; 7 of 30 rejected couplets picked, each a defensible borderline</td></tr>
+          <tr><td>second reading</td><td>the 17 unconfirmed links, read again by Claude Opus 5.5 and Claude Sonnet 5.5 independently, with the whole poem and every ayah in question</td><td>both agree on 11: keep 6, drop 3, add a second ayah to 2; 6 disputed, left for a human</td></tr>
+          <tr><td>patch verification</td><td>every edit to Ganjoor's data is an append to one commentary field, and every quotation matches its edition</td><td>806 / 806</td></tr>
+        </tbody>
+      </table>
+      <p>The themes, figures, relation types and glosses shown in the piece were written by Claude Opus 5.5 under a closed vocabulary of 18 themes and 28 figures, and fact-checked by the same model in a separate pass; they are interpretation, and marked as AI wherever they appear.</p>
+    </section>
+
+    <section>
+      <h2 data-t="f-h2">findings</h2>
+      <h3 data-t="f-h30">a steep Quran</h3>
+      <figure class="nt-fig"><svg viewBox="0 0 640 190" role="img" aria-label="Cited couplets per surah, in the order of the Quran" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><line x1="36" x2="636" y1="160.0" y2="160.0" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="31" y="164.0" text-anchor="end" class="f-soft">0</text><line x1="36" x2="636" y1="101.7" y2="101.7" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="31" y="105.7" text-anchor="end" class="f-soft">50</text><line x1="36" x2="636" y1="43.5" y2="43.5" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="31" y="47.5" text-anchor="end" class="f-soft">100</text><rect x="36.4" y="150.7" width="4.45" height="9.3" class="f-mark"/><text x="38.6" y="176" text-anchor="middle" class="f-soft">1</text><rect x="41.6" y="97.1" width="4.45" height="62.9" class="f-mark"/><text x="43.9" y="176" text-anchor="middle" class="f-soft">2</text><rect x="46.9" y="151.8" width="4.45" height="8.2" class="f-mark"/><rect x="52.1" y="154.2" width="4.45" height="5.8" class="f-mark"/><rect x="57.4" y="154.2" width="4.45" height="5.8" class="f-mark"/><rect x="62.6" y="148.3" width="4.45" height="11.7" class="f-mark"/><rect x="67.9" y="12.0" width="4.45" height="148.0" class="f-mark"/><text x="70.1" y="176" text-anchor="middle" class="f-soft">7</text><rect x="73.1" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="78.4" y="121.5" width="4.45" height="38.5" class="f-mark"/><rect x="83.6" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="88.9" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="94.1" y="84.3" width="4.45" height="75.7" class="f-mark"/><text x="96.3" y="176" text-anchor="middle" class="f-soft">12</text><rect x="99.3" y="154.2" width="4.45" height="5.8" class="f-mark"/><rect x="104.6" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="109.8" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="115.1" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="120.3" y="142.5" width="4.45" height="17.5" class="f-mark"/><rect x="125.6" y="146.0" width="4.45" height="14.0" class="f-mark"/><rect x="130.8" y="144.9" width="4.45" height="15.1" class="f-mark"/><rect x="136.1" y="135.5" width="4.45" height="24.5" class="f-mark"/><rect x="141.3" y="126.2" width="4.45" height="33.8" class="f-mark"/><rect x="146.6" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="151.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="157.0" y="128.5" width="4.45" height="31.5" class="f-mark"/><text x="159.3" y="176" text-anchor="middle" class="f-soft">24</text><rect x="162.3" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="167.5" y="154.2" width="4.45" height="5.8" class="f-mark"/><rect x="172.8" y="136.7" width="4.45" height="23.3" class="f-mark"/><rect x="178.0" y="132.0" width="4.45" height="28.0" class="f-mark"/><rect x="183.3" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="188.5" y="162" width="4.45" height="2" class="f-soft"/><rect x="193.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="199.0" y="162" width="4.45" height="2" class="f-soft"/><rect x="204.3" y="149.5" width="4.45" height="10.5" class="f-mark"/><rect x="209.5" y="140.2" width="4.45" height="19.8" class="f-mark"/><rect x="214.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="220.0" y="147.2" width="4.45" height="12.8" class="f-mark"/><rect x="225.2" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="230.5" y="150.7" width="4.45" height="9.3" class="f-mark"/><rect x="235.7" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="241.0" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="246.2" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="251.5" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="256.7" y="162" width="4.45" height="2" class="f-soft"/><rect x="262.0" y="146.0" width="4.45" height="14.0" class="f-mark"/><rect x="267.2" y="162" width="4.45" height="2" class="f-soft"/><rect x="272.5" y="162" width="4.45" height="2" class="f-soft"/><rect x="277.7" y="146.0" width="4.45" height="14.0" class="f-mark"/><rect x="282.9" y="149.5" width="4.45" height="10.5" class="f-mark"/><rect x="288.2" y="162" width="4.45" height="2" class="f-soft"/><rect x="293.4" y="147.2" width="4.45" height="12.8" class="f-mark"/><text x="295.7" y="176" text-anchor="middle" class="f-soft">50</text><rect x="298.7" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="303.9" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="309.2" y="142.5" width="4.45" height="17.5" class="f-mark"/><rect x="314.4" y="142.5" width="4.45" height="17.5" class="f-mark"/><rect x="319.7" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="324.9" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="330.2" y="144.9" width="4.45" height="15.1" class="f-mark"/><rect x="335.4" y="162" width="4.45" height="2" class="f-soft"/><rect x="340.6" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="345.9" y="162" width="4.45" height="2" class="f-soft"/><rect x="351.1" y="162" width="4.45" height="2" class="f-soft"/><rect x="356.4" y="162" width="4.45" height="2" class="f-soft"/><rect x="361.6" y="162" width="4.45" height="2" class="f-soft"/><rect x="366.9" y="162" width="4.45" height="2" class="f-soft"/><rect x="372.1" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="377.4" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="382.6" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="387.9" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="393.1" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="398.3" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="403.6" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="408.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="414.1" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="419.3" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="424.6" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="429.8" y="136.7" width="4.45" height="23.3" class="f-mark"/><rect x="435.1" y="162" width="4.45" height="2" class="f-soft"/><rect x="440.3" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="445.6" y="162" width="4.45" height="2" class="f-soft"/><rect x="450.8" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="456.0" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="461.3" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="466.5" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="471.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="477.0" y="156.5" width="4.45" height="3.5" class="f-mark"/><rect x="482.3" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="487.5" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="492.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="498.0" y="148.3" width="4.45" height="11.7" class="f-mark"/><rect x="503.3" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="508.5" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="513.8" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="519.0" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="524.2" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="529.5" y="154.2" width="4.45" height="5.8" class="f-mark"/><rect x="534.7" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="540.0" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="545.2" y="162" width="4.45" height="2" class="f-soft"/><rect x="550.5" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="555.7" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="561.0" y="162" width="4.45" height="2" class="f-soft"/><rect x="566.2" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="571.5" y="157.7" width="4.45" height="2.3" class="f-mark"/><rect x="576.7" y="162" width="4.45" height="2" class="f-soft"/><rect x="581.9" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="587.2" y="162" width="4.45" height="2" class="f-soft"/><rect x="592.4" y="162" width="4.45" height="2" class="f-soft"/><rect x="597.7" y="155.3" width="4.45" height="4.7" class="f-mark"/><rect x="602.9" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="608.2" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="613.4" y="153.0" width="4.45" height="7.0" class="f-mark"/><rect x="618.7" y="150.7" width="4.45" height="9.3" class="f-mark"/><rect x="623.9" y="158.8" width="4.45" height="1.2" class="f-mark"/><rect x="629.2" y="162" width="4.45" height="2" class="f-soft"/><text x="631.4" y="176" text-anchor="middle" class="f-soft">114</text><text x="636" y="186" text-anchor="end" class="f-soft">surah, in the order of the book</text></svg><figcaption data-t="f-cap1">Figure 1. Cited couplets per surah, in the order of the book. Twenty surahs are never cited.</figcaption></figure>
+      <p data-t="f-p1">The 808 links (806 couplets, two of which recall two ayahs) fall on 284 ayahs, from 94 of the 114 surahs; 168 of those ayahs are recalled only once. Surah 7, al-Aʿrāf, carries 127 links, Yusuf 65 and al-Baqara 54. Ten ayahs carry a third of all the links.</p>
+      <figure class="nt-fig"><svg viewBox="0 0 640 272" role="img" aria-label="The twelve ayahs recalled most often" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><text x="56" y="17" text-anchor="end">7:172</text><rect x="64" y="7" width="286.0" height="13" class="f-mark"/><text x="356.0" y="17">65</text><text x="636" y="17" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Primordial covenant: Am I not your Lord</text><text x="56" y="39" text-anchor="end">7:143</text><rect x="64" y="29" width="220.0" height="13" class="f-mark"/><text x="290.0" y="39">50</text><text x="636" y="39" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Mountain shattered by God's self-disclosure</text><text x="56" y="61" text-anchor="end">12:31</text><rect x="64" y="51" width="136.4" height="13" class="f-mark"/><text x="206.4" y="61">31</text><text x="636" y="61" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Women cut their hands at Joseph's beauty</text><text x="56" y="83" text-anchor="end">9:40</text><rect x="64" y="73" width="114.4" height="13" class="f-mark"/><text x="184.4" y="83">26</text><text x="636" y="83" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Prophet in the cave: God is with us</text><text x="56" y="105" text-anchor="end">24:35</text><rect x="64" y="95" width="110.0" height="13" class="f-mark"/><text x="180.0" y="105">25</text><text x="636" y="105" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">God the light of heavens and earth</text><text x="56" y="127" text-anchor="end">21:69</text><rect x="64" y="117" width="96.8" height="13" class="f-mark"/><text x="166.8" y="127">22</text><text x="636" y="127" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Fire made cool and safe</text><text x="56" y="149" text-anchor="end">2:102</text><rect x="64" y="139" width="52.8" height="13" class="f-mark"/><text x="122.8" y="149">12</text><text x="636" y="149" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Harut and Marut and sorcery in Babylon</text><text x="56" y="171" text-anchor="end">54:1</text><rect x="64" y="161" width="52.8" height="13" class="f-mark"/><text x="122.8" y="171">12</text><text x="636" y="171" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Hour drawing near, moon split</text><text x="56" y="193" text-anchor="end">17:1</text><rect x="64" y="183" width="48.4" height="13" class="f-mark"/><text x="118.4" y="193">11</text><text x="636" y="193" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">The Night Journey to the Farthest Mosque</text><text x="56" y="215" text-anchor="end">34:10</text><rect x="64" y="205" width="48.4" height="13" class="f-mark"/><text x="118.4" y="215">11</text><text x="636" y="215" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Mountains and birds hymn with David</text><text x="56" y="237" text-anchor="end">47:15</text><rect x="64" y="227" width="48.4" height="13" class="f-mark"/><text x="118.4" y="237">11</text><text x="636" y="237" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Rivers of water, milk, wine, honey</text><text x="56" y="259" text-anchor="end">76:21</text><rect x="64" y="249" width="48.4" height="13" class="f-mark"/><text x="118.4" y="259">11</text><text x="636" y="259" text-anchor="end" class="f-soft" font-family="Libre Franklin, sans-serif">Lord gives them pure drink</text></svg><figcaption data-t="f-cap2">Figure 2. The twelve ayahs recalled most often. The short descriptions are the AI-written topics.</figcaption></figure>
+      <p data-t="f-p2">The ayahs Rumi returns to are scenes, not rulings: the covenant before creation, when the unborn souls answer <span lang="ar">بَلَىٰ</span> (7:172, 65 couplets); Moses asking to see God and the mountain levelled (7:143, 50); the women who cut their hands at Joseph (12:31, 31); the two in the cave (9:40, 26); the verse of light (24:35, 25); the fire made cool for Abraham (21:69, 22). By the annotation, the figures most present are Muhammad (92 links), Moses (88), Adam (72), Joseph (58) and Abraham (41).</p>
+      <h3 data-t="f-h31">no preference between Mecca and Medina</h3>
+      <p data-t="f-p3">74.0% of the Quran's ayahs belong to Meccan surahs; 73.6% of the ayahs cited here do, and 73.5% of the links. Whatever draws Rumi to an ayah, it is not the period of revelation as such: the stories that recur come from both.</p>
+      <h3 data-t="f-h32">by kind of poem</h3>
+      <table class="nt-table nt-num" data-t="f-table">
+        <thead><tr><th>part of the Divan</th><th>poems</th><th>with a citation</th><th>couplets</th><th>links per 1,000 couplets</th></tr></thead>
+        <tbody>
+          <tr><td>ghazals</td><td>3,229</td><td>560 (17.3%)</td><td>≈ 34,660</td><td>21.7</td></tr>
+          <tr><td>strophic poems</td><td>44</td><td>23 (52.3%)</td><td>≈ 1,670</td><td>19.1</td></tr>
+          <tr><td>quatrains</td><td>1,995</td><td>25 (1.3%)</td><td>≈ 3,990</td><td>6.3</td></tr>
+        </tbody>
+      </table>
+      <p data-t="f-p4">Half the strophic poems cite the Quran against a sixth of the ghazals, but they are long: per couplet the two are alike. The quatrains cite a third as often. 479 of the 608 poems cite a single ayah once; 118 recall two ayahs or more. One ghazal, 1872, ends each of its eleven couplets on the same command, <span lang="fa">رو کم ترکوا برخوان</span>, go and recite 44:25.</p>
+    </section>
+
+    <section data-t="s-limits">
+      <h2>limits</h2>
+      <ul>
+        <li><b>Recall is unknown.</b> A couplet was only considered if its AI-written meaning or Jev's screen flagged it. Allusions that neither noticed are absent, and so are couplets without a meaning in the source dataset. The counts are a lower bound, and their shape may partly reflect what the screens notice: quotations and named stories more than diffuse echoes.</li>
+        <li><b>Machine judgement throughout.</b> Every link was proposed and verified by language models, and the checks are by other models. The blind review and its calibration show that the links hold up against a reviewer who cannot see the answer; they are not a human philologist's verdict. Six links remain disputed between two models.</li>
+        <li><b>One reviewer family.</b> The blind review, the second reading and the annotations are by Claude models. Their agreement is not independence.</li>
+        <li><b>What a link means.</b> The line between paraphrase and allusion is interpretive; the relation labels disagree with the blind reviewer's in 62 links, left as they are. A couplet recalling a story told across several ayahs is linked to the one whose words or moment it takes up; seven such cases were noted and two now carry both ayahs.</li>
+        <li><b>The editions.</b> The counts describe Ganjoor's text of the Divan and the Uthmani text as served by alquran.cloud; Fooladvand's translation is used as published.</li>
+      </ul>
+    </section>
+
+    <section data-t="s-data">
+      <h2>data and code</h2>
+      <p>The pipeline, every decision and the reviews are at <a href="https://github.com/noghte/shams-quran-link">github.com/noghte/shams-quran-link</a>: <code>pilot-output/citations/shams/</code> holds the reviewed decisions, the 806 citations, the patch for Ganjoor and its verification, and <code>enrichment/review/REVIEW.md</code> the full accuracy review and the second reading. The figures here are computed from the piece's own data file, <a href="../data/field.json">data/field.json</a>. Every link can be read in <a href="../">the piece</a> and in <a href="../atlas/">the atlas</a>.</p>
+    </section>
+
+    <section data-t="s-refs">
+      <h2>references</h2>
+      <ul class="nt-refs">
+        <li>Ganjoor. <a href="https://ganjoor.net/moulavi/shams">ganjoor.net/moulavi/shams</a>, the Divan-e Shams, and its open data.</li>
+        <li><code>armanj/ganjoor-commentary</code>, the AI-written couplet meanings the screening read.</li>
+        <li>Tanzil, <a href="https://tanzil.net">tanzil.net</a>, the Uthmani text; served by <a href="https://alquran.cloud">alquran.cloud</a>.</li>
+        <li>Fooladvand, Mohammad-Mahdi, trans. <i>Qurʾān-e Majid</i>, Persian translation (edition <code>fa.fooladvand</code>).</li>
+      </ul>
+    </section>
+
+    <section data-t="s-cite">
+      <h2>how to cite</h2>
+      <p>Yaghoobian, Hamed, and Saber Soleymani. 2026. “What Rumi Recited.” <i>Readings, Otherwise</i>, no. 8. <a href="https://hamedyaghoobian.com/readings-otherwise/what-rumi-recited/">https://hamedyaghoobian.com/readings-otherwise/what-rumi-recited/</a>. These notes were written with Claude, a language model, from numbers computed from the data above.</p>
+    </section>
+  </article>
+</main>
+</main>
+
+<nav class="fp-thumb" aria-label="Move" data-ta="thumb-a">
+  <a href="../" rel="up" data-t="thumb-up-piece">up · what rumi recited</a>
+</nav>
+
+<div class="fp-help" id="fp-help" role="dialog" aria-modal="true" aria-labelledby="fp-help-t" hidden>
+  <div class="fp-help__box">
+    <div class="fp-help__head"><h2 id="fp-help-t" data-t="help-title">keys on this page</h2><button type="button" data-fp-help-close aria-label="Close"><span class="fp-k">esc</span></button></div>
+    <div class="fp-help__body"></div>
+    <p class="fp-help__note" data-t="help-note">Keys never fire while you type.</p>
+  </div>
+</div>
+
+<script src="../../lang.js?v=2"></script>
+<script src="fa.js?v=1"></script>
+<script src="../../piece.js?v=7"></script>
+</body>
+</html>

@@ -52,3 +52,39 @@ html[data-lang="fa"] .ro-poets :is(.clock, .ro-panel .where, .link .how) { font-
 .ro-poets .ro-frame.max { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; height: 100dvh; min-width: 0; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; }
 html.ro-maxed, html.ro-maxed body { overflow: hidden; }
 .ro-poets .ro-cap#speed span { font: 500 .7rem/1 var(--mono); }
+
+/* the answers, as a list (list.js): on the page, in the page's inks */
+.pa-list { margin-top: 2.6rem; }
+.pa-list h2 { margin: 0 0 .4rem; padding-top: 8px; border-top: var(--stroke) solid var(--ink); font: 800 1.3rem/1.1 var(--sans); letter-spacing: -.02em; text-transform: lowercase; }
+.pa-lede { max-width: var(--measure); margin: 0 0 1rem; font-size: .98rem; }
+.pa-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: .4rem 0 .6rem; font: 400 .72rem/1.6 var(--mono); color: var(--ink-soft); }
+.pa-filters select, .pa-filters input[type=search] { font: inherit; color: var(--ink); background: var(--paper); border: var(--hair) solid var(--rule-strong); border-radius: 4px; padding: 2px 4px; margin-left: 4px; max-width: 16rem; }
+.pa-filters input[type=search] { width: 11rem; }
+.pa-check { display: inline-flex; align-items: center; gap: 5px; }
+.pa-check input { accent-color: var(--ink); }
+.pa-filters button, .pa-pager button, .pa-read { appearance: none; cursor: pointer; font: 500 .72rem/1 var(--mono); color: var(--ink); background: none;
+  border: var(--hair) solid var(--rule-strong); border-radius: 4px; padding: 4px 10px; }
+.pa-read { padding: 2px 7px; font-size: .68rem; }
+.pa-filters button:hover, .pa-pager button:hover:not(:disabled), .pa-read:hover, .pa-read:focus-visible { background: var(--hand); color: var(--on-hand); outline: none; }
+.pa-pager button:disabled { opacity: .35; cursor: default; }
+.pa-rows { list-style: none; margin: .4rem 0 1rem; padding: 0; }
+.pa-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; padding: 12px 0 10px; border-top: var(--hair) solid var(--rule); }
+.pa-side { min-width: 0; }
+.pa-who { margin: 0 0 2px; font: 400 .7rem/1.5 var(--mono); color: var(--ink-soft); }
+.pa-who [lang="fa"] { font: 500 .92rem/1 var(--fa); color: var(--ink); }
+.pa-who a { color: var(--ink); }
+.pa-h { margin: 0; font: 400 1.08rem/1.75 "Amiri", var(--fa-serif); text-align: right; }
+.pa-h + .pa-h { padding-right: 1.6em; }
+.pa-h mark { background: none; color: inherit; box-shadow: inset 0 -2px 0 var(--yellow); }
+.pa-meta { grid-column: 1 / -1; margin: 4px 0 0; font: 400 .68rem/1.6 var(--mono); color: var(--ink-soft); }
+.pa-meta [lang="fa"] { font: 400 .85rem/1 var(--fa); color: var(--ink); }
+.pa-tag { display: inline-block; margin-right: 8px; padding: 0 5px; border: var(--hair) solid var(--rule-strong); border-radius: 3px; }
+.pa-none { padding: 14px 0; font: 400 .8rem/1.5 var(--mono); color: var(--ink-soft); border-top: var(--hair) solid var(--rule); }
+.pa-pager { display: flex; align-items: center; gap: 10px; font: 400 .72rem/1 var(--mono); color: var(--ink-soft); }
+html[data-lang="fa"] .pa-list :is(.pa-filters, .pa-who, .pa-meta, .pa-pager, .pa-count, .pa-none) { font-family: var(--fa); letter-spacing: 0; }
+html[data-lang="fa"] .pa-list h2 { text-transform: none; letter-spacing: 0; }
+html[data-lang="fa"] .pa-list { direction: rtl; }
+@media (max-width: 720px) {
+  .pa-row { grid-template-columns: 1fr; }
+  .pa-filters select { max-width: 100%; }
+}
