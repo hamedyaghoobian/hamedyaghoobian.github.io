@@ -69,11 +69,11 @@ permalink: /readings-otherwise/
       <p class="ro-row__line">Letters that survive only as type, written out again in a hand that never was. 123 letters, two hands</p>
       <dl class="fp-spec ro-spec">
         <dt>taken out</dt><dd>the hand: the letters reach us only as print</dd>
-        <dt>left</dt><dd>the words of Qaem-Maqam's 123 Persian letters, written again stroke by stroke</dd>
+        <dt>left</dt><dd>the words of Qaem-Maqam's 123 Persian letters, the long ones only in their opening, written again stroke by stroke</dd>
         <dt>hands</dt><dd>a Qajar reed and a fine pen, each measured against a real letter</dd>
       </dl>
       <p class="ro-note">Qaem-Maqam Farahani, chief minister of Qajar Iran, strangled in 1835, wrote the letters that taught Persian prose to be plain. They were collected as the <em>Monsha'at</em>, <bdi lang="fa">منشآت</bdi>, and survive as print; the sheets and the hand are gone. Here a machine writes them out again, right to left, at the speed of a hand, in nasta'liq: a reed of the kind his secretaries used, or a small, quick fine pen. Neither is anyone's hand. The same letter never comes out the same way twice.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-hand-gives-back/' | relative_url }}">See it</a> <a href="https://ganjoor.net/ghaemmagham/monshaat">Read the letters on Ganjoor</a> <a href="https://github.com/hamedyaghoobian/dastkhat">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-hand-gives-back/' | relative_url }}">See it</a> <a href="https://ganjoor.net/ghaemmagham/monshaat">Read the letters on Ganjoor</a> <a href="{{ '/readings-otherwise/what-the-hand-gives-back/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/dastkhat">Code</a></p>
     </div>
   </li>
 
@@ -91,8 +91,8 @@ permalink: /readings-otherwise/
         <dt>left</dt><dd>5,202 plants in the six books of No. 4, with Saadi's Golestan and Bustan</dd>
         <dt>light</dt><dd>the ladder of souls: a thing, plant life, the animal soul, the human soul, after Avicenna and Rumi</dd>
       </dl>
-      <p class="ro-note">The six books of <em>What the Animals Know</em>, with Saadi's <em>Golestan</em>, <bdi lang="fa">گلستان</bdi>, and <em>Bustan</em> beside them, with every word taken out but the plants, each lit by how high the text lifts it up the tradition's own ladder: Avicenna's vegetative, animal and rational souls, and Rumi's <bdi lang="fa">از جمادی مردم و نامی شدم</bdi>, I died as mineral and became a plant. More than half the plants are not plants but people: the cypress is a stature, the rose a cheek. The rest are wood or flowers, and the poems skip the middle of the ladder: twelve plants in eight books are given a sense true to plants. When a plant speaks, it is nearly always in Parvin, whose rose answers the thorn; the <em>Shahnameh</em> has one talking tree, and it tells Alexander he will die.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-plants-know/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-the-plants-know/atlas/' | relative_url }}">The atlas</a> <a href="https://github.com/hamedyaghoobian/what-the-plants-know">Code</a></p>
+      <p class="ro-note">The six books of <em>What the Animals Know</em>, with Saadi's <em>Golestan</em>, <bdi lang="fa">گلستان</bdi>, and <em>Bustan</em> beside them, with every word taken out but the plants, each lit by how high the text lifts it up the tradition's own ladder: Avicenna's vegetative, animal and rational souls, and Rumi's <bdi lang="fa">از جمادی مردم و نامی شدم</bdi>, I died as mineral and became a plant. More than half the plants are not plants but people: the cypress is a stature, the rose a cheek. The rest are wood or flowers, and the poems skip the middle of the ladder: twelve plants in eight books are given a sense true to plants. When a plant speaks, it is most often in Parvin, whose rose answers the thorn; the <em>Shahnameh</em> has one talking tree, and it tells Alexander he will die.</p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-plants-know/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-the-plants-know/atlas/' | relative_url }}">The atlas</a> <a href="{{ '/readings-otherwise/what-the-plants-know/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/what-the-plants-know">Code</a></p>
     </div>
   </li>
 
@@ -110,8 +110,8 @@ permalink: /readings-otherwise/
         <dt>left</dt><dd>12,413 animals in Kalila wa Dimna, the Conference of the Birds, the Shahnameh, the Masnavi, Marzban-nameh and Parvin E'tesami's Divan</dd>
         <dt>light</dt><dd>how much mind the text gives each one, after Wagschal's <em>Minding Animals</em></dd>
       </dl>
-      <p class="ro-note">Six books of Persian literature, <em>Kalila wa Dimna</em>, <bdi lang="fa">کلیله و دمنه</bdi>, Attar's <em>Conference of the Birds</em>, Ferdowsi's <em>Shahnameh</em>, Rumi's <em>Masnavi</em>, Varavini's <em>Marzban-nameh</em> and Parvin E'tesami's <em>Divan</em>, with every word taken out but the animals, each lit by how much mind the text gives it, in the terms of Steven Wagschal's <em>Minding Animals</em>. The fables are bright: the jackals scheme with human minds. The epic is dim: its horses are counted, given and ridden, and its lions are mostly men. Of the horses given a mind, half have names. Rumi's animals are mostly people in disguise, but his dogs are given minds of their own; and Parvin, the one modern poet, reads her animals most truly of all.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-animals-know/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-the-animals-know/atlas/' | relative_url }}">The atlas</a> <a href="https://github.com/hamedyaghoobian/what-the-animals-know">Code</a></p>
+      <p class="ro-note">Six books of Persian literature, <em>Kalila wa Dimna</em>, <bdi lang="fa">کلیله و دمنه</bdi>, Attar's <em>Conference of the Birds</em>, Ferdowsi's <em>Shahnameh</em>, Rumi's <em>Masnavi</em>, Varavini's <em>Marzban-nameh</em> and Parvin E'tesami's <em>Divan</em>, with every word taken out but the animals, each lit by how much mind the text gives it, in the terms of Steven Wagschal's <em>Minding Animals</em>. The fables are bright: the jackals scheme with human minds. The epic is dim: its horses are counted, given and ridden, and its lions are mostly men. Of the horses given a mind, two in five have names. Rumi's animals are mostly people in disguise, but his dogs are given minds of their own; and Parvin, the one modern poet, reads her animals most truly of all, with Rumi close behind.</p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-animals-know/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-the-animals-know/atlas/' | relative_url }}">The atlas</a> <a href="{{ '/readings-otherwise/what-the-animals-know/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/what-the-animals-know">Code</a></p>
     </div>
   </li>
 
@@ -130,7 +130,7 @@ permalink: /readings-otherwise/
         <dt>layer</dt><dd><span class="ro-red" aria-hidden="true"></span>166 sections whose headings name a death, shaded in red</dd>
       </dl>
       <p class="ro-note">Ferdowsi finished the <em>Shahnameh</em>, <bdi lang="fa">شاهنامه</bdi>, the Book of Kings, in 1010: some 50,000 couplets of Iran's history from the first king to the Arab conquest, famous for keeping its Persian nearly free of Arabic. Here it is with every Persian word taken out. What is left are the 6,409 words he let in from Arabic, one in ninety, scattered across a dark field: Caesar, <bdi lang="fa">قیصر</bdi>, the rein, ivory, arms, the spearhead. Come close and they can be read in their lines. A second layer shades in red the 166 sections whose headings name a death.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-ferdowsi-let-in/' | relative_url }}">See it</a> <a href="https://ganjoor.net/ferdousi/shahname">Read the Shahnameh on Ganjoor</a> <a href="https://github.com/hamedyaghoobian/ferdowsi-shahnameh">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-ferdowsi-let-in/' | relative_url }}">See it</a> <a href="https://ganjoor.net/ferdousi/shahname">Read the Shahnameh on Ganjoor</a> <a href="{{ '/readings-otherwise/what-ferdowsi-let-in/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/ferdowsi-shahnameh">Code</a></p>
     </div>
   </li>
 
@@ -150,7 +150,7 @@ permalink: /readings-otherwise/
         <dt>gold</dt><dd><span class="ro-gold" aria-hidden="true"></span>164 dots that spell the Simorgh</dd>
       </dl>
       <p class="ro-note">In 1177 Attar of Nishapur, <bdi lang="fa">عطار نیشابوری</bdi>, a herbalist and druggist in Khorasan, finished <em>The Conference of the Birds</em>, <bdi lang="fa">منطق‌الطیر</bdi>, a Sufi poem in which the birds of the world set out to find their king, the Simorgh, <bdi lang="fa">سیمرغ</bdi>, and the thirty who survive the journey find only themselves: <bdi lang="fa">سی مرغ</bdi>, <em>si morgh</em>, thirty birds. Here it is with every letter taken out. The 112,052 dots that remain fly as a murmuration. Stand still and they come home to the verse, over the bare skeletons of the letters they were lifted from. Set it in naskh or nastaliq and the same dots land somewhere else. In FitzGerald's English only 2,840 have anywhere to land. The gold dots spell the Simorgh.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-birds-leave/' | relative_url }}">See it</a> <a href="https://ganjoor.net/attar/manteghotteyr">Read the poem on Ganjoor</a> <a href="https://github.com/hamedyaghoobian/attar-conference-of-birds">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-birds-leave/' | relative_url }}">See it</a> <a href="https://ganjoor.net/attar/manteghotteyr">Read the poem on Ganjoor</a> <a href="{{ '/readings-otherwise/what-the-birds-leave/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/attar-conference-of-birds">Code</a></p>
     </div>
   </li>
 
@@ -169,11 +169,11 @@ permalink: /readings-otherwise/
         <dt>red</dt><dd><span class="ro-red" aria-hidden="true"></span>the machine, reading through the marks</dd>
       </dl>
       <p class="ro-note">Marx's <em>Capital</em>, all three volumes, with every word taken out. The punctuation that remains is painted as a dark sea. Stand still and the missing words come back. The quotation marks glow where the factory children speak. The painting lives on your attention. A machine reads through it in red, the only red in the picture.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-capital-leaves/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-capital-leaves/read/' | relative_url }}">Read it as a page</a> <a href="https://github.com/hamedyaghoobian/what-capital-leaves">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-capital-leaves/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-capital-leaves/read/' | relative_url }}">Read it as a page</a> <a href="{{ '/readings-otherwise/what-capital-leaves/notes/' | relative_url }}">Notes on method</a> <a href="https://github.com/hamedyaghoobian/what-capital-leaves">Code</a></p>
     </div>
   </li>
 </ol>
 
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}?v=1">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}?v=2"></script>
-<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=9"></script>
+<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=10"></script>
