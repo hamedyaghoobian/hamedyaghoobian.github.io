@@ -156,7 +156,7 @@
     5: "The Simorgh's own story is the shortest section in the book: 13 couplets.",
     16: "The most gold of any section: the birds ask about the Simorgh more often than its name is written where they arrive.",
     19: "The birds' excuses: a third of the whole poem, and almost no gold.",
-    27: "The arrival, and the eight places where Attar splits the name into si morgh, thirty birds.",
+    27: "The arrival, and seven of the eight places where Attar splits the name into si morgh, thirty birds.",
   };
   for (let v = VALLEYS[0]; v <= VALLEYS[1]; v++) NOTES[v] = "Not one gold dot. In all seven valleys the Simorgh's name is not written once.";
 
