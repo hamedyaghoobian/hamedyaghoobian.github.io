@@ -33,6 +33,7 @@
   let D, N, gx, gy, gyear, gpoet, chain, root, isRoot, ownP, ownF, k0;
   let links = [], answers = [];          // [a, to, tier, shared, titled]
   let tiers = { 1: false, 2: false };    // contemporaries, the same openings (answers are always on)
+  let focus = null;                      // the list below, narrowed: only its links and their ghazals stay lit ({ links, g })
   let T = reduce ? YEAR1 : YEAR0, playing = !reduce, last = 0, t = 0;
   const SPEEDS = [1, .5, .25];           // the pace of everything: the years going by and the flashing
   let speed = 0;
@@ -109,13 +110,17 @@
     bx.clearRect(0, 0, cw, ch);
     bx.fillStyle = `rgba(${CREAM},${.22 * THIN})`;
     const d = THIN < 1 ? .9 : 1.2;
-    for (let i = 0; i < N; i++) if (gyear[i] <= T) bx.fillRect(X(i) - d / 2, Y(i) - d / 2, d, d);
+    for (let i = 0; i < N; i++) if (gyear[i] <= T && (!focus || focus.g.has(i))) bx.fillRect(X(i) - d / 2, Y(i) - d / 2, d, d);
+    if (focus) {                                          // what the list leaves out, faint
+      bx.fillStyle = `rgba(${CREAM},${.06 * THIN})`;
+      for (let i = 0; i < N; i++) if (gyear[i] <= T && !focus.g.has(i)) bx.fillRect(X(i) - d / 2, Y(i) - d / 2, d, d);
+    }
     baseUpTo = T;
   }
 
   const flash = ph => (ph < .08 ? 1 - ph / .08 : 0);
   function bright(i) {
-    if (gyear[i] > T) return 0;
+    if (gyear[i] > T || (focus && !focus.g.has(i))) return 0;
     if (reduce) return chain[i] >= 0 ? .55 : 0;          // still: the chains lit, nothing flashing
     const own = flash((t / ownP[i] + ownF[i]) % 1);
     if (chain[i] < 0) return own * .7;
@@ -155,10 +160,12 @@
 
     // the lines of the chains, lit when their ghazals flash
     cx.lineWidth = .7;
-    for (const [a, to, tier] of links) {
-      if (!(tier === 0 || tiers[tier]) || gyear[a] > T) continue;
+    for (let k = 0; k < links.length; k++) {
+      const [a, to, tier] = links[k];
+      if (focus ? !focus.links.has(k) : !(tier === 0 || tiers[tier])) continue;
+      if (gyear[a] > T) continue;
       const fresh = 1 - Math.min(1, (T - gyear[a]) / 30);   // a new answer draws its line bright
-      const b = Math.max(bright(a) * .35, fresh * .55) * (tier ? THIN : Math.sqrt(THIN));
+      const b = Math.max(bright(a) * .35, fresh * .55, focus ? .3 : 0) * (tier && !focus ? THIN : Math.sqrt(THIN));   // isolated, the chains stay drawn
       const mine = chain[a] === lit;
       if (b < .02 && !mine) continue;
       cx.strokeStyle = mine ? `rgba(${YELLOW},${.35 + .6 * b})` : `rgba(${CREAM},${b})`;
@@ -272,7 +279,7 @@
   function nearest(px, py) {
     let best = -1, bd = 100;
     for (let i = 0; i < N; i++) {
-      if (gyear[i] > T) continue;
+      if (gyear[i] > T || (focus && !focus.g.has(i))) continue;
       const dx = X(i) - px, dy = Y(i) - py, d = dx * dx + dy * dy;
       const w = chain[i] >= 0 ? d * .5 : d;           // a little easier to land on a chain
       if (w < bd) { bd = w; best = i; }
@@ -377,5 +384,24 @@
     escape() { if (sel >= 0) { show(-1); return true; } if (isMax()) { setMax(false); return true; } return false; },
   });
   document.addEventListener("ro-lang", () => { if (sel >= 0) show(sel); });
+  // the list below: narrow the field to what it shows, and open a ghazal from it
+  document.addEventListener("ro-isolate", e => {
+    const d = e.detail;
+    if (d) {
+      const g = new Set();
+      for (const k of d.links) { g.add(links[k][0]); g.add(links[k][1]); }
+      focus = { links: d.links, g };
+      playing = false; showPlay(); T = YEAR1;            // narrowing is for reading: every link the list holds, at once
+    } else focus = null;
+    baseUpTo = -1;
+    if (sel >= 0 && focus && !focus.g.has(sel)) show(-1);
+  });
+  document.addEventListener("ro-read", e => {
+    const i = e.detail.i;
+    playing = false; showPlay();
+    T = Math.max(T, Math.min(YEAR1, gyear[i] + SYNC_YEARS));
+    frame.focus({ preventScroll: true });
+    show(i);
+  });
   showPlay();
 })();

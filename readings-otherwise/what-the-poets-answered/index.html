@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Kufi+Arabic:wght@400;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/main.css?v=fp6">
-<link rel="stylesheet" href="fireflies.css?v=7">
+<link rel="stylesheet" href="fireflies.css?v=8">
 <link rel="stylesheet" href="../lang.css?v=1">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=key3">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-light.png?v=key3" media="(prefers-color-scheme: light)">
@@ -102,6 +102,27 @@
     </div>
   </div>
 
+  <section class="pa-list" id="answers" aria-labelledby="pa-list-h">
+    <h2 id="pa-list-h" data-t="list-h">the answers, as a list</h2>
+    <p class="pa-lede" data-t="list-lede">Every answer the field draws, to read side by side: the later opening and the earlier one it takes up, their poets and dates, the metre, and the words they share outside the rhyme, which are what made the link. Narrow it by poet, century or metre, keep only the answers whose own title says so, and the field above shows only what the list shows. Download what you have narrowed as a table.</p>
+    <div class="pa-filters" role="group" data-ta="list-filters-a" aria-label="Narrow the list">
+      <label><span data-t="f-to">answers to</span> <select id="f-to"><option value="" data-t="any-poet">any poet</option></select></label>
+      <label><span data-t="f-by">answers by</span> <select id="f-by"><option value="" data-t="any-poet2">any poet</option></select></label>
+      <label><span data-t="f-cent">century</span> <select id="f-cent"><option value="" data-t="any-cent">any</option></select></label>
+      <label><span data-t="f-metre">metre</span> <select id="f-metre"><option value="" data-t="any-metre">any</option></select></label>
+      <label class="pa-q"><span data-t="f-q">words</span> <input type="search" id="f-q" dir="auto" data-ta="f-q-a" aria-label="Words in either opening"></label>
+      <label class="pa-check"><input type="checkbox" id="f-titled"> <span data-t="f-titled">only those whose title says so</span></label>
+      <label class="pa-check"><input type="checkbox" id="f-contemps"> <span data-t="f-contemps">with contemporaries</span></label>
+      <label class="pa-check"><input type="checkbox" id="f-same"> <span data-t="f-same">with the same openings</span></label>
+      <label class="pa-check"><input type="checkbox" id="f-iso" checked> <span data-t="f-iso">show only these in the field</span></label>
+      <button type="button" id="f-clear" data-t="f-clear">clear</button>
+      <button type="button" id="f-csv" data-t="f-csv">download as a table (CSV)</button>
+    </div>
+    <p class="fp-label pa-count" id="pa-count" aria-live="polite"></p>
+    <ol class="pa-rows" id="pa-rows"></ol>
+    <p class="pa-pager"><button type="button" id="pa-prev" data-ta="prev-a" aria-label="Previous page">←</button> <span id="pa-page"></span> <button type="button" id="pa-next" data-ta="next-a" aria-label="Next page">→</button></p>
+  </section>
+
   <section class="ro-label label" aria-label="Wall label" data-ta="label-a">
     <div class="text" data-t="label">
       <p>A ghazal is a short lyric, five to fifteen couplets in one metre, every couplet closing on the same rhyme and often on the same refrain. For as long as Persian poets wrote ghazals they wrote them to one another. A poet would take up an earlier ghazal, in its metre and its rhyme, often its opening words, and write it again. They called it <span lang="fa">استقبال</span>, going out to meet it, or <span lang="fa">جواب</span>, an answer, or <span lang="fa">تتبع</span>, following. Jami answered Hafez; Navai answered him seventy times; Saib answered forty-two of the poets before him.</p>
@@ -109,12 +130,12 @@
       <p>Fireflies in the mangroves of Southeast Asia flash together in their thousands. No one leads. Each charges and flashes on its own clock, and a neighbour's flash pushes it a little sooner, until the whole tree keeps one beat. Poets are a strange case of it: the pull reaches across centuries, and only the dead can pull.</p>
       <p>Sharing a metre and a rhyme proves nothing by itself. Persian has only so many rhymes, and two ghazals share both about as often as they would if rhymes were dealt out at random. What holds is the opening. A ghazal is counted as an answer when its opening couplet takes up two or more of an earlier ghazal's words, outside the rhyme, in the same metre and rhyme, by a poet who died at least thirty lunar years later. 1,989 ghazals do. When the rhymes are shuffled, the same test finds about 450, averaged over ten shuffles, so about three in four of these are real; 195 of them say so in their title. Another 331 pairs are by poets too close in time to tell who answered whom, and 270 openings are the same word for word, a quotation or one poem carried in two divans. They are left dark unless you ask for them.</p>
       <p>The strip at the foot counts it, century by century: the bar is the share of ghazals that answer an earlier poet, the line is chance. In the 1100s it is 4 of 1,886. By the 1500s it is one ghazal in twenty, and in the 1900s one in fifteen, while chance stays at two in a hundred or fewer. The field falls into step slowly and never all the way. In the 1600s, the century of Saib's 6,977 ghazals and the new Indian style, it falls back to one in fifty.</p>
-      <p>Saib is the poet answered most often, 197 times, but out of 6,977. Hafez is answered 155 times out of 544 ghazals, more than one in four; Saadi 127 times out of 708. The single ghazal answered most is Attar's <span lang="fa">عشق را اندر دو عالم هیچ پذرفتار نیست</span>, six times, and its chain runs to nine ghazals, through Saadi, Navai and Hatef to Toghrol Ahrari in 1920. The longest reach is Rudaki's <span lang="fa">بوی جوی مولیان آید همی</span>, answered by Rumi three centuries later, its chain reaching Bolandeqbal in 1900. Attar's birds set out each at their own pace and arrive as one. The poets mostly flash alone.</p>
-      <p>Press play, or space; ← and → move twenty years, 1 to 9 go to a century, 0 to the end. Point at a light, or press j and k to go through the answers in the order they were written, to read the opening and what it answers.</p>
+      <p>Saib is the poet answered most often, 197 times, but out of 6,977. Hafez is answered 155 times, and 119 of his 544 ghazals, more than one in five, have an answer; Saadi 127 times, on 103 of his 708. The single ghazal answered most is Attar's <span lang="fa">عشق را اندر دو عالم هیچ پذرفتار نیست</span>, six times, and its chain runs to nine ghazals, through Saadi, Navai and Hatef to Toghrol Ahrari in 1920. The longest reach is Rudaki's <span lang="fa">بوی جوی مولیان آید همی</span>, answered by Rumi three centuries later, its chain reaching Bolandeqbal in 1900. Attar's birds set out each at their own pace and arrive as one. The poets mostly flash alone.</p>
+      <p>Press play, or space; ← and → move twenty years, 1 to 9 go to a century, 0 to the end. Point at a light, or press j and k to go through the answers in the order they were written, to read the opening and what it answers. <a href="#answers">The list</a> below sets every answer out to read side by side, narrow and download, and <a href="notes/">the notes</a> give the method, the baseline and the limits.</p>
     </div>
 
     <p class="colophon" data-t="colophon">Text, metres and rhymes: <a href="https://ganjoor.net">Ganjoor</a>, which tags every poem with its metre and its rhyme letters. Only poems Ganjoor files as ghazals and tags with a metre and a rhyme, by poets with a year of death; poets who died less than fifty years ago are left out. Dates are years of death; each ghazal is placed at random within its poet's last decades, since most ghazals are not dated. The model: Renato Mirollo and Steven Strogatz, “Synchronization of pulse-coupled biological oscillators” (1990), and Erik Fransson's <a href="https://gitlab.com/erikfransson/firefly_synchronization">firefly simulation</a>. Made in 2026 with Claude, a language model.</p>
-    <p class="colophon colophon-code" data-t="colophon-code">Code: <a href="https://github.com/hamedyaghoobian/ghazal-answers">github.com/hamedyaghoobian/ghazal-answers</a></p>
+    <p class="colophon colophon-code" data-t="colophon-code">Code: <a href="https://github.com/hamedyaghoobian/ghazal-answers">github.com/hamedyaghoobian/ghazal-answers</a> · <a href="notes/">notes on method</a></p>
     <p class="colophon colophon-cite" data-t="colophon-cite">Cite as: Yaghoobian, Hamed. 2026. “What the Poets Answered.” <em>Readings, Otherwise</em>, no. 7. <a href="https://hamedyaghoobian.com/readings-otherwise/what-the-poets-answered/">https://hamedyaghoobian.com/readings-otherwise/what-the-poets-answered/</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT.</p>
   </section>
 </main>
@@ -137,8 +158,9 @@
 <noscript><p class="fallback">This piece needs JavaScript. <a href="https://ganjoor.net">Read the ghazals on Ganjoor instead.</a></p></noscript>
 
 <script src="../lang.js?v=2"></script>
-<script src="fa.js?v=7"></script>
+<script src="fa.js?v=9"></script>
 <script src="../piece.js?v=7"></script>
-<script src="fireflies.js?v=7"></script>
+<script src="fireflies.js?v=8"></script>
+<script src="list.js?v=1"></script>
 </body>
 </html>
