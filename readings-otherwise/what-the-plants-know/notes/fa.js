@@ -66,7 +66,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/what-the-plants-know">github.com/hamedyaghoobian/what-the-plants-know</a> است (MIT): <code>tools/corpus.py</code> متن‌ها را می‌سازد، <code>data/plants.tsv</code> فهرست واژه‌هاست، <code>tools/mentions.py</code> موردها را می‌یابد، <code>data/scheme.md</code> طرحی است که مدل خواند، <code>tools/annotate.py</code> موردها را برای خواندن می‌فرستد، و <code>data/hand-check.tsv</code> و <code>data/corrections.json</code> وارسی و اصلاح‌ها را نگه می‌دارند. <a href="../atlas/">اطلس</a> همهٔ گیاهان را با بیت یا عبارت و داوری هر یک برمی‌شمارد.</p>`,
+      <p>کد و داده در <a href="https://github.com/hamedyaghoobian/what-the-plants-know">github.com/hamedyaghoobian/what-the-plants-know</a> است (MIT): <code>tools/corpus.py</code> متن‌ها را می‌سازد، <code>data/plants.tsv</code> فهرست واژه‌هاست، <code>tools/mentions.py</code> موردها را می‌یابد، <code>data/scheme.md</code> طرحی است که مدل خواند، <code>tools/annotate.py</code> موردها را برای خواندن می‌فرستد، و <code>data/hand-check.tsv</code> و <code>data/corrections.json</code> وارسی و اصلاح‌ها را نگه می‌دارند. <a href="../atlas/">اطلس</a> همهٔ گیاهان را با بیت یا عبارت و داوری هر یک برمی‌شمارد. <code>notes/figures.py</code> هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">

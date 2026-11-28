@@ -71,7 +71,7 @@ RO.add({
       </ul>`,
 
     "s-data": `<h2>داده و کد</h2>
-      <p>کد در <a href="https://github.com/hamedyaghoobian/what-capital-leaves">github.com/hamedyaghoobian/what-capital-leaves</a> است (MIT): <code>fetch.sh</code> نویسه‌خوانی را می‌گیرد، <code>build.py</code> آن را پاک می‌کند و نشانه‌ها را می‌نویسد. دادهٔ برگرفته‌ای که اثر بر آن می‌گردد در سایت در دسترس است: <a href="../data/marks.json"><code>data/marks.json</code></a> شمارش‌ها و ترتیب نشانه‌ها را دارد، و <code>data/ch/</code> متن پاک‌شدهٔ هر فصل را با جای هر نشانه. صفحهٔ <a href="../read/">خواندن چون صفحه</a> همین نشانه‌ها را چون متن می‌چیند.</p>`,
+      <p>کد در <a href="https://github.com/hamedyaghoobian/what-capital-leaves">github.com/hamedyaghoobian/what-capital-leaves</a> است (MIT): <code>fetch.sh</code> نویسه‌خوانی را می‌گیرد، <code>build.py</code> آن را پاک می‌کند و نشانه‌ها را می‌نویسد. دادهٔ برگرفته‌ای که اثر بر آن می‌گردد در سایت در دسترس است: <a href="../data/marks.json"><code>data/marks.json</code></a> شمارش‌ها و ترتیب نشانه‌ها را دارد، و <code>data/ch/</code> متن پاک‌شدهٔ هر فصل را با جای هر نشانه. صفحهٔ <a href="../read/">خواندن چون صفحه</a> همین نشانه‌ها را چون متن می‌چیند. <code>notes/figures.py</code> هر عدد و نمودار این صفحه را حساب می‌کند.</p>`,
 
     "s-refs": `<h2>منابع</h2>
       <ul class="nt-refs">
