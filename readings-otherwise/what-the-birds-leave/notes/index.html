@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · What the Birds Leave · Readings, Otherwise</title>
+<meta name="description" content="How What the Birds Leave lifts the 112,052 dots off Attar's Conference of the Birds: the text, how the dots are found in the font, the check against the letters, naskh and nastaliq, FitzGerald's English, findings and limits.">
+<script>
+  (function () {
+    var s; try { s = localStorage.getItem("theme"); } catch (e) {}
+    var m = (s === "light" || s === "dark") ? s : "system";
+    var d = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+  })();
+  window.FP = window.FP || { _q: [], add: function (k) { this._q.push(k); } };
+  try { var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ro-lang"); if (l === "fa") document.documentElement.setAttribute("data-lang", "fa"); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/main.css?v=fp6">
+<link rel="stylesheet" href="../../notes.css?v=1">
+<link rel="stylesheet" href="../../lang.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=key3">
+<script src="/assets/js/faceplate.js?v=fp6" defer></script>
+</head>
+<body class="fp fp-depth-2 fp-sec-6 ro-notes">
+<a class="fp-skip" href="#content" data-t="skip-content">skip to content</a>
+
+<header class="fp-plate ro-plate" role="banner">
+  <div class="fp-plate__row">
+    <nav class="fp-strip" aria-label="Sections">
+      <a class="fp-key" href="/" data-key="0"><span class="fp-key__n">0</span><span class="fp-key__t">home</span></a>
+      <a class="fp-key" href="/pedagogy/" data-key="1"><span class="fp-key__n">1</span><span class="fp-key__t">teaching</span></a>
+      <a class="fp-key" href="/student-research/" data-key="2"><span class="fp-key__n">2</span><span class="fp-key__t">research</span></a>
+      <a class="fp-key" href="/publications/" data-key="3"><span class="fp-key__n">3</span><span class="fp-key__t">publications</span></a>
+      <a class="fp-key" href="/news/" data-key="4"><span class="fp-key__n">4</span><span class="fp-key__t">news</span></a>
+      <a class="fp-key" href="/tools/" data-key="5"><span class="fp-key__n">5</span><span class="fp-key__t">tools</span></a>
+      <a class="fp-key is-down" href="/readings-otherwise/" data-key="6" aria-current="true"><span class="fp-key__n">6</span><span class="fp-key__t">readings</span></a>
+      <a class="fp-key" href="/poems/" data-key="7"><span class="fp-key__n">7</span><span class="fp-key__t">poems</span></a>
+    </nav>
+    <div class="fp-knob" role="group" aria-label="Theme">
+      <span class="fp-knob__marks">
+        <button type="button" data-theme-set="light" title="Light">L</button>
+        <button type="button" data-theme-set="dark" title="Dark">D</button>
+        <button type="button" data-theme-set="system" title="Auto: follow the system">A</button>
+      </span>
+      <button type="button" class="fp-knob__dial" aria-label="Turn the theme knob (\)" title="Theme · \"></button>
+    </div>
+  </div>
+  <div class="fp-crumb">
+    <p class="fp-crumb__path">
+      <a href="/" data-t="crumb-home">hamed yaghoobian</a><span class="fp-crumb__sep">/</span><a href="../../" data-t="crumb-readings"><span class="fp-crumb__n">06</span> readings</a><span class="fp-crumb__sep">/</span><a href="../" data-t="crumb-piece"><span class="fp-crumb__n">02</span> what the birds leave</a><span class="fp-crumb__sep">/</span><span class="fp-crumb__here" aria-current="page" data-t="crumb-here">notes</span>
+    </p>
+    <p class="fp-crumb__keys">
+      <a class="fp-crumb__up" rel="up" href="../" data-t="up"><span class="fp-k">esc</span>up</a>
+      <button type="button" class="fp-crumb__help" data-fp-help data-t="keys"><span class="fp-k">i</span>keys</button>
+    </p>
+  </div>
+</header>
+
+<main class="fp-main nt-main" id="content">
+  <header class="ro-head">
+    <p class="ro-head__n" data-t="head-n">06.2 · No. 2 · notes</p>
+    <h1 data-t="h1">The dots, counted</h1>
+    <div class="ro-head__lines">
+      <p class="meta" data-t="head-meta">Notes on <a href="../">What the Birds Leave</a>: the text, how a dot is found, the two hands and the English, what the dots show and what they cannot</p>
+      <p class="meta" data-t="head-meta2">Hamed Yaghoobian · 2026</p>
+    </div>
+  </header>
+
+  <article class="nt-text">
+    <section data-t="s-abstract">
+      <h2>abstract</h2>
+      <p class="nt-abstract">Many Persian letters share a skeleton and are told apart only by their dots: <span lang="fa">ب پ ت ث</span> are one shape with one, three, two and three dots. What the Birds Leave takes Attar's <i>Conference of the Birds</i> as typed on Ganjoor and lifts every dot off it. This note describes how the dots are found (in the font itself, as the browser draws them), how the count is checked against a letter-by-letter rule, and what changes when the same text is set in naskh, in nastaliq and in FitzGerald's English. The poem's 4,697 couplets carry <b>112,052</b> dots, 23.9 a couplet. Four letters carry 62.8% of them. The letters Persian added to the Arabic alphabet carry one dot in 8.6. The 164 dots of the Simorgh's name fall where the birds ask for it and where they arrive, and none in the seven valleys between. Nastaliq sets the same dots on a line a fifth narrower and lifts them higher; in English only 2,840 have anywhere to land.</p>
+    </section>
+
+    <section data-t="s-question">
+      <h2>the question</h2>
+      <p>The dots of the Arabic script, <i>i'jām</i>, are a layer of the writing system that a fluent reader hardly notices and early scribes often left out. Taken alone they are a measurable quantity: how much of a text's ink is spent telling letters apart, which letters spend it, and where on the line it sits. The piece treats that layer as a dataset. It counts it, sorts it by the letter that carries it, finds the dots of one name, and shows that the same inventory of dots has a different shape on the page in two calligraphic traditions and almost nowhere to go in a translation. It is a count of orthography and typography, not of meaning.</p>
+    </section>
+
+    <section data-t="s-corpus">
+      <h2>corpus</h2>
+      <p>The Persian text is Attar's <i>Manṭiq al-Ṭayr</i> as typed on <a href="https://ganjoor.net/attar/manteghotteyr">Ganjoor</a>: 29 sections, 211 poems, 4,697 couplets, every poem tagged with the same metre. Ganjoor does not say which printed edition its text follows. The English is Edward FitzGerald's <i>Bird-Parliament</i>, from his <i>Letters and Literary Remains</i> (1,889), in the transcription at sacred-texts.com: 1,438 lines. FitzGerald's is a free abridgement, not a line-for-line translation.</p>
+    </section>
+
+    <section data-t="s-method">
+      <h2>how a dot is found</h2>
+      <p>No model decides anything here; the count is the font's. Every half-line is shaped with HarfBuzz in the same font file the page draws with, and the dots are found among the glyphs the shaper returns:</p>
+      <ul>
+        <li><b>Naskh</b> is set in Amiri, which builds most dots into the letter glyph as components. Seven dot glyphs are listed by hand with their number of dots, and each number is checked against the glyph's ink area.</li>
+        <li><b>Nastaliq</b> is set in Gulzar, which attaches dots as separate marks. Every mark glyph in its dot range is taken, and its number of dots is read from its ink area against a single dot.</li>
+        <li><b>English</b> is set in EB Garamond; its only dot glyph is the tittle over <i>i</i> and <i>j</i>.</li>
+      </ul>
+      <p>A glyph that holds two or three dots is split into single dots by clustering its ink. Each dot is placed by the shaper's advance and offsets, and sorted by the letter that carries it:</p>
+      <table class="nt-table">
+        <thead><tr><th>dots</th><th>letters</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span lang="fa">ب ج خ ذ ز ض ظ غ ف ن</span></td></tr>
+          <tr><td>2</td><td><span lang="fa">ت ق ة</span>, and <span lang="fa">ی</span> when not final</td></tr>
+          <tr><td>3</td><td><span lang="fa">ث ش</span>, and the Persian letters <span lang="fa">پ چ ژ</span></td></tr>
+          <tr><td>0</td><td>the rest, the hamza and its seats, and final <span lang="fa">ی</span>, which Persian writes without dots</td></tr>
+        </tbody>
+      </table>
+      <p>The gold dots are those inside the name <span lang="fa">سیمرغ</span>, written joined, with a space or with a zero-width non-joiner; in English, those in <i>Thirty</i>. The skeletons under the dots are drawn in a copy of the font with every dot glyph emptied.</p>
+    </section>
+
+    <section data-t="s-checks">
+      <h2>checks</h2>
+      <ul>
+        <li><b>Against the letters.</b> The build script counts each line's dots a second way, from the letters alone by the table above, and reports the lines where the font and the letters disagree. In the shipped build two lines disagree; both hold the word <span lang="fa">لاشیء</span>, where the letter rule wrongly treats the hamza as a joining letter and expects two dots on a final <span lang="fa">ی</span>. The font is right. With the rule corrected, an independent recount for these notes gives 112,052 and no line that disagrees.</li>
+        <li><b>Between the hands.</b> The two Persian fonts are built in different ways but give the same total, the same count on every line and the same letter for every dot.</li>
+        <li><b>The gold.</b> 52 joined names at three dots each and 8 split names at one dot each (the split leaves <span lang="fa">ی</span> final and dotless) make 164, the number shipped.</li>
+        <li><b>The English.</b> 2,853 <i>i</i> and 42 <i>j</i>, less the 55 tittles the <i>fi</i> ligature swallows, make 2,840.</li>
+        <li><b>Rebuilding.</b> Running the build again reproduces the shipped dot files byte for byte in all three hands.</li>
+      </ul>
+      <p>What is not checked: the position of each dot. The clustering that splits a two- or three-dot glyph and the area thresholds for Gulzar have no ground truth to compare against.</p>
+    </section>
+
+    <section>
+      <h2 data-t="f-h2">findings</h2>
+      <h3 data-t="f-h30">which letters carry the dots</h3>
+      <figure class="nt-fig"><svg viewBox="0 0 640 408" role="img" aria-label="The 112,052 dots by the letter that carries them; the outlined bars are the Persian letters" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><text x="54" y="12" class="f-soft">dots in the poem, by the letter that carries them (dots per letter)</text><text x="44" y="33" text-anchor="end" font-family="Amiri, serif" font-size="15">ش</text><rect x="54" y="23" width="436.0" height="12" class="f-mark"/><text x="496.0" y="33">18,618</text><text x="634" y="33" text-anchor="end" class="f-soft">3 dots · 16.6%</text><text x="44" y="53" text-anchor="end" font-family="Amiri, serif" font-size="15">ی</text><rect x="54" y="43" width="434.8" height="12" class="f-mark"/><text x="494.8" y="53">18,566</text><text x="634" y="53" text-anchor="end" class="f-soft">2 dots · 16.6%</text><text x="44" y="73" text-anchor="end" font-family="Amiri, serif" font-size="15">ت</text><rect x="54" y="63" width="416.9" height="12" class="f-mark"/><text x="476.9" y="73">17,802</text><text x="634" y="73" text-anchor="end" class="f-soft">2 dots · 15.9%</text><text x="44" y="93" text-anchor="end" font-family="Amiri, serif" font-size="15">ن</text><rect x="54" y="83" width="360.9" height="12" class="f-mark"/><text x="420.9" y="93">15,411</text><text x="634" y="93" text-anchor="end" class="f-soft">1 dot · 13.8%</text><text x="44" y="113" text-anchor="end" font-family="Amiri, serif" font-size="15">ب</text><rect x="54" y="103" width="208.6" height="12" class="f-mark"/><text x="268.6" y="113">8,909</text><text x="634" y="113" text-anchor="end" class="f-soft">1 dot · 8.0%</text><text x="44" y="133" text-anchor="end" font-family="Amiri, serif" font-size="15">چ</text><rect x="54" y="123" width="181.7" height="12" class="f-mark"/><rect x="54" y="123" width="181.7" height="12" fill="none" stroke="currentColor" stroke-width="1"/><text x="241.7" y="133">7,761</text><text x="634" y="133" text-anchor="end" class="f-soft">3 dots, Persian · 6.9%</text><text x="44" y="153" text-anchor="end" font-family="Amiri, serif" font-size="15">ز</text><rect x="54" y="143" width="132.2" height="12" class="f-mark"/><text x="192.2" y="153">5,644</text><text x="634" y="153" text-anchor="end" class="f-soft">1 dot · 5.0%</text><text x="44" y="173" text-anchor="end" font-family="Amiri, serif" font-size="15">پ</text><rect x="54" y="163" width="120.1" height="12" class="f-mark"/><rect x="54" y="163" width="120.1" height="12" fill="none" stroke="currentColor" stroke-width="1"/><text x="180.1" y="173">5,127</text><text x="634" y="173" text-anchor="end" class="f-soft">3 dots, Persian · 4.6%</text><text x="44" y="193" text-anchor="end" font-family="Amiri, serif" font-size="15">ق</text><rect x="54" y="183" width="83.1" height="12" class="f-mark"/><text x="143.1" y="193">3,548</text><text x="634" y="193" text-anchor="end" class="f-soft">2 dots · 3.2%</text><text x="44" y="213" text-anchor="end" font-family="Amiri, serif" font-size="15">خ</text><rect x="54" y="203" width="80.5" height="12" class="f-mark"/><text x="140.5" y="213">3,437</text><text x="634" y="213" text-anchor="end" class="f-soft">1 dot · 3.1%</text><text x="44" y="233" text-anchor="end" font-family="Amiri, serif" font-size="15">ف</text><rect x="54" y="223" width="73.8" height="12" class="f-mark"/><text x="133.8" y="233">3,150</text><text x="634" y="233" text-anchor="end" class="f-soft">1 dot · 2.8%</text><text x="44" y="253" text-anchor="end" font-family="Amiri, serif" font-size="15">ج</text><rect x="54" y="243" width="53.4" height="12" class="f-mark"/><text x="113.4" y="253">2,282</text><text x="634" y="253" text-anchor="end" class="f-soft">1 dot · 2.0%</text><text x="44" y="273" text-anchor="end" font-family="Amiri, serif" font-size="15">غ</text><rect x="54" y="263" width="17.1" height="12" class="f-mark"/><text x="77.1" y="273">730</text><text x="634" y="273" text-anchor="end" class="f-soft">1 dot · 0.7%</text><text x="44" y="293" text-anchor="end" font-family="Amiri, serif" font-size="15">ذ</text><rect x="54" y="283" width="7.5" height="12" class="f-mark"/><text x="67.5" y="293">322</text><text x="634" y="293" text-anchor="end" class="f-soft">1 dot · 0.3%</text><text x="44" y="313" text-anchor="end" font-family="Amiri, serif" font-size="15">ث</text><rect x="54" y="303" width="6.3" height="12" class="f-mark"/><text x="66.3" y="313">270</text><text x="634" y="313" text-anchor="end" class="f-soft">3 dots · 0.2%</text><text x="44" y="333" text-anchor="end" font-family="Amiri, serif" font-size="15">ض</text><rect x="54" y="323" width="4.8" height="12" class="f-mark"/><text x="64.8" y="333">206</text><text x="634" y="333" text-anchor="end" class="f-soft">1 dot · 0.2%</text><text x="44" y="353" text-anchor="end" font-family="Amiri, serif" font-size="15">ظ</text><rect x="54" y="343" width="3.0" height="12" class="f-mark"/><text x="63.0" y="353">130</text><text x="634" y="353" text-anchor="end" class="f-soft">1 dot · 0.1%</text><text x="44" y="373" text-anchor="end" font-family="Amiri, serif" font-size="15">ژ</text><rect x="54" y="363" width="3.0" height="12" class="f-mark"/><rect x="54" y="363" width="3.0" height="12" fill="none" stroke="currentColor" stroke-width="1"/><text x="63.0" y="373">129</text><text x="634" y="373" text-anchor="end" class="f-soft">3 dots, Persian · 0.1%</text><text x="44" y="393" text-anchor="end" font-family="Amiri, serif" font-size="15">ة</text><rect x="54" y="383" width="0.2" height="12" class="f-mark"/><text x="60.2" y="393">10</text><text x="634" y="393" text-anchor="end" class="f-soft">2 dots · 0.0%</text></svg><figcaption data-t="f-cap1">Figure 1. The dots by the letter that carries them. The outlined bars are the letters Persian added.</figcaption></figure>
+      <p data-t="f-p1">Four letters, <span lang="fa">ش ی ت ن</span>, carry 62.8% of the dots. One-dot letters give 35.8% of them, two-dot letters 35.5%, the Arabic three-dot letters 16.9% and the Persian letters <span lang="fa">پ چ ژ</span> 11.6%, one dot in 8.6; <span lang="fa">چ</span> alone gives 7,761. Persian also withholds: it writes final <span lang="fa">ی</span> without dots, and the 7,452 final <span lang="fa">ی</span> in the poem would otherwise carry 14,904, more than the Persian letters add.</p>
+      <h3 data-t="f-h31">where the name falls</h3>
+      <figure class="nt-fig"><svg viewBox="0 0 640 250" role="img" aria-label="Couplets in each of the 29 sections, with the Simorgh's gold dots above each bar; none fall in the seven valleys" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><line x1="40" x2="634" y1="204.0" y2="204.0" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="34" y="208.0" text-anchor="end" class="f-soft">0</text><line x1="40" x2="634" y1="148.5" y2="148.5" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="34" y="152.5" text-anchor="end" class="f-soft">500</text><line x1="40" x2="634" y1="93.0" y2="93.0" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="34" y="97.0" text-anchor="end" class="f-soft">1000</text><line x1="40" x2="634" y1="37.5" y2="37.5" class="f-soft" stroke="currentColor" stroke-width=".5"/><text x="34" y="41.5" text-anchor="end" class="f-soft">1500</text><rect x="42.0" y="174.7" width="16.4" height="29.3" class="f-mark"/><text x="50.2" y="218" text-anchor="middle" class="f-soft">0</text><rect x="62.4" y="186.1" width="16.4" height="17.9" class="f-mark"/><text x="70.6" y="181.1" text-anchor="middle" font-size="9.5">3</text><rect x="82.8" y="198.2" width="16.4" height="5.8" class="f-mark"/><rect x="103.2" y="188.7" width="16.4" height="15.3" class="f-mark"/><rect x="123.7" y="190.7" width="16.4" height="13.3" class="f-mark"/><text x="131.9" y="185.7" text-anchor="middle" font-size="9.5">3</text><text x="131.9" y="218" text-anchor="middle" class="f-soft">4</text><rect x="144.1" y="202.6" width="16.4" height="1.4" class="f-mark"/><text x="152.3" y="197.6" text-anchor="middle" font-size="9.5">3</text><rect x="164.5" y="198.1" width="16.4" height="5.9" class="f-mark"/><text x="172.7" y="193.1" text-anchor="middle" font-size="9.5">3</text><rect x="184.9" y="201.9" width="16.4" height="2.1" class="f-mark"/><text x="193.1" y="196.9" text-anchor="middle" font-size="9.5">3</text><rect x="205.3" y="200.9" width="16.4" height="3.1" class="f-mark"/><text x="213.5" y="195.9" text-anchor="middle" font-size="9.5">3</text><text x="213.5" y="218" text-anchor="middle" class="f-soft">8</text><rect x="225.7" y="201.4" width="16.4" height="2.6" class="f-mark"/><text x="233.9" y="196.4" text-anchor="middle" font-size="9.5">6</text><rect x="246.1" y="199.3" width="16.4" height="4.7" class="f-mark"/><text x="254.3" y="194.3" text-anchor="middle" font-size="9.5">6</text><rect x="266.6" y="200.9" width="16.4" height="3.1" class="f-mark"/><text x="274.8" y="195.9" text-anchor="middle" font-size="9.5">3</text><rect x="287.0" y="200.2" width="16.4" height="3.8" class="f-mark"/><text x="295.2" y="195.2" text-anchor="middle" font-size="9.5">6</text><text x="295.2" y="218" text-anchor="middle" class="f-soft">12</text><rect x="307.4" y="200.8" width="16.4" height="3.2" class="f-mark"/><text x="315.6" y="195.8" text-anchor="middle" font-size="9.5">6</text><rect x="327.8" y="201.6" width="16.4" height="2.4" class="f-mark"/><text x="336.0" y="196.6" text-anchor="middle" font-size="9.5">3</text><rect x="348.2" y="200.8" width="16.4" height="3.2" class="f-mark"/><text x="356.4" y="195.8" text-anchor="middle" font-size="9.5">6</text><rect x="368.6" y="192.1" width="16.4" height="11.9" class="f-mark"/><text x="376.8" y="187.1" text-anchor="middle" font-size="9.5">49</text><text x="376.8" y="218" text-anchor="middle" class="f-soft">16</text><rect x="389.0" y="156.2" width="16.4" height="47.8" class="f-mark"/><rect x="409.4" y="195.9" width="16.4" height="8.1" class="f-mark"/><text x="417.7" y="190.9" text-anchor="middle" font-size="9.5">6</text><rect x="429.9" y="30.0" width="16.4" height="174.0" class="f-mark"/><text x="438.1" y="25.0" text-anchor="middle" font-size="9.5">9</text><rect x="450.3" y="193.0" width="16.4" height="11.0" class="f-mark"/><text x="458.5" y="218" text-anchor="middle" class="f-soft">20</text><rect x="470.7" y="188.0" width="16.4" height="16.0" class="f-mark"/><rect x="491.1" y="192.8" width="16.4" height="11.2" class="f-mark"/><rect x="511.5" y="191.1" width="16.4" height="12.9" class="f-mark"/><rect x="531.9" y="192.1" width="16.4" height="11.9" class="f-mark"/><text x="540.1" y="218" text-anchor="middle" class="f-soft">24</text><rect x="552.3" y="188.4" width="16.4" height="15.6" class="f-mark"/><rect x="572.8" y="182.9" width="16.4" height="21.1" class="f-mark"/><rect x="593.2" y="168.0" width="16.4" height="36.0" class="f-mark"/><text x="601.4" y="163.0" text-anchor="middle" font-size="9.5">43</text><rect x="613.6" y="177.3" width="16.4" height="26.7" class="f-mark"/><text x="621.8" y="172.3" text-anchor="middle" font-size="9.5">3</text><text x="621.8" y="218" text-anchor="middle" class="f-soft">28</text><path d="M450.3 224V228H589.2V224" fill="none" stroke="currentColor" stroke-width="1"/><text x="519.7" y="241" text-anchor="middle">seven valleys · 0 gold</text><text x="40" y="12" class="f-soft">couplets per section · gold dots above · sections 0–28</text></svg><figcaption data-t="f-cap2">Figure 2. Couplets in each of the poem's sections, with the Simorgh's gold dots above each bar.</figcaption></figure>
+      <p data-t="f-p2">The section where the birds ask about the Simorgh holds 49 gold dots and the arrival 43. The seven valleys, 898 couplets of the journey, hold none, and the long section of the birds' excuses, 33.4% of the poem, holds 9. Writing the name apart as <span lang="fa">سی مرغ</span>, thirty birds, costs it dots: the <span lang="fa">ی</span> becomes final and loses its two. 7 of the 8 split names are in the arrival.</p>
+      <h3 data-t="f-h32">the same dots in two hands</h3>
+      <figure class="nt-fig"><svg viewBox="0 0 640 230" role="img" aria-label="How high the same 112,052 dots sit above the baseline in naskh and in nastaliq" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><rect x="44.5" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="55.8" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="67.0" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="78.3" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="89.6" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="100.8" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="112.1" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="123.4" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="134.7" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="145.9" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="157.2" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="168.5" y="195.8" width="10.3" height="0.2" class="f-mark"/><rect x="179.7" y="195.5" width="10.3" height="0.5" class="f-mark"/><rect x="191.0" y="188.1" width="10.3" height="7.9" class="f-mark"/><rect x="202.3" y="181.9" width="10.3" height="14.1" class="f-mark"/><rect x="213.5" y="168.4" width="10.3" height="27.6" class="f-mark"/><rect x="224.8" y="90.3" width="10.3" height="105.7" class="f-mark"/><rect x="236.1" y="74.4" width="10.3" height="121.6" class="f-mark"/><rect x="247.3" y="178.3" width="10.3" height="17.7" class="f-mark"/><rect x="258.6" y="193.3" width="10.3" height="2.7" class="f-mark"/><rect x="269.9" y="195.3" width="10.3" height="0.7" class="f-mark"/><rect x="281.2" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="292.4" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="303.7" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="315.0" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="326.2" y="192.1" width="10.3" height="3.9" class="f-mark"/><rect x="337.5" y="187.5" width="10.3" height="8.5" class="f-mark"/><rect x="348.8" y="126.4" width="10.3" height="69.6" class="f-mark"/><rect x="360.0" y="34.0" width="10.3" height="162.0" class="f-mark"/><rect x="371.3" y="139.4" width="10.3" height="56.6" class="f-mark"/><rect x="382.6" y="124.8" width="10.3" height="71.2" class="f-mark"/><rect x="393.8" y="103.5" width="10.3" height="92.5" class="f-mark"/><rect x="405.1" y="181.8" width="10.3" height="14.2" class="f-mark"/><rect x="416.4" y="189.6" width="10.3" height="6.4" class="f-mark"/><rect x="427.7" y="194.8" width="10.3" height="1.2" class="f-mark"/><rect x="438.9" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="450.2" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="461.5" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="472.7" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="484.0" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="495.3" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="506.5" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="517.8" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="529.1" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="540.3" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="551.6" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="562.9" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="574.2" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="585.4" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="596.7" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="608.0" y="196.0" width="10.3" height="0.0" class="f-mark"/><rect x="619.2" y="196.0" width="10.3" height="0.0" class="f-mark"/><polyline points="49.6,196.0 60.9,196.0 72.2,196.0 83.4,196.0 94.7,196.0 106.0,195.9 117.2,195.7 128.5,195.8 139.8,195.6 151.1,196.0 162.3,194.9 173.6,192.0 184.9,186.2 196.1,184.1 207.4,170.9 218.7,132.4 229.9,169.6 241.2,176.3 252.5,174.0 263.8,172.9 275.0,165.8 286.3,180.0 297.6,183.9 308.8,135.7 320.1,189.0 331.4,189.0 342.6,190.0 353.9,194.5 365.2,186.5 376.4,109.3 387.7,171.0 399.0,151.7 410.2,175.0 421.5,176.0 432.8,151.4 444.1,162.1 455.3,153.1 466.6,169.5 477.9,164.3 489.1,180.3 500.4,184.7 511.7,190.0 522.9,190.4 534.2,191.4 545.5,192.9 556.8,194.7 568.0,194.9 579.3,195.5 590.6,194.8 601.8,195.7 613.1,195.9 624.4,195.9" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="44.0" y="211" text-anchor="middle" class="f-soft">-1</text><text x="156.7" y="211" text-anchor="middle" class="f-soft">-0.5</text><text x="269.4" y="211" text-anchor="middle" class="f-soft">0</text><text x="382.1" y="211" text-anchor="middle" class="f-soft">0.5</text><text x="494.8" y="211" text-anchor="middle" class="f-soft">1</text><text x="607.5" y="211" text-anchor="middle" class="f-soft">1.5</text><line x1="269.4" x2="269.4" y1="34" y2="196" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><text x="265.4" y="42" text-anchor="end" class="f-soft">baseline</text><text x="630" y="224" text-anchor="end" class="f-soft">dot height above the baseline, em</text><text x="44" y="10">bars: naskh (Amiri) · sd 0.317 em · 38.0% below baseline</text><text x="44" y="24">line: nastaliq (Gulzar) · sd 0.434 em · 26.5% below baseline</text></svg><figcaption data-t="f-cap3">Figure 3. How high the same dots sit above the baseline in naskh and in nastaliq.</figcaption></figure>
+      <p data-t="f-p3">Nastaliq sets the same lines about 20% narrower than naskh, so its dots are denser (1.49 to the em against 1.2); it draws them 1.4 times as large and spreads them higher (a spread of 0.43 em against 0.32). In naskh 38.0% of the dots fall below the baseline, as many as belong to the letters that put their dots below; in nastaliq, whose words step down to the line, only 26.5% do. In FitzGerald's English 2,840 dots, 2.53%, have a place to land, and 3.2% if the dots of punctuation were counted. The name has none: he spells it <i>Symurgh</i>.</p>
+    </section>
+
+    <section data-t="s-limits">
+      <h2>limits</h2>
+      <ul>
+        <li><b>A typed text, not a manuscript.</b> The count is of Ganjoor's Unicode text. Manuscripts dot differently and often leave dots out.</li>
+        <li><b>Joined or split.</b> Whether the name is written <span lang="fa">سیمرغ</span> or <span lang="fa">سی مرغ</span> is Ganjoor's typing, not necessarily Attar's, and the gold count depends on it.</li>
+        <li><b>Two fonts.</b> Another naskh or nastaliq would move every dot. The positions depend on these fonts and this shaper.</li>
+        <li><b>Not independent.</b> The letter check shares its letter table with the sorting of dots into layers.</li>
+        <li><b>The English landing</b> is by count, not by alignment: no Persian line is matched to an English one.</li>
+        <li><b>The source script.</b> The script that fetched the text from Ganjoor is not in the repository, so the Persian data cannot be rebuilt from its source by the repository alone.</li>
+      </ul>
+    </section>
+
+    <section data-t="s-data">
+      <h2>data and code</h2>
+      <p>The code and data are at <a href="https://github.com/hamedyaghoobian/attar-conference-of-birds">github.com/hamedyaghoobian/attar-conference-of-birds</a> (MIT): <code>data/manteq-ganjoor.json</code> and <code>data/fitzgerald.json</code> hold the texts, <code>tools/fitzgerald.py</code> parses the English, and <code>tools/extract.py</code> shapes every line, finds and sorts the dots, runs the letter check and writes the data. The data the piece runs on is in <code>data/naskh/</code>, <code>data/nastaliq/</code> and <code>data/english/</code> on the site: the dots as packed coordinates with a flag for their layer, each line's text, and the fonts.</p>
+    </section>
+
+    <section data-t="s-refs">
+      <h2>references</h2>
+      <ul class="nt-refs">
+        <li>Attar, Farid al-Din. <i>Manṭiq al-Ṭayr</i>. Ganjoor. <a href="https://ganjoor.net/attar/manteghotteyr">ganjoor.net/attar/manteghotteyr</a>.</li>
+        <li>FitzGerald, Edward. “Bird-Parliament.” In <i>Letters and Literary Remains of Edward FitzGerald</i>. London, 1889. Transcription at <a href="https://sacred-texts.com/isl/bp/bp01.htm">sacred-texts.com/isl/bp</a>.</li>
+        <li>Hosny, Khaled. Amiri. Cozens, Simon. Gulzar. Duffner, Georg, and Octavio Pardo. EB Garamond. All SIL Open Font License 1.1. HarfBuzz, for shaping.</li>
+      </ul>
+    </section>
+
+    <section data-t="s-cite">
+      <h2>how to cite</h2>
+      <p>Yaghoobian, Hamed. 2026. “What the Birds Leave.” <i>Readings, Otherwise</i>, no. 2. Interactive work, 1 November 2026. <a href="https://hamedyaghoobian.com/readings-otherwise/what-the-birds-leave/">https://hamedyaghoobian.com/readings-otherwise/what-the-birds-leave/</a>. CC BY 4.0; code MIT. These notes were written with Claude, a language model, from numbers computed from the piece's data.</p>
+    </section>
+  </article>
+</main>
+
+<nav class="fp-thumb" aria-label="Move" data-ta="thumb-a">
+  <a href="../" rel="up" data-t="thumb-up-piece">up · what the birds leave</a>
+</nav>
+
+<div class="fp-help" id="fp-help" role="dialog" aria-modal="true" aria-labelledby="fp-help-t" hidden>
+  <div class="fp-help__box">
+    <div class="fp-help__head"><h2 id="fp-help-t" data-t="help-title">keys on this page</h2><button type="button" data-fp-help-close aria-label="Close"><span class="fp-k">esc</span></button></div>
+    <div class="fp-help__body"></div>
+    <p class="fp-help__note" data-t="help-note">Keys never fire while you type.</p>
+  </div>
+</div>
+
+<script src="../../lang.js?v=2"></script>
+<script src="fa.js?v=1"></script>
+<script src="../../piece.js?v=7"></script>
+</body>
+</html>
