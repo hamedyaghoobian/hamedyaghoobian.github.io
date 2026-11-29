@@ -85,10 +85,10 @@ permalink: /readings-otherwise/
       <span class="fp-row__x" aria-hidden="true">→</span>
     </a>
     <div class="fp-row__body" data-t="r5-b">
-      <p class="ro-row__line">Plants in eight books, lit by the soul each text gives them. 5,202 plants, 6,628 readings</p>
+      <p class="ro-row__line">Plants in eight books, lit by the soul each text gives them. 5,267 plants, 6,628 readings</p>
       <dl class="fp-spec ro-spec">
         <dt>taken out</dt><dd>every word but the plants</dd>
-        <dt>left</dt><dd>5,202 plants in the six books of No. 4, with Saadi's Golestan and Bustan</dd>
+        <dt>left</dt><dd>5,267 plants in the six books of No. 4, with Saadi's Golestan and Bustan</dd>
         <dt>light</dt><dd>the ladder of souls: a thing, plant life, the animal soul, the human soul, after Avicenna and Rumi</dd>
       </dl>
       <p class="ro-note">The six books of <em>What the Animals Know</em>, with Saadi's <em>Golestan</em>, <bdi lang="fa">گلستان</bdi>, and <em>Bustan</em> beside them, with every word taken out but the plants, each lit by how high the text lifts it up the tradition's own ladder: Avicenna's vegetative, animal and rational souls, and Rumi's <bdi lang="fa">از جمادی مردم و نامی شدم</bdi>, I died as mineral and became a plant. More than half the plants are not plants but people: the cypress is a stature, the rose a cheek. The rest are wood or flowers, and the poems skip the middle of the ladder: twelve plants in eight books are given a sense true to plants. When a plant speaks, it is most often in Parvin, whose rose answers the thorn; the <em>Shahnameh</em> has one talking tree, and it tells Alexander he will die.</p>
@@ -104,10 +104,10 @@ permalink: /readings-otherwise/
       <span class="fp-row__x" aria-hidden="true">→</span>
     </a>
     <div class="fp-row__body" data-t="r4-b">
-      <p class="ro-row__line">Animals in six books, lit by the mind each text gives them. 12,413 animals, 17,989 readings</p>
+      <p class="ro-row__line">Animals in six books, lit by the mind each text gives them. 12,539 animals, 17,989 readings</p>
       <dl class="fp-spec ro-spec">
         <dt>taken out</dt><dd>every word but the animals</dd>
-        <dt>left</dt><dd>12,413 animals in Kalila wa Dimna, the Conference of the Birds, the Shahnameh, the Masnavi, Marzban-nameh and Parvin E'tesami's Divan</dd>
+        <dt>left</dt><dd>12,539 animals in Kalila wa Dimna, the Conference of the Birds, the Shahnameh, the Masnavi, Marzban-nameh and Parvin E'tesami's Divan</dd>
         <dt>light</dt><dd>how much mind the text gives each one, after Wagschal's <em>Minding Animals</em></dd>
       </dl>
       <p class="ro-note">Six books of Persian literature, <em>Kalila wa Dimna</em>, <bdi lang="fa">کلیله و دمنه</bdi>, Attar's <em>Conference of the Birds</em>, Ferdowsi's <em>Shahnameh</em>, Rumi's <em>Masnavi</em>, Varavini's <em>Marzban-nameh</em> and Parvin E'tesami's <em>Divan</em>, with every word taken out but the animals, each lit by how much mind the text gives it, in the terms of Steven Wagschal's <em>Minding Animals</em>. The fables are bright: the jackals scheme with human minds. The epic is dim: its horses are counted, given and ridden, and its lions are mostly men. Of the horses given a mind, two in five have names. Rumi's animals are mostly people in disguise, but his dogs are given minds of their own; and Parvin, the one modern poet, reads her animals most truly of all, with Rumi close behind.</p>
@@ -176,4 +176,4 @@ permalink: /readings-otherwise/
 
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}?v=1">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}?v=2"></script>
-<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=10"></script>
+<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=11"></script>
