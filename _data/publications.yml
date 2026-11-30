@@ -9,6 +9,8 @@
 #   students:  names as in _data/students.yml, shown with their class year
 #   project:   a project page on this site
 #   pdf:       a link to the paper, if Scholar's own link isn't the one you want
+#   venue:     where it appeared, shown before Scholar's citation line
+#   openreview: the paper's OpenReview page
 #   authors:   the author line to show, when Scholar's is incomplete or wrong
 #   hidden:    true to leave a paper off the page (Scholar errors, duplicates)
 #
@@ -25,6 +27,8 @@
   category: student
   students: ["Sebastian Montalvo"]
   project: /projects/multi-agents-llm-financial-trading-framework
+  venue: "NeurIPS 2025 Workshop on Generative AI in Finance"
+  openreview: https://openreview.net/forum?id=yc5Vv8y7hj
 
 # Sole-authored
 - id: "5Ax8m6sAAAAJ:W7OEmFMy1HYC"   # The Writer In-between
