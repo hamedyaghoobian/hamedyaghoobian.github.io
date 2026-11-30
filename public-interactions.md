@@ -57,9 +57,9 @@ wide: true
 <span class="pub-year">{% if p.id == newest %}<span class="fp-live" title="newest"></span><span class="sr-only">newest: </span>{% endif %}{{ p.year | default: "n.d." }}</span>
 <div class="pub-body">
 {% if link and link != "" %}<a class="pub-title" href="{{ link }}">{{ p.title }}</a>{% else %}<span class="pub-title">{{ p.title }}</span>{% endif %}
-{% if note.type or p.citation != "" %}<span class="pub-venue">{% if note.type %}<span class="fp-tag">{{ note.type }}</span> {% endif %}{{ p.citation }}</span>{% endif %}
+{% if note.type or note.venue or p.citation != "" %}<span class="pub-venue">{% if note.type %}<span class="fp-tag">{{ note.type }}</span> {% endif %}{% if note.venue %}{{ note.venue }}{% if p.citation != "" %} · {% endif %}{% endif %}{{ p.citation }}</span>{% endif %}
 <span class="pub-authors">{{ byline | replace: "Hamed Yaghoobian", "<strong>Hamed Yaghoobian</strong>" }}</span>
-{%- if note.students or note.project %}
+{%- if note.students or note.project or note.openreview %}
 <span class="pub-more">
 {%- if note.students %}<span class="pub-students">with student researcher{% if note.students.size > 1 %}s{% endif %}
 {%- for name in note.students -%}
@@ -67,6 +67,7 @@ wide: true
 {%- endfor -%}
 </span>{% endif -%}
 {%- if note.project %}<a class="pub-project" href="{{ note.project | relative_url }}">project page →</a>{% endif -%}
+{%- if note.openreview %}<a class="pub-project" href="{{ note.openreview }}">OpenReview →</a>{% endif -%}
 </span>
 {%- endif %}
 </div>
