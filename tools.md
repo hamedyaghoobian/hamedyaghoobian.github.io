@@ -3,7 +3,7 @@ layout: page
 title: Companions
 permalink: /tools/
 wide: true
-dek: "Interactive companions to something else: a course, a philosopher, a classroom. What the work is made with is in 08 Commons."
+dek: "Interactive tools, each made to go alongside something else."
 ---
 {%- comment -%}
   Companions (05, still at /tools/): a numbered index that opens in place. Each row is a
