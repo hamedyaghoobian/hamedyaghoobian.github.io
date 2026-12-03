@@ -36,11 +36,13 @@ wide: true
   </summary>
   <div class="fp-row__body">
     <p class="fp-label tl-sub">Computer Science Program at Muhlenberg College</p>
-    <p class="tl-desc">A comprehensive digital platform currently under development for the upcoming Spring 2027 course, CSI 205: AI and Data Ethics. This tool will serve as a central hub for students to engage with ethical challenges in artificial intelligence through interactive modules and case studies.</p>
+    {%- comment -%} The course's term, worded from the date: upcoming, this term, or since. {%- endcomment -%}
+    {%- include term-status.html term="Spring 2027" %}
+    <p class="tl-desc">A comprehensive digital platform {% if term_status == "scheduled" %}currently under development for the upcoming Spring 2027 course, CSI 205: AI and Data Ethics{% elsif term_status == "live" %}for CSI 205: AI and Data Ethics, in use this term (Spring 2027) and still being developed{% else %}for CSI 205: AI and Data Ethics, first taught in Spring 2027{% endif %}. This tool will serve as a central hub for students to engage with ethical challenges in artificial intelligence through interactive modules and case studies.</p>
     {% include project-figure.html id="ethics-figure" script="ethics-lenses-figure.js" note="Lenses after the Markkula Center's framework for ethical decision-making · focus the figure, then 1–6" class="project-figure--wide" %}
     <dl class="fp-spec tl-spec">
       <dt>status</dt><dd>Work in Progress: this project is currently in active development.</dd>
-      <dt>launch</dt><dd>Spring 2027 (CSI 205: AI and Data Ethics)</dd>
+      <dt>{% if term_status == "scheduled" %}launch{% else %}launched{% endif %}</dt><dd>Spring 2027 (CSI 205: AI and Data Ethics)</dd>
       <dt>goal</dt><dd>Enhancing computer science education with practical ethical frameworks.</dd>
       <dt>feedback</dt><dd>We welcome your insights during this development phase. Please share your feedback or suggestions via email at <a href="mailto:hamedyaghoobian@muhlenberg.edu">hamedyaghoobian@muhlenberg.edu</a>.</dd>
     </dl>
