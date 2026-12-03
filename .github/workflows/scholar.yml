@@ -6,8 +6,12 @@ name: Update publications from Google Scholar
 # Fetches the Scholar profile into _data/scholar.json (scripts/fetch_scholar.py),
 # commits it only when something changed, opens an issue listing any new paper
 # not yet filed in _data/publications.yml, and redeploys the site. If Scholar
-# blocks or stalls the request, the fetch gives up after 10 minutes, the job
-# ends quietly and the saved data stays as it was.
+# blocks or stalls the request, the fetch gives up (after at most 10 minutes),
+# the saved data stays as it was, and the run ends marked failed so it shows
+# in the Actions tab (and GitHub's failed-run email) instead of passing quietly.
+# Scholar turns GitHub's servers away often; running
+#   python3 scripts/fetch_scholar.py
+# from your own machine and committing _data/scholar.json always works.
 on:
   schedule:
     - cron: '17 6 * * 1'   # Mondays, 06:17 UTC
@@ -41,6 +45,7 @@ jobs:
       # Scholar sometimes stalls requests from GitHub instead of refusing
       # them; without a limit this step could hang for hours.
       - name: Fetch Google Scholar
+        id: fetch
         timeout-minutes: 10
         continue-on-error: true
         env:
@@ -80,3 +85,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+
+      # Last, so the steps above still run: a blocked fetch fails the run.
+      - name: Say if Scholar blocked the fetch
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error title=Google Scholar blocked the fetch::Nothing was updated. Run scripts/fetch_scholar.py from your own machine and commit _data/scholar.json."
+          exit 1

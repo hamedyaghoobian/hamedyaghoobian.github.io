@@ -3,7 +3,7 @@
 
 Run weekly by .github/workflows/scholar.yml (and by hand: python3
 scripts/fetch_scholar.py). Scholar has no official API and sometimes blocks
-automated requests; when that happens this exits cleanly and leaves the last
+automated requests; when that happens this exits with status 2 and leaves the last
 good _data/scholar.json in place, so the site never loses its list.
 
 What it writes is Scholar's data only. How each paper is presented — its
@@ -110,10 +110,10 @@ def main():
         data = fetch(previous)
     except Exception as e:  # blocked, captcha, network, parse change…
         print(f"Scholar fetch failed, keeping the saved data: {e!r}", file=sys.stderr)
-        return 0
+        return 2   # the saved data is untouched; a non-zero exit lets the workflow say so
     if not data["publications"]:
         print("Scholar returned no publications; keeping the saved data.", file=sys.stderr)
-        return 0
+        return 2
 
     # Only rewrite when something changed, so "last updated" means the data moved.
     comparable = {k: v for k, v in previous.items() if k != "updated"}
