@@ -3,7 +3,6 @@ layout: page
 title: Commons
 permalink: /commons/
 wide: true
-dek: "Engines, models and data, each with its code, its licence and how far along it is."
 ---
 {%- comment -%}
   Commons (08): what the readings are made with, kept apart from the pieces
@@ -14,6 +13,8 @@ dek: "Engines, models and data, each with its code, its licence and how far alon
   the links out. j / k step the rows, enter opens one.
 {%- endcomment -%}
 <div class="tl">
+
+<p class="ro-intro">What the pieces are made with, set loose on its own. Engines, models and data, each with its code and its licence, some still being made. Take them, use them, build on them.</p>
 
 <div class="fp-toolbar tl-bar">
   <p class="fp-label">2 entries · an engine and a model</p>

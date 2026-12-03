@@ -3,7 +3,6 @@ layout: page
 title: Companions
 permalink: /tools/
 wide: true
-dek: "Course platforms, study companions and classroom tools: three for teaching, one experiment."
 ---
 {%- comment -%}
   Companions (05, still at /tools/): a numbered index that opens in place. Each row is a
@@ -14,6 +13,8 @@ dek: "Course platforms, study companions and classroom tools: three for teaching
   _sass/faceplate/pages/_tools.scss.
 {%- endcomment -%}
 <div class="tl">
+
+<p class="ro-intro">Things to use beside something else: a course, a book, a classroom. Small machines for learning and teaching, most of them still being built.</p>
 
 <div class="fp-toolbar tl-bar">
   <div class="fp-seg" role="group" aria-label="Show">
