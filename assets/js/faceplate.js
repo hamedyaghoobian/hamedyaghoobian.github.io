@@ -1,7 +1,7 @@
 // The faceplate's keys.
 //
 // Three levels, the same keys at each:
-//   site      0–7 press a section key · \ turns the theme knob · i (or ?) lists the keys
+//   site      0–8 press a section key · \ turns the theme knob · i (or ?) lists the keys
 //   section   j / k step through the list · enter opens · / finds · letters filter
 //   page      j / k step through the parts · [ ] go to the page before / after
 //   anywhere  esc goes up one level
@@ -96,7 +96,7 @@
   const help = () => $('#fp-help');
   function helpRows() {
     const site = [
-      ...(FP.ownsDigits ? [] : [['0–7', tr('press a section key')]]),
+      ...(FP.ownsDigits ? [] : [['0–8', tr('press a section key')]]),
       ['\\', tr('turn the theme knob: light · dark · auto')],
       ['i', tr('these keys (? works too)')],
     ];
@@ -158,7 +158,7 @@
     }
     if (e.defaultPrevented) return;
 
-    if (/^[0-7]$/.test(k)) { if (FP.ownsDigits) return;   // a readings piece keeps the numbers (piece.js)
+    if (/^[0-8]$/.test(k)) { if (FP.ownsDigits) return;   // a readings piece keeps the numbers (piece.js)
       if (press($(`.fp-strip a[data-key="${k}"]`))) e.preventDefault(); return; }
     if (k === '?') { e.preventDefault(); openHelp(); return; }
     if (k === '\\') { e.preventDefault(); window.FPTheme && FPTheme.cycle(); return; }

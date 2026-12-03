@@ -1,12 +1,11 @@
 ---
 layout: page
-title: Tools & Projects
+title: Companions
 permalink: /tools/
 wide: true
-dek: This section showcases interactive tools and applications I've developed, exploring innovative ways to engage with textual content using artificial intelligence.
 ---
 {%- comment -%}
-  Tools (05): a numbered index that opens in place. Each row is a
+  Companions (05, still at /tools/): a numbered index that opens in place. Each row is a
   <details>: title, kind, and a live dot if the tool is still being built.
   Open, it gives the description, the tool's figure, its spec and the link
   out. The filter is a segmented key (a all · e educational · p
@@ -14,6 +13,8 @@ dek: This section showcases interactive tools and applications I've developed, e
   _sass/faceplate/pages/_tools.scss.
 {%- endcomment -%}
 <div class="tl">
+
+<p class="ro-intro">Things to use beside something else: a course, a book, a classroom. Small machines for learning and teaching, most of them still being built.</p>
 
 <div class="fp-toolbar tl-bar">
   <div class="fp-seg" role="group" aria-label="Show">
@@ -130,10 +131,6 @@ dek: This section showcases interactive tools and applications I've developed, e
 
 </div>
 
-<section class="tl-about" aria-labelledby="tl-about-t">
-  <h2 class="fp-label" id="tl-about-t">about these tools</h2>
-  <p>These projects represent explorations at the intersection of AI technology and humanistic inquiry. They aim to make complex philosophical and textual content more accessible through innovative interfaces while maintaining the depth and nuance of the original works.</p>
-</section>
 
 </div>
 
@@ -154,7 +151,7 @@ dek: This section showcases interactive tools and applications I've developed, e
       var at = document.querySelector('.tl-row.fp-at');
       if (at && at.hidden && window.FP && FP.setAt) FP.setAt(null);
     }
-    [['a', 'all', 'show all tools'], ['e', 'educational', 'educational only'], ['p', 'experimental', 'experimental only']].forEach(function (k) {
+    [['a', 'all', 'show all companions'], ['e', 'educational', 'educational only'], ['p', 'experimental', 'experimental only']].forEach(function (k) {
       window.FP && FP.add({ key: k[0], label: k[2], run: function () { show(k[1]); } });
     });
   })();

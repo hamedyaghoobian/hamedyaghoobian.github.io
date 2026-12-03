@@ -24,6 +24,7 @@ header_pages:
   - tools.md
   - readings-otherwise.md
   - poems.md
+  - commons.md
 
 # Custom variables
 google_analytics: G-R39YNYB88S  # Replace with your Measurement ID
