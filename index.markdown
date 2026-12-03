@@ -10,8 +10,9 @@ list_title: " "
   against the projects that work on it, and the path as a line through time.
   The newest thing on the site wears the red dot.
 
-  By hand: each key's one line of text (this term, the latest news, the
-  newest reading, the tool) and the path. Everything drawn is read from
+  By hand: each key's one line of text (the latest news, the newest
+  reading, the tool) and the path. The teaching key's term comes from the
+  date, through _includes/term-status.html. Everything drawn is read from
   _data/, the section pages' own front matter and markup, or poems.json.
 {%- endcomment -%}
 {%- assign S = site.data.scholar -%}
@@ -53,16 +54,27 @@ list_title: " "
     <ol class="hm-keys__grid">
 
       {%- comment -%} 1 teaching: sections taught each term, oldest to newest; this term live, the next one dashed {%- endcomment -%}
-      {%- assign terms = PED.terms | reverse -%}
+      {%- assign terms = PED.terms | reverse -%}{%- assign now_t = "" -%}{%- assign now_c = "" -%}{%- assign next_t = "" -%}{%- assign next_c = "" -%}
       <li data-fp-part><a href="{{ '/pedagogy/' | relative_url }}">
         <span class="hm-key__top"><span class="hm-key__n">01</span><span class="hm-key__t">teaching</span></span>
         <span class="hm-fig hm-fig--bars" aria-hidden="true">
           {%- for tm in terms -%}{%- assign n = 0 -%}{%- for c in tm.courses -%}{%- assign n = n | plus: c.n -%}{%- endfor -%}
-          <i class="{% if tm.status == 'live' %}is-live{% elsif tm.status == 'scheduled' %}is-next{% endif %}" style="--v:{{ n }}" title="{{ tm.term }}: {{ n }} sections"></i>
+          {%- include term-status.html term=tm.term -%}
+          {%- if term_status == "live" -%}{%- assign now_t = tm.term -%}{%- assign now_c = tm.courses | map: "code" | join: " · CSI " -%}
+          {%- elsif term_status == "scheduled" and next_t == "" -%}{%- assign next_t = tm.term -%}{%- assign next_c = tm.courses | map: "code" | join: " · CSI " -%}{%- endif %}
+          <i class="{% if term_status == 'live' %}is-live{% elsif term_status == 'scheduled' %}is-next{% endif %}" style="--v:{{ n }}" title="{{ tm.term }}: {{ n }} sections"></i>
           {%- endfor -%}
         </span>
-        <span class="hm-key__now">this term: CSI 102 · CSI 330</span>
-        <span class="hm-key__m">fall 2026 · {{ terms | size }} terms</span></a></li>
+        {%- if now_t != "" %}
+        <span class="hm-key__now">this term: CSI {{ now_c }}</span>
+        <span class="hm-key__m">{{ now_t | downcase }} · {{ terms | size }} terms</span></a></li>
+        {%- elsif next_t != "" %}
+        <span class="hm-key__now">next term: CSI {{ next_c }}</span>
+        <span class="hm-key__m">{{ next_t | downcase }} · {{ terms | size }} terms</span></a></li>
+        {%- else %}
+        <span class="hm-key__now">between terms</span>
+        <span class="hm-key__m">{{ terms | size }} terms</span></a></li>
+        {%- endif %}
 
       {%- comment -%} 2 research: one dot per project, filled while it is still going {%- endcomment -%}
       {%- assign live = 0 -%}

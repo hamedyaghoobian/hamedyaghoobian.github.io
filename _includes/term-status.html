@@ -1,0 +1,16 @@
+{%- comment -%}
+  Which term is it? Sets `term_status` for one term name ("Fall 2026"):
+  "live" when the build date falls in it, "scheduled" when it is still
+  ahead, "" when it is past. The date decides, so the site moves to the
+  next term on its own; deploy.yml rebuilds every day to keep up.
+  Spring is January to May, summer June and July, fall August to December.
+  Usage: {% include term-status.html term=t.term %}
+{%- endcomment -%}
+{%- assign ts_m = site.time | date: "%-m" | plus: 0 -%}
+{%- assign ts_s = 3 -%}{%- if ts_m <= 5 -%}{%- assign ts_s = 1 -%}{%- elsif ts_m <= 7 -%}{%- assign ts_s = 2 -%}{%- endif -%}
+{%- assign ts_now = site.time | date: "%Y" | plus: 0 | times: 10 | plus: ts_s -%}
+{%- assign ts_p = include.term | downcase | split: " " -%}
+{%- assign ts_t = 3 -%}{%- if ts_p[0] == "spring" -%}{%- assign ts_t = 1 -%}{%- elsif ts_p[0] == "summer" -%}{%- assign ts_t = 2 -%}{%- endif -%}
+{%- assign ts_key = ts_p[1] | plus: 0 | times: 10 | plus: ts_t -%}
+{%- assign term_status = "" -%}
+{%- if ts_key == ts_now -%}{%- assign term_status = "live" -%}{%- elsif ts_key > ts_now -%}{%- assign term_status = "scheduled" -%}{%- endif -%}

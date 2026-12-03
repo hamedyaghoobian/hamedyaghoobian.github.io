@@ -23,13 +23,11 @@ courses:
 # what follows the " · " on the page.
 terms:
   - term: "Spring 2027"
-    status: scheduled
     courses:
       - { code: "240", name: "Computer Organization", n: 1 }
       - { code: "370", name: "CUE Computer Science Seminar", n: 1 }
       - { code: "205", name: "AI and Data Ethics", n: 1, tag: "new course" }
   - term: "Fall 2026"
-    status: live
     courses:
       - { code: "102", name: "Intro to Game Programming with Python", n: 2, note: "two sections" }
       - { code: "330", name: "Machine Learning", n: 1, lm: true }
@@ -86,14 +84,17 @@ terms:
   the matrix and the list can't drift apart. Hover a course (its column
   head, a bar, or its name in a row) to light its column and read its run.
   To add a term, add it at the top of `terms`; a new course also needs a
-  column in `courses`.
+  column in `courses`. Which term is now, and which are still ahead, comes
+  from the date (_includes/term-status.html), not from the list.
 {%- endcomment -%}
-{%- assign total = 0 -%}{%- assign taught_codes = "" -%}
-{%- for t in page.terms -%}{%- unless t.status == "scheduled" -%}{%- for c in t.courses -%}{%- assign total = total | plus: c.n -%}{%- unless taught_codes contains c.code -%}{%- assign taught_codes = taught_codes | append: c.code | append: " " -%}{%- endunless -%}{%- endfor -%}{%- endunless -%}{%- endfor -%}
+{%- assign total = 0 -%}{%- assign taught_codes = "" -%}{%- assign first_t = "" -%}{%- assign last_t = "" -%}{%- assign next_t = "" -%}
+{%- for t in page.terms -%}{%- include term-status.html term=t.term -%}
+{%- if term_status == "scheduled" -%}{%- assign next_t = t.term -%}{%- else -%}{%- if last_t == "" -%}{%- assign last_t = t.term -%}{%- endif -%}{%- assign first_t = t.term -%}
+{%- for c in t.courses -%}{%- assign total = total | plus: c.n -%}{%- unless taught_codes contains c.code -%}{%- assign taught_codes = taught_codes | append: c.code | append: " " -%}{%- endunless -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
 {%- assign taught_n = taught_codes | split: " " | size -%}
 <div class="tm" id="tm">
   <div class="tm-bar">
-    <p class="fp-label tm-bar__sum">Fall 2021 – Fall 2026 · {{ total }} sections of {{ taught_n }} courses · Spring 2027 scheduled</p>
+    <p class="fp-label tm-bar__sum">{{ first_t }} – {{ last_t }} · {{ total }} sections of {{ taught_n }} courses{% if next_t != "" %} · {{ next_t }} scheduled{% endif %}</p>
     <p class="fp-label tm-bar__keys"><span class="fp-k">j</span><span class="fp-k">k</span>terms · <span class="fp-k">enter</span>open</p>
   </div>
 
@@ -110,9 +111,9 @@ terms:
 
   <ol class="tm-terms">
     {%- for t in page.terms -%}
-    {%- assign tn = 0 -%}{%- for c in t.courses -%}{%- assign tn = tn | plus: c.n -%}{%- endfor %}
-    <li class="tm-row{% if t.status %} tm-row--{{ t.status }}{% endif %}" data-fp-part>
-      <h2 class="tm-term">{% if t.status == "live" %}<span class="fp-live" title="this term"></span>{% endif %}{{ t.term }}{% if t.status == "scheduled" %} <span class="tm-term__s">(scheduled)</span>{% elsif t.status == "live" %} <span class="tm-term__s">now</span>{% endif %}</h2>
+    {%- assign tn = 0 -%}{%- for c in t.courses -%}{%- assign tn = tn | plus: c.n -%}{%- endfor -%}{%- include term-status.html term=t.term %}
+    <li class="tm-row{% if term_status != "" %} tm-row--{{ term_status }}{% endif %}" data-fp-part>
+      <h2 class="tm-term">{% if term_status == "live" %}<span class="fp-live" title="this term"></span>{% endif %}{{ t.term }}{% if term_status == "scheduled" %} <span class="tm-term__s">(scheduled)</span>{% elsif term_status == "live" %} <span class="tm-term__s">now</span>{% endif %}</h2>
       <span class="tm-cells" aria-hidden="true">
         {%- for col in page.courses -%}
         {%- assign hit = t.courses | where: "code", col.code | first -%}
@@ -138,7 +139,7 @@ terms:
     <span class="tm-cells">
       {%- for col in page.courses -%}
       {%- assign cn = 0 -%}
-      {%- for t in page.terms -%}{%- unless t.status == "scheduled" -%}{%- assign hit = t.courses | where: "code", col.code | first -%}{%- if hit -%}{%- assign cn = cn | plus: hit.n -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
+      {%- for t in page.terms -%}{%- include term-status.html term=t.term -%}{%- unless term_status == "scheduled" -%}{%- assign hit = t.courses | where: "code", col.code | first -%}{%- if hit -%}{%- assign cn = cn | plus: hit.n -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
       <span class="tm-col" data-c="{{ col.code }}">{% if cn > 0 %}{{ cn }}{% else %}–{% endif %}</span>
       {%- endfor -%}
     </span>

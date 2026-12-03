@@ -8,6 +8,11 @@ on:
   # Started by the Google Scholar workflow after it commits new data (a
   # commit pushed by a workflow doesn't trigger this one), or by hand.
   workflow_dispatch:
+  # Every morning, so the pages that read the date move on by themselves:
+  # the current term on Teaching and the home page, and the "now" line on
+  # Student Research.
+  schedule:
+    - cron: '23 9 * * *'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
