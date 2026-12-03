@@ -3,7 +3,7 @@ layout: page
 title: Companions
 permalink: /tools/
 wide: true
-dek: "Interactive tools, each made to go alongside something else."
+dek: "Course platforms, study companions and classroom tools: three for teaching, one experiment."
 ---
 {%- comment -%}
   Companions (05, still at /tools/): a numbered index that opens in place. Each row is a
@@ -130,10 +130,6 @@ dek: "Interactive tools, each made to go alongside something else."
 
 </div>
 
-<section class="tl-about" aria-labelledby="tl-about-t">
-  <h2 class="fp-label" id="tl-about-t">about these companions</h2>
-  <p>Each of these was made to be used alongside something else, for learning, teaching or reading.</p>
-</section>
 
 </div>
 

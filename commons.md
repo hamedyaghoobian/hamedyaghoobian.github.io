@@ -3,7 +3,7 @@ layout: page
 title: Commons
 permalink: /commons/
 wide: true
-dek: "Engines, models and data, made along the way and given back for anyone to use, cite and build on."
+dek: "Engines, models and data, each with its code, its licence and how far along it is."
 ---
 {%- comment -%}
   Commons (08): what the readings are made with, kept apart from the pieces
@@ -82,9 +82,5 @@ dek: "Engines, models and data, made along the way and given back for anyone to 
 
 </div>
 
-<section class="tl-about" aria-labelledby="tl-about-t">
-  <h2 class="fp-label" id="tl-about-t">about the commons</h2>
-  <p>Some of what gets built for a project is useful beyond it. Those parts are released here on their own, each with its code, its licence and how far along it is.</p>
-</section>
 
 </div>
