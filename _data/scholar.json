@@ -1,7 +1,7 @@
 {
  "profile": "https://scholar.google.com/citations?user=5Ax8m6sAAAAJ",
  "name": "Hamed Yaghoobian",
- "citedby": 95,
+ "citedby": 96,
  "hindex": 4,
  "i10index": 4,
  "cites_per_year": {
@@ -11,7 +11,7 @@
   "2023": 11,
   "2024": 17,
   "2025": 30,
-  "2026": 21
+  "2026": 22
  },
  "publications": [
   {
@@ -38,7 +38,7 @@
    "title": "The Writer In-between: A Post-phenomenological Analysis of LLMs and their Implications for Writer-Tool Relations",
    "year": 2025,
    "citation": "Journal of Human-Technology Relations 3, 1-18, 2025",
-   "cites": 26
+   "cites": 27
   },
   {
    "id": "5Ax8m6sAAAAJ:Tyk-4Ss8FVUC",
@@ -177,5 +177,5 @@
    "cites": 0
   }
  ],
- "updated": "2026-11-15T17:44:42+00:00"
+ "updated": "2026-12-03T04:57:14+00:00"
 }
