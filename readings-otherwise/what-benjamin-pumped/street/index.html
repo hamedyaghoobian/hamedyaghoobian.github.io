@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Benjamin Pumped · One-Way Street, Filling Station</title>
+<meta name="description" content="Walter Benjamin's 'Filling Station' (One-Way Street, 1928), one sheet at a time: his sentence on the front, a 2026 reading on the back, a card index to keep fragments in, one drop of oil, and five new signs.">
+<script>
+  // framed by the website: the framing page carries the credits
+  try { if (window.self !== window.top) document.documentElement.classList.add("embed"); } catch (e) { document.documentElement.classList.add("embed"); }
+</script>
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  .embed .colophon { display: none; }
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..100,400..900;1,100,400..500&family=Geist+Mono:wght@400..500&family=Jost:ital,wght@0,400..500;1,400&family=Old+Standard+TT:wght@700&display=swap">
+<style>
+/* Layout: one DIN sheet at a time on a dark scanner lid, a card from the card index beside it (below it on phones); turn the sheet over, keep a card, move on, never back. */
+:root {
+  --lid: #141413;        /* scanner lid behind the sheet */
+  --chalk: #d8d4ca;      /* UI text on the lid */
+  --dim: #8b877e;        /* secondary UI text */
+  --rule: #2c2b28;
+  --ink: #1b1a17;        /* first run: black */
+  --red: #c42a1c;        /* second run: red, printed on afterwards */
+  --newsprint: #e1ddd3;  /* 1928 paper */
+  --laser: #f3f2ee;      /* 2026 paper */
+  --card: #d6d2c7;       /* index card */
+  --sign: #1d4f9e;       /* German one-way sign blue: the only control colour */
+  --sign-ink: #ffffff;
+  --f-print: "Jost", "Futura", "Century Gothic", sans-serif;                     /* Benjamin's sentences (after Renner's Futura, 1927) */
+  --f-arrow: "Old Standard TT", "Century Schoolbook", Georgia, serif;           /* lettering on Stone's cover arrows */
+  --f-job: "Archivo", "Helvetica Neue", Arial, sans-serif;                       /* the jobbing printer's grotesque, labels, red overprints */
+  --f-screen: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;    /* 2026 */
+  color-scheme: dark;
+}
+html, body { height: 100%; overflow-x: clip; }
+[hidden] { display: none !important; }
+body {
+  background: var(--lid);
+  color: var(--chalk);
+  font: 400 15px/1.55 var(--f-job);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stage {
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "bar bar" "street notes" "controls notes";
+  column-gap: 36px; row-gap: 14px;
+  padding-block: 16px 20px;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+.bar {
+  grid-area: bar;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font: condensed 600 12.5px/1 var(--f-job); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+}
+.bar b { color: var(--chalk); font-weight: 600; }
+.count { font: 400 12px/1 var(--f-screen); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.street { grid-area: street; display: grid; place-items: center; min-height: 0; perspective: 2200px; }
+.sheet {
+  width: min(100%, calc((100svh - 150px) * 1.4142));
+  min-width: min(100%, 280px);
+  aspect-ratio: 1.4142;
+  max-width: 100%;
+  container-type: inline-size;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.sheet.oiling { touch-action: none; cursor: crosshair; }
+.sheet:focus-visible .card { box-shadow: 0 0 0 3px var(--lid), 0 0 0 5px var(--chalk); }
+.card {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.3,.1,.2,1);
+  rotate: var(--skew, 0deg);
+}
+.sheet.flipped .card { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-color: var(--newsprint);
+  background-image: radial-gradient(ellipse 80% 75% at 50% 45%, transparent 55%, rgba(40,30,10,.10)), var(--paper, none);
+  background-size: 100% 100%, 900px auto;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+.face.back { transform: rotateY(180deg); background-position: 0 0, 37% 61%; }
+.new .face { background-color: var(--laser); background-image: radial-gradient(ellipse 90% 80% at 50% 40%, transparent 60%, rgba(0,0,0,.05)); }
+.content { position: absolute; inset: 0; display: flex; align-items: center; }
+.ghost { position: absolute; inset: 0; transform: scaleX(-1); opacity: .075; filter: blur(.6px); pointer-events: none; }
+.new .ghost { opacity: .05; }
+.ghost img { filter: grayscale(1) blur(2px) contrast(.8); }
+
+/* Benjamin's print */
+.txt {
+  margin: 0; padding-left: 12%; max-width: 74%;
+  font: 440 var(--fs, 3.9cqw)/1.3 var(--f-print); letter-spacing: -.005em;
+  text-shadow: 0 0 .5px rgba(27,26,23,.7);
+  text-wrap: pretty;
+}
+.txt.short { --fs: 4.6cqw; }
+.screen { margin: 0; padding-left: 12%; max-width: 72%; font: 400 3.15cqw/1.5 var(--f-screen); }
+.screen.big { font-size: 5cqw; font-weight: 500; }
+.edge-word { position: absolute; right: 0; transform: translateX(50%); white-space: nowrap; padding: 0 !important; max-width: none !important; }
+.cursor { display: inline-block; width: .58em; height: 1.15em; background: var(--ink); vertical-align: -.2em; animation: blink 1.06s steps(1) infinite; }
+.cursor.static { animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* D1: Stone's arrow sign */
+.arrow-sign { position: relative; display: block; width: var(--aw, 60cqw); aspect-ratio: 100 / 36; filter: drop-shadow(.5cqw .7cqw 0 rgba(27,26,23,.16)); }
+.arrow-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arrow-sign .lbl { position: absolute; left: 17%; right: 14%; top: 50%; translate: 0 -52%; text-align: center; white-space: nowrap; font: 700 var(--al, 5cqw)/1 var(--f-arrow); letter-spacing: -.005em; color: var(--ink); }
+.signpost { position: relative; margin: 0; padding-left: 12cqw; display: flex; flex-direction: column; align-items: flex-start; gap: 1.4cqw; --aw: 62cqw; --al: 5.4cqw; }
+.signpost::before { content: ""; position: absolute; left: 39cqw; top: 40%; height: 120cqw; width: 2.2cqw; background: var(--ink); z-index: 0; }
+.signpost > * { position: relative; z-index: 1; }
+.plate-s { display: inline-block; background: #efebe2; box-shadow: inset 0 0 0 .45cqw var(--ink); padding: .9cqw 1.6cqw; font: condensed 700 2.5cqw/1.2 var(--f-job); letter-spacing: .05em; text-transform: uppercase; }
+
+/* title sheet */
+.title-wrap { display: flex; align-items: center; gap: 6%; width: 100%; height: 100%; padding: 0 7%; box-sizing: border-box; }
+.title-wrap.mirror { flex-direction: row-reverse; }
+.title-wrap figure { margin: 0; height: 84%; flex: 0 0 auto; aspect-ratio: 891 / 1200; max-width: 46%; }
+.title-wrap figure img, .plate img, .object img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.12) brightness(1.02); mix-blend-mode: multiply; }
+.title-wrap figure img { object-fit: contain; }
+.title-sign { --aw: 40cqw; --al: 3.5cqw; }
+.title-wrap.mirror .title-sign { align-self: flex-end; margin-bottom: 8%; }
+.title { margin: 2cqw 0 0 3%; font: 500 2.6cqw/1.1 var(--f-print); text-transform: uppercase; letter-spacing: .18em; }
+
+/* archive plates */
+.plate { position: absolute; inset: 5.5% 6% 6.5%; overflow: hidden; }
+.plate::after, .object figure::after { content: ""; position: absolute; inset: 0; background-image: var(--paper, none); background-size: 900px auto; mix-blend-mode: multiply; opacity: .55; pointer-events: none; }
+
+/* the four small forms, D2 overprint */
+.object { display: flex; align-items: center; gap: 6%; width: 100%; height: 100%; padding: 0 7%; box-sizing: border-box; }
+.object.mirror { flex-direction: row-reverse; }
+.object figure { position: relative; margin: 0; aspect-ratio: var(--ar); height: auto; flex: 0 0 auto; width: min(44.7cqw, calc(58cqw * var(--ar))); }
+.object figure img { object-fit: cover; }
+.object figure .word.over { position: absolute; left: var(--ox, 40%); top: var(--oy, auto); bottom: var(--ob, 12%); margin: 0; width: max-content; max-width: 60cqw;
+  color: var(--red); mix-blend-mode: multiply; font: extra-condensed 900 10.5cqw/.86 var(--f-job); text-transform: uppercase; rotate: -2.5deg; translate: .35cqw -.2cqw;
+  text-shadow: .25cqw .12cqw 0 rgba(196,42,28,.16); z-index: 1; }
+.object figure .word.over small { display: block; font: condensed 600 2.4cqw/1 var(--f-job); letter-spacing: .12em; margin-bottom: .6cqw; }
+.object.mirror .screen { align-self: flex-end; margin-bottom: 9%; }
+.object .screen { padding-left: 0; font-size: 4.2cqw; max-width: none; }
+.spacer { flex: 0 1 52%; align-self: stretch; }
+
+/* D2: stamp on the new signs */
+.stamp { position: absolute; top: 7%; right: 7%; padding: .5cqw 1cqw; border: .45cqw double var(--red); color: var(--red);
+  font: extra-condensed 800 1.9cqw/1 var(--f-job); letter-spacing: .06em; text-transform: uppercase; rotate: -4deg; opacity: .88; mix-blend-mode: multiply; z-index: 2; }
+
+/* new signs, 2026 */
+.spec { display: flex; flex-direction: column; justify-content: center; gap: 4cqw; width: 100%; height: 100%; padding: 0 12%; box-sizing: border-box; }
+.spec h2 { margin: 0; font: condensed 800 5.4cqw/1 var(--f-job); text-transform: uppercase; letter-spacing: .02em; }
+.spec h2::before { content: ""; display: block; width: 7cqw; height: .45cqw; background: var(--ink); margin-bottom: 2.2cqw; }
+.spec p { margin: 0; font: 400 2.75cqw/1.55 var(--f-screen); max-width: 64ch; }
+.answers { display: flex; flex-direction: column; justify-content: center; gap: 1.6cqw; width: 100%; height: 100%; padding: 0 12%; box-sizing: border-box; }
+.answers small { font: 400 2.2cqw/1.3 var(--f-screen); }
+.answers strong { font: 500 4.6cqw/1.12 var(--f-print); text-transform: uppercase; letter-spacing: .05em; }
+.answers em { font: italic 400 2.6cqw/1.3 var(--f-print); }
+
+.credit { align-items: flex-end; }
+.credit p { margin: 0 0 6% 12%; font: 440 1.9cqw/1.4 var(--f-print); }
+.credit p.screen { font: 400 1.7cqw/1.4 var(--f-screen); }
+
+/* M2: one drop of oil */
+.lens { position: absolute; width: 24cqw; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none; z-index: 3;
+  background-color: var(--newsprint); background-repeat: no-repeat; filter: grayscale(1) contrast(1.12);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 6px 18px rgba(0,0,0,.35); }
+.lens i::before, .lens i::after { content: ""; position: absolute; background: var(--ink); opacity: .7; }
+.lens i::before { left: 50%; top: 30%; bottom: 30%; width: 1px; }
+.lens i::after { top: 50%; left: 30%; right: 30%; height: 1px; }
+.drop { position: absolute; width: 2.2cqw; height: 2.6cqw; translate: -50% -60%; z-index: 2;
+  border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%;
+  background: radial-gradient(circle at 36% 30%, rgba(255,255,255,.4) 0 9%, #2c2216 24%, #110c07 72%);
+  box-shadow: 0 0 0 .5cqw rgba(70,50,20,.18), 0 0 1.6cqw .9cqw rgba(70,50,20,.12); }
+.stain { position: absolute; width: 3.2cqw; height: 3.2cqw; translate: -50% -50%; border-radius: 50%; background: #3a2c18; opacity: .3; filter: blur(1px); }
+
+/* controls */
+.controls { grid-area: controls; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hint { color: var(--dim); font-size: 14px; min-height: 1.5em; flex: 1 1 200px; margin: 0; }
+.hint.warn { color: var(--chalk); }
+button { font: condensed 600 14px/1 var(--f-job); letter-spacing: .12em; text-transform: uppercase; border: 0; cursor: pointer; border-radius: 0; }
+button:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; }
+button:disabled { cursor: default; }
+.btns { display: flex; gap: 14px; align-items: center; flex-wrap: nowrap; }
+.ctl { display: inline-flex; align-items: center; gap: 7px; background: transparent; color: var(--chalk); padding: 12px 2px; box-shadow: inset 0 -1px 0 var(--dim); }
+.ctl:hover:not(:disabled) { box-shadow: inset 0 -1px 0 var(--chalk); }
+.ctl:disabled { color: #5d5a53; box-shadow: inset 0 -1px 0 #3a3935; }
+.ctl svg { width: 15px; height: 13px; flex: none; }
+.ctl[aria-pressed="true"] { background: var(--chalk); color: var(--lid); padding-inline: 8px; }
+.oil.used svg .can { fill: none; }
+.oneway { display: inline-flex; align-items: center; background: var(--sign); color: var(--sign-ink); padding: 8px 12px 8px 14px; border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 4px var(--sign-ink); }
+.oneway svg { width: 64px; height: 18px; display: block; }
+.oneway:hover { filter: brightness(1.12); }
+
+/* D3: the notes as a card from the card index */
+.notes { grid-area: notes; align-self: center; position: relative; min-width: 0;
+  background-color: var(--card); color: var(--ink); padding: 18px 20px 30px; margin-top: 30px;
+  background-image: radial-gradient(circle at 50% calc(100% - 13px), var(--lid) 0 5px, transparent 5.5px), repeating-linear-gradient(to bottom, transparent 0 23px, rgba(27,26,23,.09) 23px 24px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% calc(100% - var(--rule-top, 62px) - 30px);
+  background-position: 0 0, 0 var(--rule-top, 62px);
+  box-shadow: var(--filed, 0 0 0 transparent), 0 10px 24px rgba(0,0,0,.35);
+  transition: box-shadow .16s; }
+.notes.laser { background-color: var(--laser); }
+.notes .tab { position: absolute; right: 16px; top: -17px; height: 17px; padding: 0 10px; background: inherit; background-image: none; font: 500 11px/17px var(--f-screen); color: var(--ink); z-index: 2; }
+.notes .tab:empty { display: none; }
+.notes .kicker { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font: condensed 600 11.5px/1.3 var(--f-job); letter-spacing: .16em; text-transform: uppercase; color: #57534b; }
+.notes.laser .kicker { border-bottom-style: dashed; }
+.notes .kicker.spec-k { color: var(--ink); }
+.notes h2 { margin: 0 0 8px; font: 600 18px/1.25 var(--f-job); color: var(--ink); text-wrap: balance; }
+.notes p.g { margin: 0; color: #2b2925; font-size: 15px; line-height: 24px; }
+.notes .side { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed rgba(27,26,23,.35); font: 400 12.5px/1.5 var(--f-screen); color: #4a463f; }
+
+/* end of the street */
+.end { justify-self: start; align-self: start; width: 100%; max-width: 760px; display: grid; gap: 22px; padding-top: 8px; }
+.end-h { margin: 0; font: 500 clamp(22px, 3vw, 30px)/1.2 var(--f-print); letter-spacing: .04em; }
+.drawer h3, .set label { margin: 0 0 12px; font: condensed 600 13px/1.3 var(--f-job); letter-spacing: .16em; text-transform: uppercase; color: var(--chalk); display: block; }
+.set label { text-transform: none; letter-spacing: 0; font: 400 14px/1.5 var(--f-job); }
+.drawer p { margin: 0; color: var(--dim); }
+.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.kc { width: 148px; min-height: calc(148px * 105 / 74); box-sizing: border-box; background: var(--card); color: var(--ink); padding: 10px; rotate: var(--r, 0deg); box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.kc.laser { background: var(--laser); }
+.kc header { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.kc .sig { font: 500 11px/1 var(--f-screen); white-space: nowrap; }
+.kc .voice { font: condensed 600 10.5px/1.15 var(--f-job); letter-spacing: .06em; text-transform: uppercase; text-align: right; }
+.kc .b { margin: 0; font: 440 13px/1.35 var(--f-print); }
+.kc .m { margin: 0; font: 400 12px/1.45 var(--f-screen); }
+.kc .pic { aspect-ratio: 3 / 4; background-size: cover; filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; }
+.kc .pic.zoom { background-size: 384px auto; background-repeat: no-repeat; background-color: var(--newsprint); aspect-ratio: 1; position: relative; width: 128px; max-width: 100%; margin-inline: auto; }
+.kc .pic .drop { width: 10px; height: 12px; left: 50%; top: 50%; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; max-width: 520px; }
+.set label { grid-column: 1 / -1; }
+.set input { font: 500 16px/1.2 var(--f-job); padding: 10px 10px 8px; background: var(--card); color: var(--ink); border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; min-width: 0; }
+.set input:focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+.set button { background: var(--chalk); color: var(--lid); padding: 12px 14px; }
+.yours { container-type: inline-size; width: min(100%, 520px); margin: 0; background: var(--laser); color: var(--ink); padding: 5cqw; box-sizing: border-box; position: relative; }
+.yours .arrow-sign { --aw: 80cqw; }
+.yours .lbl { font: extra-condensed 800 min(8cqw, calc(110cqw / var(--len, 8)))/1 var(--f-job); text-transform: uppercase; }
+.yours .stamp { top: 4%; right: 4%; font-size: 3cqw; }
+.yours figcaption { margin-top: 4cqw; font: 400 3.2cqw/1.4 var(--f-screen); }
+.again { justify-self: start; }
+
+/* about */
+.colophon { max-width: 66ch; margin: 0 auto; padding-block: 32px 64px; color: #b2aea4; font: 400 15px/1.6 var(--f-job); border-top: 1px solid var(--rule); }
+.colophon h2 { font: condensed 600 13px/1 var(--f-job); letter-spacing: .16em; text-transform: uppercase; color: var(--chalk); margin: 28px 0 12px; }
+.colophon h2:first-child { margin-top: 0; }
+.colophon p { margin: 0 0 12px; }
+.colophon ol { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 4px; font-size: 14px; color: var(--dim); }
+.colophon a { color: var(--chalk); text-underline-offset: 2px; }
+
+/* phones: portrait DIN sheet, card below */
+@media (max-width: 700px) {
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; grid-template-areas: "bar" "street" "controls" "notes"; min-height: 0; }
+  .bar { flex-wrap: wrap; }
+  .sheet { width: min(100%, calc((100svh - 190px) / 1.4142)); aspect-ratio: 1 / 1.4142; min-width: min(100%, 240px); }
+  .txt { --fs: 6.4cqw; padding-left: 10%; max-width: 82%; }
+  .txt.short { --fs: 7.2cqw; }
+  .screen { font-size: 5.3cqw; padding-left: 10%; max-width: 80%; }
+  .screen.big { font-size: 8cqw; }
+  .signpost { padding-left: 8cqw; --aw: 84cqw; --al: 7cqw; gap: 2.4cqw; }
+  .signpost::before { left: 44cqw; height: 160cqw; width: 3cqw; }
+  .plate-s { font-size: 4.4cqw; padding: 1.4cqw 2.4cqw; box-shadow: inset 0 0 0 .7cqw var(--ink); }
+  .title-wrap, .title-wrap.mirror { flex-direction: column; justify-content: center; align-items: flex-start; gap: 5%; padding: 0 10%; }
+  .title-wrap figure { height: 56%; max-width: 100%; }
+  .title-wrap.mirror .title-sign { align-self: auto; margin: 0; }
+  .title-sign { --aw: 78cqw; --al: 6.8cqw; }
+  .title { font-size: 5cqw; }
+  .plate { inset: 5% 6% 6%; }
+  .object, .object.mirror { flex-direction: column; justify-content: center; align-items: flex-start; gap: 5%; padding: 0 10%; }
+  .object figure { width: min(80cqw, calc(87.7cqw * var(--ar))); }
+  .object figure .word.over { left: 6%; top: var(--oy-m, auto); bottom: var(--ob-m, -5%); font-size: 15cqw; max-width: 80cqw; }
+  .object figure .word.over small { font-size: 4cqw; }
+  .object .screen { font-size: 6.6cqw; }
+  .object.mirror .screen { align-self: auto; margin: 0; }
+  .spacer { flex: 0 0 62%; align-self: auto; }
+  .stamp { font-size: 3.6cqw; }
+  .spec { padding: 0 10%; gap: 6cqw; }
+  .spec h2 { font-size: 9cqw; }
+  .spec h2::before { width: 12cqw; height: .8cqw; margin-bottom: 4cqw; }
+  .spec p { font-size: 4.5cqw; }
+  .answers { padding: 0 10%; gap: 3cqw; }
+  .answers small { font-size: 4cqw; }
+  .answers strong { font-size: 8cqw; }
+  .answers em { font-size: 4.6cqw; }
+  .credit p { font-size: 4cqw; margin: 0 0 10% 10%; }
+  .credit p.screen { font-size: 3.6cqw; }
+  .lens { width: 38cqw; }
+  .drop { width: 3.4cqw; height: 4cqw; }
+  .notes { align-self: start; padding: 16px 16px 30px; }
+  .oneway svg { width: 48px; }
+  .btns { gap: 12px; }
+  .kc { width: calc(50% - 6px); min-height: 0; }
+}
+@media (max-width: 420px) { .ctl .long { display: none; } }
+@media (max-width: 359px) {
+  .notes { background-image: none, repeating-linear-gradient(to bottom, transparent 0 23px, rgba(27,26,23,.09) 23px 24px); }
+  .keep .t { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .cursor { animation: none; }
+  .notes { transition: none; }
+}
+</style>
+
+<main class="stage">
+  <div class="bar"><span><b>One-Way Street</b> · Filling Station</span><span class="count" id="count"></span></div>
+  <div class="street" id="street"></div>
+  <div class="controls">
+    <p class="hint" id="hint" aria-live="polite">Tap the sheet to turn it over.</p>
+    <div class="btns">
+      <button class="ctl keep" id="keep" type="button" aria-label="Keep this side as a card. Your cards open at the end of the street.">
+        <svg viewBox="0 0 15 13" aria-hidden="true"><rect x=".5" y="1.5" width="14" height="10" fill="none" stroke="currentColor"/><path d="M3 5h9M3 8h6" stroke="currentColor"/></svg><span class="t">Keep</span>
+      </button>
+      <button class="ctl turn" id="turn" type="button">Turn<span class="long"> over</span></button>
+      <button class="ctl oil" id="oil" type="button" aria-pressed="false" aria-label="Oil: one drop for the whole street" hidden>
+        <svg viewBox="0 0 15 13" aria-hidden="true"><path class="can" d="M2 6h7v6H2z" fill="currentColor" stroke="currentColor"/><path d="M9 7l5-4M4 6V4h3v2" fill="none" stroke="currentColor"/></svg>Oil
+      </button>
+      <button class="oneway" id="next" type="button" aria-label="Next sheet. There is no way back.">
+        <svg viewBox="0 0 64 18" aria-hidden="true"><path d="M2 6.5h44V1l16 8-16 8v-5.5H2z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <aside class="notes" id="notes" aria-labelledby="n-title">
+    <span class="tab" id="n-tab" aria-hidden="true"></span>
+    <p class="kicker" id="n-kicker"></p>
+    <h2 id="n-title"></h2>
+    <p class="g" id="n-text"></p>
+    <p class="side" id="n-side"></p>
+  </aside>
+</main>
+
+<section class="colophon">
+  <h2>Walter Benjamin</h2>
+  <p>Walter Benjamin (1892–1940) was a German-Jewish critic, essayist and translator, born in Berlin. He never held a university post. He lived by writing: reviews, newspaper pieces, translations of Proust and Baudelaire, and, from about 1927 to 1933, radio talks. He is best known now for the essay on the work of art in the age of its technological reproducibility (1935–36) and for the <i>Arcades Project</i>, a huge unfinished collection of notes and quotations about nineteenth-century Paris that he worked on from 1927 until his death. In 1940, fleeing the Nazis, he died at Portbou on the French–Spanish border.</p>
+  <h2>One-Way Street</h2>
+  <p><i>Einbahnstraße</i> appeared with Rowohlt in Berlin in 1928. It is a book of about sixty short prose pieces, each titled like something you might pass in a city street: a filling station, a breakfast room, a building site, a lost-and-found office, a notice that says "Post No Bills". Together they read like a walk down one street. Benjamin made his argument in the shape of the book itself: in a fast-changing world, writing should leave the big, closed book behind and work in small, public, printed forms. "Filling Station" is the first piece, and the one that says so.</p>
+  <h2>Why read it in 2026</h2>
+  <p>Benjamin wrote about a press, a radio and an advertising industry that were reshaping who could write and who could read. Much of what he describes has come back in new form: endless short public writing, machines that write, opinions as the fuel of large systems. The backs of the sheets are a reading from 2026. The last six sheets go further and try his method on things he never saw. They are speculation, clearly marked, and not Benjamin's words.</p>
+  <h2>How to read this page</h2>
+  <p>Each sheet carries Benjamin’s sentence on the front, in our own translation from the 1928 first edition. Tap a sheet, or press F, to turn it over. Keep (K) files the side you are looking at as a card; the cards stay in a drawer until the end of the street. On the last photograph you get one drop of oil (O). The blue one-way sign, the right arrow key or a swipe left takes you on. There is no way back, as in the title. Nothing you keep, oil or write leaves this page.</p>
+  <h2>Type and ink</h2>
+  <p>Benjamin’s sentences are set in Jost, a free typeface modelled on Paul Renner’s Futura (1927). The arrows copy the lettering on Sasha Stone’s cover, a bold roman with bracketed serifs; Old Standard TT is our nearest free match, not the original. Labels, notes and the red overprints are in Archivo, a plain grotesque. In <i>Die neue Typographie</i> (1928) Jan Tschichold recommended plain sans serif for this kind of printing, and red as the second colour. The 2026 backs are in Geist Mono, a screen typeface. Red here is always a second run, printed on afterwards. Several documents in the photographs are set in blackletter (Fraktur), still common in German print at the time; we leave it in the photographs and do not imitate it. The card labels imitate the sigla of the <i>Arcades</i> notes, such as N1a,8: T stands for Tankstelle, then the sheet number, and a marks the back of a sheet.</p>
+  <h2>Pictures</h2>
+  <ol>
+    <li>Cover photomontage by Sasha Stone, <i>Einbahnstraße</i>, Rowohlt, 1928. Public domain. Also enlarged as a detail. <a href="https://commons.wikimedia.org/wiki/File:Walter_Benjamin_-_Einbahnstra%C3%9Fe,_Rowohlt_Verlag,_1928.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Lewis Hine, riveters on the Empire State Building, 1930–31. Public domain. Also enlarged as a detail. <a href="https://commons.wikimedia.org/wiki/File:Lewis_Hine_Tri_nytovaci.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Roll lathe, Westphalia, 1931. Bundesarchiv, Bild 102-12606 / CC BY-SA 3.0 de. <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12606,_Westfalen,_Walzendrehbank.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Composing room, Amsterdam, about 1928. Stadsarchief Amsterdam. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Stadsarchief_Amsterdam,_Afb_ANWN00004000001.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li><i>Der Austausch</i>, first leaflet of the Bauhaus students, Weimar, May 1919, woodcut by Eberhard Schrammen. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Der_Austausch._Erstes_Flugblatt,_Mai_1919.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li><i>Das junge Deutschland</i>, exhibition brochure, Hannover, 1928. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Das_junge_Deutschland._Ausstellung_der_deutschen_Jugend_1928,_Hannover,_S._00a.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li><i>Arbeiter-Illustrierte-Zeitung</i>, cover, March 1925. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Arbeiter-Illustrierte-Zeitung_March_1925_Cover.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Election posters on an advertising column, Berlin, 1932. Bundesarchiv, Bild 183-R99205 / CC BY-SA 3.0 de. <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R99205,_Berlin,_Wahlwerbung_Landtagswahl_an_Litfa%C3%9Fs%C3%A4ule.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Rotary press, Anzeiger-Hochhaus, Hannover, 1927. Photographer unknown. Public domain. <a href="https://commons.wikimedia.org/wiki/File:1927_anonym_Fotografie_Anzeiger-Hochhaus,_Rotation.webp" target="_blank" rel="noopener">Commons</a></li>
+    <li>Willem van de Poll, machine hall, 1931. Nationaal Archief, CC0. <a href="https://commons.wikimedia.org/wiki/File:Hal_met_machines,_Bestanddeelnr_252-0367.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Propeller turbine for the Kachlet power station on the Danube, on display, 1931. Bundesarchiv, Bild 102-11047 / CC BY-SA 3.0 de. <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-11047,_Propeller-Turbine_im_Donau-Kachlet-Grosskraftwerk.jpg" target="_blank" rel="noopener">Commons</a></li>
+    <li>Lewis Hine, power house mechanic working on a steam pump, 1920. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Lewis_Hine_Power_house_mechanic_working_on_steam_pump.jpg" target="_blank" rel="noopener">Commons</a></li>
+  </ol>
+  <p>All pictures are converted to greyscale and cropped. The CC BY-SA pictures, as changed here, are shared under the same licence.</p>
+</section>
+
+<script>
+(() => {
+  // t: note heading. g: the reader's note. side: a short line under the note.
+  const S = [
+    { kind: "sign",
+      front: "This street is called<br>Asja-Lacis-Street<br>after her who<br>as an engineer<br>cut it through the author",
+      back: "",
+      t: "Who cut the street",
+      g: "Walter Benjamin (1892–1940) was a Berlin critic and essayist. His book <i>One-Way Street</i> opens with this dedication to Asja Lācis, a Latvian theatre director he met on Capri in 1924. She drew his thinking towards politics, and he put her name on a street sign. On the book’s cover Sasha Stone photographed one-way arrows; here the dedication is set on one.",
+      side: "Tap the sheet to turn it over. The blue sign moves on. This street runs one way." },
+    { kind: "title", img: "0b",
+      front: "One-Way Street<span>Filling Station</span>",
+      back: "One-Way Street<span>Charging Point</span>",
+      t: "A book shaped like a street",
+      g: "<i>Einbahnstraße</i>, Rowohlt, 1928: about sixty short pieces, each titled like something you pass in a city, a shop sign, a notice, a house number, a building site. The cover is a photomontage of street signs by Sasha Stone. “Filling Station” is the first piece, and it explains why the book looks like this. The cover’s arrows are lettered in a bold roman; the arrow on this sheet repeats them in English.",
+      side: "Back of the sheet: the same sign in 2026." },
+    { kind: "text",
+      front: "The construction of life is at present far more in the power of facts than of convictions.",
+      back: "The facts arrive by the second now, already ranked.",
+      t: "Facts over convictions",
+      g: "Benjamin wrote this in a Germany shaken by hyperinflation and street politics, where events moved faster than anyone’s beliefs. “The construction of life” means how people actually put their lives together. His word for “power”, <i>Gewalt</i>, also means force.",
+      side: "Keep (K) files the side you are looking at as a card. The cards stay in a drawer until the end of the street." },
+    { kind: "plate", img: "1a", pos: "50% 45%",
+      t: "Under construction",
+      g: "Lewis Hine, riveters on the Empire State Building, New York, 1930–31. A life built out of facts: steel, height, a schedule." },
+    { kind: "text",
+      front: "And of such facts as have almost never and nowhere yet become the basis of convictions.",
+      back: "Counts, scores, rankings: facts no one would stand up for.",
+      t: "Facts nobody believes in",
+      g: "The world is changing faster than people’s ideas about it. The next sentences ask what writing should do under those conditions." },
+    { kind: "plate", img: "1a", pos: "50% 45%", zoom: 2.4, origin: "51% 45%", detail: true,
+      alt: "Photograph, detail: bolt heads on a steel joint, and a riveter's tool.",
+      t: "Bolts",
+      g: "The same photograph by Lewis Hine, enlarged: bolt heads on a steel joint and a riveter’s tool with its hose. A building is made of many small facts like these." },
+    { kind: "text",
+      front: "Under these circumstances, true literary activity cannot claim to take place within a literary {{frame;}} that is rather the usual expression of its sterility.",
+      back: "The frames have pixel sizes now: 9&#8202;:&#8202;16, 280 characters, a context {{window.}}",
+      t: "Out of the frame",
+      g: "Here Benjamin turns on his own trade. Writing that stays inside “literature”, the novel and the bound book, he calls sterile. He was a literary critic when he wrote this. The book you are walking through is his attempt at another kind of writing.",
+      side: "Watch the last word of the line: it doesn’t fit the frame." },
+    { kind: "plate", img: "0b", pos: "50% 18%", zoom: 1.9, origin: "50% 18%", detail: true,
+      alt: "Photograph, detail: one of the one-way arrows from Sasha Stone's cover, enlarged.",
+      t: "A sign without a street",
+      g: "Sasha Stone’s cover, enlarged: one of its one-way arrows, cut loose from the street. Benjamin set his small forms against “the pretentious, universal gesture of the book” (his words, our translation). On this page the book itself never appears whole." },
+    { kind: "text",
+      front: "Significant literary effect can come about only in strict alternation between doing and writing;",
+      back: "The writing does the doing now: a sentence, typed, is carried out. What is left to alternate with?",
+      t: "Doing and writing",
+      g: "Benjamin never kept a steady post. He lived on journalism, reviews and translation, and from about 1927 to 1933 on radio talks as well. For him, writing had to be one activity among others in the world, not a retreat from it.",
+      side: "This page alternates too: a sheet of writing, then a picture of doing." },
+    { kind: "plate", img: "4a_doing", pos: "50% 40%",
+      t: "Doing",
+      g: "A roll lathe in a Westphalian works, 1931." },
+    { kind: "text",
+      front: "it must develop the inconspicuous forms that suit its influence in active communities better than the pretentious, universal gesture of the book,",
+      back: "The universal gesture isn’t the book any more. It is the app that wants to be everything.",
+      t: "Small forms",
+      g: "The “universal gesture of the book” is the big work that claims to speak to everyone, forever. Benjamin prefers small forms that work in a particular place, for particular people, now. Six years later, in “The Author as Producer” (1934), he praised newspapers whose readers became writers." },
+    { kind: "plate", img: "5a", pos: "50% 50%",
+      t: "Setting type",
+      g: "A composing room in Amsterdam, about 1928: an operator at a typesetting machine that casts each line in hot metal. Every small form passed through a room like this before it reached the street." },
+    { kind: "object", img: "6_leaflets", ar: "700/989", pre: "in", front: "Leaflets", back: "in group chats", ov: "--ox:58%;--ob:4%;--ob-m:-9%",
+      t: "Leaflets",
+      g: "<i>Der Austausch</i>, the first leaflet published by the students of the Staatliches Bauhaus in Weimar, May 1919, a month after the school opened. The woodcut is by Eberhard Schrammen. The red word is our second run, in a plain sans serif." },
+    { kind: "object", img: "6_brochures", ar: "799/1200", front: "Brochures", back: "READMEs",
+      t: "Brochures",
+      g: "A brochure for the youth exhibition <i>Das junge Deutschland</i>, Hannover, 1928, the year <i>One-Way Street</i> appeared. Its lettering is blackletter too." },
+    { kind: "object", img: "6_magazine", ar: "849/1200", front: "Magazine articles", over: "Magazine<br>articles", back: "newsletters",
+      t: "Magazine articles",
+      g: "The <i>Arbeiter-Illustrierte-Zeitung</i>, March 1925, a mass-circulation picture magazine for workers. From 1930 it became famous for John Heartfield’s photomontage covers. The masthead is blackletter." },
+    { kind: "object", img: "6_posters", ar: "800/569", front: "Posters", back: "stickers", ov: "--oy:8%;--ob:auto;--oy-m:-4%;--ob-m:auto",
+      t: "Posters",
+      g: "Election posters on an advertising column, Berlin, 1932. The street as a page anyone could read. The column mixes blackletter with bold sans serif." },
+    { kind: "text", short: true,
+      front: "Only this prompt language shows itself equal to the moment in its effect.",
+      back: "{{cursor}}",
+      t: "Prompt",
+      g: "Benjamin’s German word is <i>prompte</i>: quick, ready, on time. A language equal to the moment answers it at once." },
+    { kind: "plate", img: "7a", pos: "50% 50%",
+      t: "The page becomes a machine",
+      g: "The rotary press of the <i>Hannoverscher Anzeiger</i>, 1927, in the paper’s new high-rise." },
+    { kind: "text",
+      front: "Opinions are to the giant apparatus of social life what oil is to machines;",
+      back: "Now the apparatus collects the oil. Every reaction is logged and learned from.",
+      t: "Opinions as oil",
+      g: "The image turns mechanical. Opinions don’t drive society, Benjamin says; they lubricate it. What matters is how they are applied." },
+    { kind: "plate", img: "8a", pos: "50% 50%",
+      t: "The giant apparatus",
+      g: "A machine hall, 1931, photographed by Willem van de Poll." },
+    { kind: "text",
+      front: "one does not stand in front of a turbine and pour machine oil over it.",
+      back: "Replies: 4,812", big: true,
+      t: "The wrong way",
+      g: "Pouring opinion over the whole machine at once. A turbine is too big to be helped that way, and too precise." },
+    { kind: "plate", img: "9a", pos: "50% 50%",
+      t: "Turbine",
+      g: "A propeller turbine for the Kachlet power station on the Danube, on display in an exhibition hall, January 1931." },
+    { kind: "text", short: true,
+      front: "One squirts a little of it into hidden rivets and joints that one has to know.",
+      back: "One comment, on line 212, from someone who knew to look there.",
+      t: "The right way",
+      g: "A little, in exactly the right place, which you have to know. The piece ends on a skill, not a statement. That is also the method of the whole book: short pieces, placed exactly." },
+    { kind: "plate", img: "10a", pos: "50% 68%", nat: [862, 1200], py: .68,
+      t: "The hand at the joint",
+      g: "Lewis Hine, a power house mechanic at a steam pump, 1920. In 1931 Benjamin wrote that photography, by enlarging, shows what the eye passes over; he called it the optical unconscious.",
+      side: "You have one drop of oil for the whole street. Oil (O) opens a lens. Nothing checks where you put it." },
+    { kind: "credit",
+      front: "Walter Benjamin, <i>One-Way Street</i>, 1928",
+      back: "Read again, 2026.",
+      t: "End of the first piece",
+      g: "Benjamin kept writing short pieces like these, which he called <i>Denkbilder</i>, “thought-images”, for the rest of his life. From 1927 he also gathered thousands of notes and quotations for the <i>Arcades Project</i>, which he never finished." },
+
+    // ---- speculative: new signs, 2026. Not by Benjamin.
+    { kind: "spec", title: "The street goes on",
+      body: "Benjamin died in 1940. The next signs are new. They are not his. They try his method on things he never saw.",
+      t: "Beyond 1940",
+      g: "Benjamin wrote from the objects of his own city: arcades, gloves, a filling station. The next five sheets do the same with ours. Each new sign answers a piece of <i>One-Way Street</i>, named on the back of the sheet.",
+      side: "Speculation, written in 2026. Not Benjamin’s words." },
+    { kind: "spec", title: "Autocomplete",
+      body: "Grey words run ahead of the cursor like a dog that knows the way home. Follow them and you arrive where everyone arrives. A writer of this decade is known by what they refuse: three suggestions a line, and a fourth taken on purpose, because it is wrong in an interesting way.",
+      answers: "Attested Auditor of Books", de: "Vereidigter Bücherrevisor",
+      t: "Answers “Attested Auditor of Books”",
+      g: "In that piece Benjamin argued that the printed book was nearing its end. Advertising was pulling writing out into the street, and the card index would take the book’s place. He called the book an outdated go-between for two card-index systems." },
+    { kind: "spec", title: "Disallow: /",
+      body: "The old notice on the fence forbade pasting anything onto it. The new one, which no person ever reads, forbids reading anything off it. Both are obeyed by the honest and ignored by the rest.",
+      answers: "Post No Bills", de: "Ankleben verboten!",
+      t: "Answers “Post No Bills”",
+      g: "Benjamin named a piece after the notice on fences and walls, and under it set out three sets of thirteen theses: on the writer’s technique, against snobs, and on the critic’s technique. The 2026 notice is a line in a file called robots.txt, which asks automated readers, now mostly AI crawlers, to stay out." },
+    { kind: "spec", title: "Recently Deleted",
+      body: "Whatever we throw away waits here for thirty days, the way a coat waits in a cloakroom for a ticket no one will bring. Then it is gone. In a life that keeps everything, this folder is the last place where something can still be lost.",
+      answers: "Lost-and-Found Office", de: "Fundbüro",
+      t: "Answers “Lost-and-Found Office”",
+      g: "Benjamin’s piece is about the first sight of a place, which is lost as soon as we know our way around it." },
+    { kind: "spec", title: "Low Battery",
+      body: "In the café people no longer sit by the window. They sit by the socket. The city is mapped again by its outlets, and a stranger will hand you a cable sooner than directions.",
+      answers: "Filling Station", de: "Tankstelle",
+      t: "Answers “Filling Station”",
+      g: "This piece, the one you just walked through. Benjamin’s station fills machines with oil. In 2026 the machines we carry are filled in public, wherever there is a socket." },
+    { kind: "spec", title: "To the Data Centre",
+      body: "Outside the city a building without windows hums at the temperature of a cellar and drinks from the river. The ancients met the cosmos in ecstasy; the moderns looked at it through a lens. We type into the dark, and the dark answers in a voice made of all of ours.",
+      answers: "To the Planetarium", de: "Zum Planetarium",
+      t: "Answers “To the Planetarium”",
+      g: "The last piece of <i>One-Way Street</i>. Benjamin wrote that the ancients met the cosmos in ecstasy, while modern people only look at it through instruments, and that technology should master not nature but the relation between nature and humanity. The First World War, he wrote, had shown what happens when it does not." },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const street = $("street"), count = $("count"), hint = $("hint");
+  const turnBtn = $("turn"), nextBtn = $("next"), keepBtn = $("keep"), oilBtn = $("oil"), notesEl = $("notes");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const src = (n) => `img/${n}.jpg`;
+  const stripTags = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
+  let i = 0, sheetEl = null, busy = false, turnedOnce = false, uid = 0;
+  const state = { cards: [], drop: null };
+  let oilMode = false, aim = null; // aim: {ix, iy} in image pixels
+
+  // ---- paper: cheap newsprint, made once on a canvas
+  (function paper() {
+    try {
+      const w = 900, h = 636, c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const g = c.getContext("2d");
+      const im = g.createImageData(w, h), d = im.data;
+      let seed = 1928;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let p = 0; p < d.length; p += 4) {
+        const v = 226 + (rnd() - .5) * 14;
+        d[p] = v; d[p + 1] = v - 3; d[p + 2] = v - 10; d[p + 3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+      g.lineCap = "round";
+      for (let k = 0; k < 2600; k++) {
+        const x = rnd() * w, y = rnd() * h, L = 3 + rnd() * 12, a = rnd() * Math.PI;
+        g.strokeStyle = rnd() < .62 ? "rgba(70,60,40,.10)" : "rgba(255,255,250,.18)";
+        g.lineWidth = .6 + rnd() * .5;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+      }
+      for (let k = 0; k < 40; k++) {
+        g.fillStyle = `rgba(60,45,25,${.15 + rnd() * .35})`;
+        g.beginPath(); g.arc(rnd() * w, rnd() * h, .4 + rnd() * 1.2, 0, 7); g.fill();
+      }
+      document.documentElement.style.setProperty("--paper", `url(${c.toDataURL("image/jpeg", .82)})`);
+    } catch (e) { /* plain paper colour stays */ }
+  })();
+
+  // ---- D1: Sasha Stone's arrow
+  const AP = "M0 0H25L32 7H70V1L100 18L70 35V29H32L25 36H0L11 18Z";
+  function arrow(label, cls = "") {
+    const id = "ar" + (++uid);
+    return `<span class="arrow-sign ${cls}"><svg viewBox="0 0 100 36" aria-hidden="true" focusable="false">` +
+      `<defs><clipPath id="${id}"><path d="${AP}"/></clipPath></defs>` +
+      `<path d="${AP}" fill="#efebe2" stroke="var(--ink)" stroke-width="10" clip-path="url(#${id})"/></svg>` +
+      `<span class="lbl">${label}</span></span>`;
+  }
+
+  function titleMarkup(s, side, ghost) {
+    const t = side === "front" ? s.front : s.back;
+    const label = t.split("<span>")[0], sub = t.replace(/^.*<span>(.*)<\/span>$/, "$1");
+    const fig = side === "front"
+      ? `<figure><img src="${src(s.img)}" alt="${ghost ? "" : "Sasha Stone's photomontage cover of Einbahnstraße, 1928"}"></figure>`
+      : `<figure></figure>`;
+    return `<div class="title-wrap${side === "back" ? " mirror" : ""}">${fig}<div class="title-sign">${arrow(label)}<p class="title">${sub}</p></div></div>`;
+  }
+
+  // ---- faces
+  function textBody(s, side) {
+    let t = side === "front" ? s.front : s.back;
+    if (!t) return "";
+    if (t === "{{cursor}}") return `<div class="content"><p class="screen big"><span class="cursor"></span></p></div>`;
+    let edge = "";
+    t = t.replace(/\{\{(.+?)\}\}/, (_, w) => { edge = w; return `<span class="edge-mark"></span><br>`; });
+    const cls = side === "front" ? `txt${s.short ? " short" : ""}` : `screen${s.big ? " big" : ""}`;
+    return `<div class="content"><p class="${cls}">${t}</p>${edge ? `<span class="edge-word ${cls}">${edge}</span>` : ""}</div>`;
+  }
+
+  function body(s, side, ghost) {
+    const f = side === "front";
+    switch (s.kind) {
+      case "sign": {
+        if (!f) return "";
+        const L = s.front.split("<br>");
+        return `<div class="content"><p class="signpost"><span class="plate-s">${L[0]}</span>${arrow(L[1])}<span class="plate-s">${L.slice(2).join("<br>")}</span></p></div>`;
+      }
+      case "title":
+        return titleMarkup(s, side, ghost);
+      case "plate":
+        if (!f) return "";
+        return `<div class="plate"><img src="${src(s.img)}" alt="" style="object-position:${s.pos}${s.zoom ? `;transform:scale(${s.zoom});transform-origin:${s.origin}` : ""}"></div>`;
+      case "object":
+        return f
+          ? `<div class="object"><figure style="--ar:${s.ar};${s.ov || ""}"><img src="${src(s.img)}" alt=""><p class="word over">${s.pre ? `<small>${s.pre}</small>` : ""}${s.over || s.front}</p></figure></div>`
+          : `<div class="object mirror"><span class="spacer"></span><p class="screen">${s.back}</p></div>`;
+      case "credit":
+        return `<div class="content credit"><p class="${f ? "" : "screen"}">${f ? s.front : s.back}</p></div>`;
+      case "spec":
+        if (f) return `<div class="spec"><h2>${s.title}</h2><p>${s.body}</p></div>`;
+        return s.answers ? `<div class="answers"><small>Answers, from 1928</small><strong>${s.answers}</strong><em>${s.de}</em></div>` : "";
+      default:
+        return textBody(s, side);
+    }
+  }
+
+  function face(s, side) {
+    const other = side === "front" ? "back" : "front";
+    const ghost = body(s, other, true);
+    const stamp = s.kind === "spec" ? `<span class="stamp" aria-hidden="true">New sign · 2026 · not Benjamin</span>` : "";
+    return `<div class="face ${side}">${ghost ? `<div class="ghost" aria-hidden="true">${ghost}</div>` : ""}${body(s, side, false)}${stamp}</div>`;
+  }
+
+  function placeEdges(root) {
+    root.querySelectorAll(".content").forEach((c) => {
+      const m = c.querySelector(".edge-mark"), w = c.querySelector(".edge-word");
+      if (m && w) w.style.top = m.offsetTop + "px";
+    });
+  }
+
+  function plainText(s, side) {
+    if (s.kind === "plate") return side === "front" ? (s.alt || "Photograph. " + stripTags(s.g)) : (s.draw ? "The back of the drawing is blank." : "The back of the photograph is blank.");
+    if (s.kind === "spec") return "New sign, 2026, not by Benjamin. " + (side === "front" ? `${s.title}. ${s.body}` : (s.answers ? `Answers ${s.answers}, 1928.` : "The back is blank."));
+    const t = side === "front" ? s.front : s.back;
+    if (!t) return "The back is blank.";
+    if (t === "{{cursor}}") return "A text cursor, nothing else.";
+    return stripTags(t.replace(/\{\{(.+?)\}\}/, "$1").replace(/<br>|<span>/g, " "));
+  }
+
+  // ---- notes card (D3)
+  function notes(s) {
+    const spec = s.kind === "spec";
+    const k = $("n-kicker");
+    k.textContent = spec ? "New sign · 2026" : s.draw ? "Drawing" : s.detail ? "Photograph, detail" : s.kind === "plate" || s.kind === "object" ? "Photograph" : i === 0 ? "Before the street" : "Benjamin, 1928";
+    k.classList.toggle("spec-k", spec);
+    notesEl.classList.toggle("laser", spec);
+    $("n-tab").textContent = `T ${i + 1}`;
+    $("n-title").textContent = s.t || "";
+    $("n-text").innerHTML = s.g || "";
+    $("n-side").textContent = s.side || "";
+    $("n-side").hidden = !s.side;
+    notesEl.style.setProperty("--rule-top", $("n-text").offsetTop + "px");
+  }
+
+  function setFiled() {
+    const n = Math.min(state.cards.length + (state.drop ? 1 : 0), 8);
+    if (!n) { notesEl.style.removeProperty("--filed"); return; }
+    const ordered = [];
+    for (let k = 1; k <= n; k++) ordered.push(`0 ${-3 * k}px 0 ${-k}px #c9c5ba`, `0 ${-3 * k - 1}px 0 ${-k}px rgba(0,0,0,.35)`);
+    notesEl.style.setProperty("--filed", ordered.join(", "));
+  }
+
+  // ---- keep (M1)
+  const side = () => (sheetEl && sheetEl.classList.contains("flipped") ? "back" : "front");
+  function keepable(s, sd) {
+    if (s.kind === "sign") return false;
+    if (s.kind === "plate") return sd === "front" && !s.draw;
+    if (s.kind === "spec" && sd === "back") return !!s.answers;
+    return true;
+  }
+  const kept = (sd) => state.cards.some((c) => c.i === i && c.side === sd);
+
+  function cardText(s, sd) {
+    const f = sd === "front";
+    switch (s.kind) {
+      case "title": return f ? "One-Way Street / Filling Station" : "One-Way Street / Charging Point";
+      case "object": return f ? `${s.pre ? s.pre + " " : ""}${s.front}` : s.back;
+      case "credit": return f ? "Walter Benjamin, <i>One-Way Street</i>, 1928" : "Read again, 2026.";
+      case "spec": return f ? `${s.title}. ${s.body}` : `Answers “${s.answers}” (<i>${s.de}</i>), 1928`;
+      case "plate": return "";
+      default: {
+        const t = f ? s.front : s.back;
+        if (t === "{{cursor}}") return `<span class="cursor static"></span><span class="vh">A text cursor</span>`;
+        return stripTags(t.replace(/\{\{(.+?)\}\}/, "$1").replace(/<br>/g, " "));
+      }
+    }
+  }
+  function voiceOf(s, sd) {
+    if (s.kind === "spec") return "New sign, 2026, not Benjamin";
+    if (s.kind === "credit") return sd === "front" ? "Credit, 1928" : "2026 reading";
+    if (sd === "back") return "2026 reading";
+    if (s.kind === "plate" || s.kind === "object") return s.kind === "plate" ? "Picture" : "Benjamin, 1928, our translation";
+    return "Benjamin, 1928, our translation";
+  }
+
+  function keep() {
+    if (!sheetEl || busy) return;
+    const s = S[i], sd = side();
+    if (!keepable(s, sd) || kept(sd)) return;
+    const first = state.cards.length === 0;
+    const sig = `T ${i + 1}${sd === "back" ? "a" : ""}`;
+    state.cards.push({ sig, i, side: sd, voice: voiceOf(s, sd), text: cardText(s, sd), img: s.kind === "plate" ? s.img : null, pos: s.pos, zoom: s.zoom, origin: s.origin, alt: s.alt || s.t, spec: s.kind === "spec" });
+    setFiled();
+    updateControls();
+    say(first ? `Kept as ${sig}. Your cards stay in a drawer until the end of the street.` : `Kept as ${sig}.`);
+    sheetEl.focus({ preventScroll: true });
+  }
+
+  function updateControls() {
+    if (!sheetEl) return;
+    const s = S[i], sd = side();
+    const can = keepable(s, sd), done = kept(sd);
+    keepBtn.disabled = !can || done;
+    keepBtn.querySelector(".t").textContent = done ? "Kept" : "Keep";
+    keepBtn.setAttribute("aria-label", done ? "Kept" : can ? "Keep this side as a card. Your cards open at the end of the street." : "Nothing to keep on this side");
+    const oilHere = s.img === "10a" && !s.detail;
+    oilBtn.hidden = !oilHere || (!state.drop && sd === "back");
+    if (oilHere) {
+      const used = !!state.drop;
+      oilBtn.disabled = used;
+      oilBtn.classList.toggle("used", used);
+      oilBtn.setAttribute("aria-pressed", oilMode ? "true" : "false");
+      oilBtn.setAttribute("aria-label", used ? "Oil, used" : oilMode ? "Oil: place the drop at the lens" : "Oil: one drop for the whole street");
+    }
+  }
+
+  // ---- one drop of oil (M2)
+  function plateGeom() {
+    const plate = sheetEl && sheetEl.querySelector(".face.front .plate");
+    if (!plate) return null;
+    const s = S[i], [nw, nh] = s.nat;
+    const W = plate.offsetWidth, H = plate.offsetHeight;
+    const sc = Math.max(W / nw, H / nh), dw = nw * sc, dh = nh * sc;
+    const offX = (W - dw) * .5, offY = (H - dh) * s.py;
+    return { plate, W, H, sc, dw, dh, offX, offY, nw, nh };
+  }
+  const toImg = (G, x, y) => ({ ix: (x - G.offX) / G.sc, iy: (y - G.offY) / G.sc });
+  const toDisp = (G, ix, iy) => ({ x: ix * G.sc + G.offX, y: iy * G.sc + G.offY });
+  function clampAim(G, a) {
+    const minX = -G.offX / G.sc, maxX = (G.W - G.offX) / G.sc, minY = -G.offY / G.sc, maxY = (G.H - G.offY) / G.sc;
+    return { ix: Math.min(maxX, Math.max(minX, a.ix)), iy: Math.min(maxY, Math.max(minY, a.iy)) };
+  }
+
+  function drawLens() {
+    const G = plateGeom(); if (!G || !aim) return;
+    let lens = G.plate.querySelector(".lens");
+    if (!lens) { lens = document.createElement("div"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true"); lens.innerHTML = "<i></i>"; G.plate.appendChild(lens); }
+    const p = toDisp(G, aim.ix, aim.iy), r = lens.offsetWidth / 2, Z = 2.2;
+    lens.style.left = p.x + "px"; lens.style.top = p.y + "px";
+    lens.style.backgroundImage = `url(${src(S[i].img)})`;
+    lens.style.backgroundSize = `${G.dw * Z}px ${G.dh * Z}px`;
+    lens.style.backgroundPosition = `${-(aim.ix * G.sc * Z - r)}px ${-(aim.iy * G.sc * Z - r)}px`;
+  }
+
+  function startOil() {
+    if (!sheetEl || busy || state.drop || side() !== "front") return;
+    const s = S[i]; if (s.img !== "10a" || s.detail) return;
+    if (oilMode) { placeDrop(); return; }
+    const G = plateGeom(); if (!G) return;
+    oilMode = true;
+    aim = clampAim(G, toImg(G, G.W / 2, G.H / 2));
+    sheetEl.classList.add("oiling");
+    drawLens();
+    sheetEl.setAttribute("aria-label", "Oil. Arrow keys move the lens, Enter places one drop, Escape leaves.");
+    say("Oil. Move the lens to a joint and place one drop: click, Enter, or press Oil again. Escape leaves.");
+    updateControls();
+    sheetEl.focus({ preventScroll: true });
+  }
+
+  function stopOil() {
+    if (!oilMode) return;
+    oilMode = false;
+    if (sheetEl) {
+      sheetEl.classList.remove("oiling");
+      const l = sheetEl.querySelector(".lens"); if (l) l.remove();
+      sheetEl.setAttribute("aria-label", `Sheet ${i + 1}. Front: ${plainText(S[i], "front")} Press to turn over.`);
+    }
+    updateControls();
+  }
+
+  function positionDrop() {
+    if (!sheetEl || !state.drop || state.drop.i !== i) return;
+    const G = plateGeom(); if (!G) return;
+    const p = toDisp(G, state.drop.ix, state.drop.iy);
+    const d = G.plate.querySelector(".drop"); if (d) { d.style.left = p.x + "px"; d.style.top = p.y + "px"; }
+    const back = sheetEl.querySelector(".face.back"), st = back && back.querySelector(".stain");
+    if (st) { st.style.left = (back.offsetWidth - (G.plate.offsetLeft + p.x)) + "px"; st.style.top = (G.plate.offsetTop + p.y) + "px"; }
+  }
+
+  function placeDrop() {
+    if (!oilMode || !aim) return;
+    const G = plateGeom(); if (!G) return;
+    state.drop = { ix: aim.ix, iy: aim.iy, i, sig: `T ${i + 1}` };
+    oilMode = false;
+    sheetEl.classList.remove("oiling");
+    const l = G.plate.querySelector(".lens"); if (l) l.remove();
+    const d = document.createElement("span"); d.className = "drop"; d.setAttribute("aria-hidden", "true"); G.plate.appendChild(d);
+    const st = document.createElement("span"); st.className = "stain"; st.setAttribute("aria-hidden", "true"); sheetEl.querySelector(".face.back").appendChild(st);
+    positionDrop();
+    if (!reduce) {
+      d.animate([{ translate: "-50% -260%", scale: .6, opacity: .4 }, { translate: "-50% -60%", scale: 1, opacity: 1 }], { duration: 300, easing: "ease-in" });
+      d.animate([{ boxShadow: "0 0 0 0 rgba(70,50,20,0)" }, { boxShadow: "0 0 0 .5cqw rgba(70,50,20,.18), 0 0 1.6cqw .9cqw rgba(70,50,20,.12)" }], { duration: 600, delay: 300, fill: "backwards" });
+    }
+    sheetEl.setAttribute("aria-label", `Sheet ${i + 1}. Front: ${plainText(S[i], "front")} One drop of oil placed. Press to turn over.`);
+    say("One drop, there.");
+    setFiled();
+    updateControls();
+    sheetEl.focus({ preventScroll: true });
+  }
+
+  function aimFromPointer(e, touch) {
+    const G = plateGeom(); if (!G) return;
+    const r = G.plate.getBoundingClientRect();
+    let x = (e.clientX - r.left) * (G.W / r.width), y = (e.clientY - r.top) * (G.H / r.height);
+    if (touch) { const lens = G.plate.querySelector(".lens"); y -= (lens ? lens.offsetWidth / 2 : 40) * 1.2; }
+    aim = clampAim(G, toImg(G, x, y));
+    drawLens();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!oilMode) return;
+    if (e.target === oilBtn) return;
+    if (!(sheetEl && sheetEl.contains(e.target))) { if (e.key === "Enter" || e.key === " " || e.key === "Escape") stopOil(); return; }
+    const G = plateGeom(); if (!G) return;
+    const step = e.shiftKey ? 96 : 24;
+    let used = true;
+    if (e.key === "ArrowLeft") aim = clampAim(G, { ix: aim.ix - step, iy: aim.iy });
+    else if (e.key === "ArrowRight") aim = clampAim(G, { ix: aim.ix + step, iy: aim.iy });
+    else if (e.key === "ArrowUp") aim = clampAim(G, { ix: aim.ix, iy: aim.iy - step });
+    else if (e.key === "ArrowDown") aim = clampAim(G, { ix: aim.ix, iy: aim.iy + step });
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); placeDrop(); return; }
+    else if (e.key === "Escape") { stopOil(); say("No oil yet. The drop is still yours."); }
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); if (oilMode) drawLens(); }
+  }, true);
+
+  // ---- sheets
+  function render() {
+    const s = S[i];
+    const el = document.createElement("div");
+    el.className = "sheet" + (s.kind === "spec" ? " new" : "");
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `Sheet ${i + 1}${s.t ? ", " + s.t : ""}. Front: ${plainText(s, "front")} Press to turn over.`);
+    const skew = (((i * 7919) % 13) - 6) / 10;
+    el.innerHTML = `<div class="card" style="--skew:${skew}deg">${face(s, "front")}${face(s, "back")}</div>`;
+    street.replaceChildren(el);
+    sheetEl = el;
+    count.textContent = `Sheet ${String(i + 1).padStart(2, "0")} / ${S.length}`;
+    notes(s);
+    requestAnimationFrame(() => placeEdges(el));
+    el.querySelectorAll("img").forEach((img) => img.addEventListener("load", () => placeEdges(el), { once: true }));
+    bind(el);
+    updateControls();
+    return el;
+  }
+
+  function flip() {
+    if (!sheetEl || busy) return;
+    stopOil();
+    const s = S[i];
+    const on = sheetEl.classList.toggle("flipped");
+    sheetEl.setAttribute("aria-label", `Sheet ${i + 1}. ${on ? "Back" : "Front"}: ${plainText(s, on ? "back" : "front")}${state.drop && state.drop.i === i ? " One drop of oil placed." : ""} Press to turn over.`);
+    say(`${on ? "Back" : "Front"}: ${plainText(s, on ? "back" : "front")}` + (!turnedOnce ? " Move on with the blue sign. There is no way back." : ""));
+    turnedOnce = true;
+    updateControls();
+  }
+
+  function say(t, warn) { hint.textContent = t; hint.classList.toggle("warn", !!warn); }
+
+  async function next() {
+    if (!sheetEl || busy) return;
+    stopOil();
+    if (i >= S.length - 1) return finish();
+    busy = true;
+    if (!reduce) {
+      await sheetEl.animate(
+        [{ transform: "none", opacity: 1 }, { transform: "translateX(-55%) rotate(-3deg)", opacity: 0 }],
+        { duration: 420, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }
+      ).finished.catch(() => {});
+    }
+    i++;
+    const el = render();
+    busy = false;
+    if (!reduce) {
+      el.animate([{ transform: "translateX(28%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.6,.3,1)" });
+    }
+    say(turnedOnce ? "" : "Tap the sheet to turn it over.");
+    el.focus({ preventScroll: true });
+  }
+
+  function back() { say("One way. No going back.", true); }
+
+  // ---- end of the street: the drawer (M1) and your sign (M3)
+  function finish() {
+    const end = document.createElement("div");
+    end.className = "end";
+    const cards = [];
+    if (state.drop) {
+      const d = state.drop;
+      cards.push(`<li class="kc" style="--r:-1deg"><header><span class="sig">${d.sig}</span><span class="voice">One drop</span></header>` +
+        `<div class="pic zoom" style="background-image:url(${src("10a")});background-position:${-(d.ix * 0.4455 - 64)}px ${-(d.iy * 0.4455 - 64)}px"><span class="drop" aria-hidden="true"></span></div><span class="vh">The drop of oil you placed, enlarged.</span></li>`);
+    }
+    for (const c of state.cards) {
+      const r = (((c.i * 7919) % 7) - 3) * .6;
+      const benj = /Benjamin, 1928|Credit/.test(c.voice);
+      const bodyHtml = c.img
+        ? `<div class="pic" style="background-image:url(${src(c.img)});background-position:${c.pos};${c.zoom ? "background-size:" + c.zoom * 100 + "% auto" : ""}"></div><span class="vh">${c.alt}</span>`
+        : `<p class="${benj ? "b" : "m"}">${c.text}</p>`;
+      cards.push(`<li class="kc${c.spec ? " laser" : ""}" style="--r:${r}deg"><header><span class="sig">${c.sig}</span><span class="voice">${c.voice}</span></header>${bodyHtml}</li>`);
+    }
+    end.innerHTML = `<h2 class="end-h">End of the street.</h2>
+      <section class="drawer" aria-labelledby="dr-h"><h3 id="dr-h">Your cards</h3>
+        ${cards.length ? `<ol class="cards">${cards.join("")}</ol>` : `<p>The drawer is empty. You walked without keeping anything.</p>`}
+      </section>
+      <form class="set" id="set">
+        <label for="sign-in">Set one sign of your own. It stays on this page until you walk again or leave; nobody else sees it.</label>
+        <input id="sign-in" name="sign" maxlength="32" autocomplete="off" enterkeyhint="done" spellcheck="false">
+        <button type="submit">Set it</button>
+      </form>
+      <button class="ctl again" type="button" id="again">Walk it again</button>`;
+    street.replaceChildren(end);
+    sheetEl = null;
+    count.textContent = `${S.length} sheets behind you`;
+    turnBtn.hidden = true; nextBtn.hidden = true; keepBtn.hidden = true; oilBtn.hidden = true;
+    say("");
+    notesEl.classList.remove("laser");
+    $("n-tab").textContent = "";
+    $("n-kicker").textContent = "Further reading";
+    $("n-kicker").classList.remove("spec-k");
+    $("n-title").textContent = "The rest of the street";
+    $("n-text").innerHTML = "<i>One-Way Street</i> has about sixty pieces; this page walked through the first. The German text of 1928 is public domain and transcribed on German Wikisource. More about Benjamin and the book is below the street.";
+    $("n-side").hidden = true;
+
+    const form = end.querySelector("#set");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = form.querySelector("input").value.trim();
+      if (!v) { say("Nothing to set."); return; }
+      const fig = document.createElement("figure");
+      fig.className = "yours";
+      fig.innerHTML = `${arrow("")}<span class="stamp" aria-hidden="true">Your sign · 2026 · not Benjamin</span><figcaption>Your sign, 2026. Not Benjamin’s words, and not ours.</figcaption>`;
+      const lbl = fig.querySelector(".lbl");
+      lbl.textContent = v;
+      fig.style.setProperty("--len", Math.max(8, v.length));
+      form.replaceWith(fig);
+      const box = lbl.clientWidth, need = lbl.scrollWidth;
+      if (need > box) lbl.style.fontSize = (parseFloat(getComputedStyle(lbl).fontSize) * box / need * .97) + "px";
+      say("Set.");
+      end.querySelector("#again").focus();
+    });
+    const again = end.querySelector("#again");
+    again.addEventListener("click", () => {
+      i = 0; state.cards = []; state.drop = null; oilMode = false; aim = null; turnedOnce = false;
+      notesEl.style.removeProperty("--filed");
+      turnBtn.hidden = false; nextBtn.hidden = false; keepBtn.hidden = false;
+      const el = render();
+      say("Tap the sheet to turn it over.");
+      el.focus();
+    });
+    again.focus();
+  }
+
+  function bind(el) {
+    let x0 = null, y0 = null, ptype = "mouse";
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      x0 = e.clientX; y0 = e.clientY; ptype = e.pointerType;
+      if (oilMode) aimFromPointer(e, ptype !== "mouse");
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!oilMode) return;
+      if (e.pointerType === "mouse" || x0 !== null) aimFromPointer(e, e.pointerType !== "mouse");
+    });
+    el.addEventListener("pointerup", (e) => {
+      if (x0 === null || e.button !== 0) { x0 = null; return; }
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (oilMode) {
+        if (e.pointerType === "mouse") { aimFromPointer(e, false); placeDrop(); }
+        else say("Press Oil again to place the drop at the lens.");
+        return;
+      }
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : back(); }
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) flip();
+    });
+    el.addEventListener("keydown", (e) => {
+      if (oilMode) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+    });
+  }
+
+  turnBtn.addEventListener("click", () => { flip(); sheetEl && sheetEl.focus({ preventScroll: true }); });
+  nextBtn.addEventListener("click", next);
+  keepBtn.addEventListener("click", keep);
+  oilBtn.addEventListener("click", startOil);
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); if (sheetEl) back(); }
+    else if (e.key === "f" || e.key === "F") flip();
+    else if (e.key === "k" || e.key === "K") keep();
+    else if (e.key === "o" || e.key === "O") startOil();
+  });
+  addEventListener("resize", () => { if (!sheetEl) return; placeEdges(sheetEl); positionDrop(); if (oilMode) { const G = plateGeom(); if (G && aim) aim = clampAim(G, aim); drawLens(); } });
+  document.fonts && document.fonts.ready.then(() => sheetEl && placeEdges(sheetEl));
+
+  render();
+})();
+</script>
+</body>
+</html>

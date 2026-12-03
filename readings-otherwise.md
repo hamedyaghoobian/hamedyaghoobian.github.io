@@ -15,16 +15,35 @@ permalink: /readings-otherwise/
 <p class="ro-intro" data-t="intro">Old texts, read with new machines. Not quite close reading, not quite distant reading. Something sideways. Each piece takes a book apart and keeps what usually gets thrown away. Speculative, unfinished, and mostly for looking at.</p>
 
 <div class="fp-toolbar">
-  <p class="fp-label" data-t="count">8 pieces · newest first</p>
+  <p class="fp-label" data-t="count">9 pieces · newest first</p>
   <p class="fp-label" data-t="toolbar-keys"><span class="fp-k">j</span><span class="fp-k">k</span>step · <span class="fp-k">enter</span>open</p>
 </div>
 
 <ol class="fp-index ro-index">
   <li class="fp-row ro-row" data-fp-part>
+    <a class="fp-row__head" href="{{ '/readings-otherwise/what-benjamin-pumped/' | relative_url }}">
+      <span class="fp-row__n">06.9</span>
+      <span class="fp-row__t" data-t="r9-t">What Benjamin Pumped</span>
+      <span class="fp-row__m" data-t="r9-m"><span class="fp-live" aria-label="newest"></span>No. 9 · <time datetime="2026-12-03">3 dec 2026</time></span>
+      <span class="fp-row__x" aria-hidden="true">→</span>
+    </a>
+    <div class="fp-row__body" data-t="r9-b">
+      <p class="ro-row__line">Sheets with a back. 31 sheets, 12 pictures, one drop of oil</p>
+      <dl class="fp-spec ro-spec">
+        <dt>taken out</dt><dd>all of <em>One-Way Street</em> but its first piece, “Filling Station”</dd>
+        <dt>left</dt><dd>ten sentences, a sheet each, with a reading from 2026 on the back and photographs of 1920s work between them</dd>
+        <dt>oil</dt><dd>one drop for the whole street, placed with a lens on Lewis Hine’s mechanic</dd>
+      </dl>
+      <p class="ro-note">Walter Benjamin’s <em>One-Way Street</em> (1928) opens with “Filling Station”, a page on how to write when life is run by facts rather than convictions: leave the book for leaflets, brochures, magazine articles and posters, and apply opinions as one oils a machine, a little, into hidden joints that one has to know. Here it is walked one sheet at a time, and there is no going back. Each sheet has Benjamin on the front and 2026 on the back, showing through the paper: the facts arrive by the second, already ranked; the writing does the doing. Keep any side as a card, as in the card index he thought would replace the book. After his text the street goes on, with five new signs, Autocomplete to To the Data Centre, stamped on every sheet as not his.</p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-benjamin-pumped/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-benjamin-pumped/street/' | relative_url }}">On its own page</a> <a href="https://de.wikisource.org/wiki/Einbahnstra%C3%9Fe">Read Einbahnstraße on Wikisource</a> <a href="https://github.com/hamedyaghoobian/what-benjamin-pumped">Code</a></p>
+    </div>
+  </li>
+
+  <li class="fp-row ro-row" data-fp-part>
     <a class="fp-row__head" href="{{ '/readings-otherwise/what-rumi-recited/' | relative_url }}">
       <span class="fp-row__n">06.8</span>
       <span class="fp-row__t" data-t="r8-t">What Rumi Recited</span>
-      <span class="fp-row__m" data-t="r8-m"><span class="fp-live" aria-label="newest"></span>No. 8 · <time datetime="2026-11-28">28 nov 2026</time></span>
+      <span class="fp-row__m" data-t="r8-m">No. 8 · <time datetime="2026-11-28">28 nov 2026</time></span>
       <span class="fp-row__x" aria-hidden="true">→</span>
     </a>
     <div class="fp-row__body" data-t="r8-b">
@@ -176,4 +195,4 @@ permalink: /readings-otherwise/
 
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}?v=1">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}?v=2"></script>
-<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=11"></script>
+<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=12"></script>

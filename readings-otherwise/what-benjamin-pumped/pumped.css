@@ -1,0 +1,16 @@
+/* What Benjamin Pumped: only what this piece needs. The plate, the frame, the key strip and the
+   wall label are the site's (/assets/main.css, _readings.scss). The street itself is its own page
+   (street/), framed here; it keeps its own dark scanner lid in both themes, as a sheet of 1928
+   newsprint would. */
+
+/* a street is wider than it is tall: the frame takes the window's height, less the plate */
+.ro-pumped .ro-stage { --aspect: 1.55; }
+.ro-pumped .ro-frame { background: #141413; touch-action: auto; }
+.ro-pumped .ro-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* on a phone the sheet stands upright and its notes card sits under it: the frame takes the screen */
+@media (max-width: 700px) {
+  .ro-pumped .ro-frame { aspect-ratio: auto; height: calc(100svh - 7rem); min-height: 34rem; }
+}
+
+.ro-label [lang="de"] { font-style: italic; }

@@ -6,7 +6,9 @@ RO.add({
     "crumb-here": '<span class="fp-crumb__n">08</span> آنچه مولانا خواند',
     "crumb-prev": '<span class="fp-k">[</span>شمارهٔ ۷ آنچه شاعران پاسخ دادند',
     "prev-title": "شمارهٔ ۷ · آنچه شاعران پاسخ دادند",
-    "head-n": '۰۶.۸ · شمارهٔ ۸ · <time datetime="2026-11-28">۷ آذر ۱۴۰۵</time> <span class="fp-live" aria-label="تازه‌ترین"></span>',
+    "crumb-next": '<span class="fp-k">]</span>شمارهٔ ۹ آنچه بنیامین پمپ زد',
+    "next-title": "شمارهٔ ۹ · آنچه بنیامین پمپ زد",
+    "head-n": '۰۶.۸ · شمارهٔ ۸ · <time datetime="2026-11-28">۷ آذر ۱۴۰۵</time>',
     "h1": "آنچه مولانا خواند",
     "head-lines": '<p class="meta">قرآن در دیوان شمس / ۱۴۰۵</p>' +
       '<p class="meta">آیه‌ها چون رشته‌ها: ۸۰۶ بیت در ۶۰۸ شعر، ۲۸۴ آیه از ۹۴ سوره</p>',
