@@ -101,13 +101,13 @@ list_title: " "
         <span class="hm-key__now">quoted in Communications of the ACM, “Are LLMs Stuck in Time?”</span>
         <span class="hm-key__m">jul 2026 · {{ listed | size | minus: 1 }} items</span></a></li>
 
-      {%- comment -%} 5 tools {%- endcomment -%}
+      {%- comment -%} 5 companions {%- endcomment -%}
       {%- assign nt = TOOLS.content | split: '<details class="fp-row' | size | minus: 1 -%}
       <li data-fp-part><a href="{{ '/tools/' | relative_url }}">
-        <span class="hm-key__top"><span class="hm-key__n">05</span><span class="hm-key__t">tools</span></span>
+        <span class="hm-key__top"><span class="hm-key__n">05</span><span class="hm-key__t">companions</span></span>
         <span class="hm-fig hm-fig--cells" aria-hidden="true">{% for i in (1..nt) %}<i class="{% if forloop.first %}is-live{% endif %}"></i>{% endfor %}</span>
         <span class="hm-key__now">Learning Machines: machine learning, one working machine at a time</span>
-        <span class="hm-key__m">{{ nt }} tools · one being built</span></a></li>
+        <span class="hm-key__m">{{ nt }} companions · one being built</span></a></li>
 
       {%- comment -%} 6 readings: the pieces, by number; the newest is live {%- endcomment -%}
       {%- assign nr = READ.content | split: '<li class="fp-row ro-row"' | size | minus: 1 -%}
@@ -123,6 +123,15 @@ list_title: " "
         <span class="hm-fig hm-fig--poems" id="hm-poems-fig" aria-hidden="true"></span>
         <span class="hm-key__now" id="hm-poems">collected poems, Persian and English</span>
         <span class="hm-key__m" id="hm-poems-d"></span></a></li>
+
+      {%- comment -%} 8 commons: one cell per entry; those still being made are live {%- endcomment -%}
+      {%- assign COM = site.pages | where: "url", "/commons/" | first -%}
+      {%- assign nc = COM.content | split: '<details class="fp-row' | size | minus: 1 -%}
+      <li data-fp-part><a href="{{ '/commons/' | relative_url }}">
+        <span class="hm-key__top"><span class="hm-key__n">08</span><span class="hm-key__t">commons</span></span>
+        <span class="hm-fig hm-fig--cells" aria-hidden="true">{% for i in (1..nc) %}<i class="{% if forloop.last %}is-live{% endif %}"></i>{% endfor %}</span>
+        <span class="hm-key__now">KharchangGPT: crab-frog writing, in training</span>
+        <span class="hm-key__m">{{ nc }} entries · one being trained</span></a></li>
     </ol>
   </section>
 

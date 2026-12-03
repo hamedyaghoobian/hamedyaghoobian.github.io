@@ -1,4 +1,4 @@
-# The key strip, in order. Key 0 is home; 1–7 follow header_pages.
+# The key strip, in order. Key 0 is home; 1–8 follow header_pages.
 # `key` is the label on the key; on a phone only the number shows.
 keys:
   - { n: 0, url: /,                     key: home }
@@ -6,9 +6,10 @@ keys:
   - { n: 2, url: /student-research/,    key: research }
   - { n: 3, url: /publications/,        key: publications }
   - { n: 4, url: /news/,                key: news }
-  - { n: 5, url: /tools/,               key: tools }
+  - { n: 5, url: /tools/,               key: companions }
   - { n: 6, url: /readings-otherwise/,  key: readings }
   - { n: 7, url: /poems/,               key: poems }
+  - { n: 8, url: /commons/,             key: commons }
 
 # Siblings, for [ and ]: the order a section's children are read in.
 projects:

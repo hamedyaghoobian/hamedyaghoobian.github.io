@@ -2,7 +2,7 @@
 //
 // Each piece is its own page (the artwork needs the viewport), dressed in the
 // site's plate: /assets/main.css for the look, /assets/js/faceplate.js for the
-// page's keys (0–7, [ ], esc, ?, \). This file adds the two things a piece
+// page's keys (0–8, [ ], esc, ?, \). This file adds the two things a piece
 // needs on top of that:
 //
 //   the knob   the site's theme, light · dark · auto, stored where the site
