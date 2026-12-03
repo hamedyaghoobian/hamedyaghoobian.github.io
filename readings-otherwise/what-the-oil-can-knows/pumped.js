@@ -1,4 +1,4 @@
-// What Benjamin Pumped: the street is its own page (street/), framed. The page's keys go to the
+// What the Oil Can Knows: the street is its own page (street/), framed. The page's keys go to the
 // frame as on every piece; a key the frame gets while it owns them is handed into the street,
 // whose sheet then has the focus, so the next keys go there directly.
 (function () {

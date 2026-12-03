@@ -26,7 +26,7 @@
       "count": "۹ اثر · تازه‌ترین در بالا",
       "toolbar-keys": '<span class="fp-k">j</span><span class="fp-k">k</span>بعدی و قبلی · <span class="fp-k">enter</span>باز کردن',
 
-      "r9-t": "آنچه بنیامین پمپ زد",
+      "r9-t": "آنچه روغن‌دان می‌داند",
       "r9-m": '<span class="fp-live" aria-label="تازه‌ترین"></span>شمارهٔ ۹ · <time datetime="2026-12-03">۱۲ آذر ۱۴۰۵</time>',
       "r9-b": `<p class="ro-row__line">برگ‌هایی که پشت دارند: ۳۱ برگ، ۱۲ تصویر، یک قطره روغن</p>
       <dl class="fp-spec ro-spec">
@@ -35,7 +35,7 @@
         <dt>روغن</dt><dd>یک قطره برای همهٔ خیابان، که با ذره‌بینی بر مکانیکِ لوئیس هاین جای داده می‌شود</dd>
       </dl>
       <p class="ro-note"><em>خیابان یک‌طرفه</em>ی والتر بنیامین (۱۹۲۸) با «پمپ بنزین» آغاز می‌شود، صفحه‌ای دربارهٔ اینکه وقتی زندگی را واقعیت‌ها می‌گردانند نه باورها، چگونه باید نوشت: کتاب را به اعلامیه و جزوه و مقالهٔ مجله و پوستر واگذار، و نظرها را چنان به کار ببر که ماشینی را روغن می‌زنند، اندکی، در درزهای پنهانی که باید شناختشان. اینجا این قطعه برگ به برگ پیموده می‌شود و راه بازگشتی نیست. روی هر برگ بنیامین است و پشتش ۲۰۲۶، که از پس کاغذ پیداست: واقعیت‌ها ثانیه به ثانیه و رتبه‌بندی‌شده می‌رسند؛ نوشتن خود کار را می‌کند. هر روی برگ را می‌توان چون برگه‌ای نگه داشت، چنان‌که در برگه‌دانی که بنیامین گمان می‌کرد جای کتاب را بگیرد. پس از متن او خیابان ادامه دارد، با پنج تابلوی تازه که بر هر برگشان مُهر خورده که از او نیستند. خودِ خیابان به انگلیسی است.</p>
-      ${links("/readings-otherwise/what-benjamin-pumped/", '<a href="/readings-otherwise/what-benjamin-pumped/street/">در صفحه‌ای جدا</a> <a href="https://de.wikisource.org/wiki/Einbahnstra%C3%9Fe">خیابان یک‌طرفه در ویکی‌نبشته</a>', "https://github.com/hamedyaghoobian/what-benjamin-pumped")}`,
+      ${links("/readings-otherwise/what-the-oil-can-knows/", '<a href="/readings-otherwise/what-the-oil-can-knows/street/">در صفحه‌ای جدا</a> <a href="https://de.wikisource.org/wiki/Einbahnstra%C3%9Fe">خیابان یک‌طرفه در ویکی‌نبشته</a>', "https://github.com/hamedyaghoobian/what-the-oil-can-knows")}`,
 
       "r8-t": "آنچه مولانا خواند",
       "r8-m": 'شمارهٔ ۸ · <time datetime="2026-11-28">۷ آذر ۱۴۰۵</time>',

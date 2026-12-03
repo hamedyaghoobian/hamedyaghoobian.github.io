@@ -21,9 +21,9 @@ permalink: /readings-otherwise/
 
 <ol class="fp-index ro-index">
   <li class="fp-row ro-row" data-fp-part>
-    <a class="fp-row__head" href="{{ '/readings-otherwise/what-benjamin-pumped/' | relative_url }}">
+    <a class="fp-row__head" href="{{ '/readings-otherwise/what-the-oil-can-knows/' | relative_url }}">
       <span class="fp-row__n">06.9</span>
-      <span class="fp-row__t" data-t="r9-t">What Benjamin Pumped</span>
+      <span class="fp-row__t" data-t="r9-t">What the Oil Can Knows</span>
       <span class="fp-row__m" data-t="r9-m"><span class="fp-live" aria-label="newest"></span>No. 9 · <time datetime="2026-12-03">3 dec 2026</time></span>
       <span class="fp-row__x" aria-hidden="true">→</span>
     </a>
@@ -35,7 +35,7 @@ permalink: /readings-otherwise/
         <dt>oil</dt><dd>one drop for the whole street, placed with a lens on Lewis Hine’s mechanic</dd>
       </dl>
       <p class="ro-note">Walter Benjamin’s <em>One-Way Street</em> (1928) opens with “Filling Station”, a page on how to write when life is run by facts rather than convictions: leave the book for leaflets, brochures, magazine articles and posters, and apply opinions as one oils a machine, a little, into hidden joints that one has to know. Here it is walked one sheet at a time, and there is no going back. Each sheet has Benjamin on the front and 2026 on the back, showing through the paper: the facts arrive by the second, already ranked; the writing does the doing. Keep any side as a card, as in the card index he thought would replace the book. After his text the street goes on, with five new signs, Autocomplete to To the Data Centre, stamped on every sheet as not his.</p>
-      <p class="ro-links"><a href="{{ '/readings-otherwise/what-benjamin-pumped/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-benjamin-pumped/street/' | relative_url }}">On its own page</a> <a href="https://de.wikisource.org/wiki/Einbahnstra%C3%9Fe">Read Einbahnstraße on Wikisource</a> <a href="https://github.com/hamedyaghoobian/what-benjamin-pumped">Code</a></p>
+      <p class="ro-links"><a href="{{ '/readings-otherwise/what-the-oil-can-knows/' | relative_url }}">See it</a> <a href="{{ '/readings-otherwise/what-the-oil-can-knows/street/' | relative_url }}">On its own page</a> <a href="https://de.wikisource.org/wiki/Einbahnstra%C3%9Fe">Read Einbahnstraße on Wikisource</a> <a href="https://github.com/hamedyaghoobian/what-the-oil-can-knows">Code</a></p>
     </div>
   </li>
 
@@ -195,4 +195,4 @@ permalink: /readings-otherwise/
 
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}?v=1">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}?v=2"></script>
-<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=12"></script>
+<script src="{{ '/readings-otherwise/index-fa.js' | relative_url }}?v=13"></script>
