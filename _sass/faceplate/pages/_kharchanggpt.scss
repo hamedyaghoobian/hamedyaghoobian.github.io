@@ -1,0 +1,64 @@
+// ─────────────────────────────────────────────────────────────
+// 08.2 KharchangGPT (commons/kharchanggpt.md). The model's own ink, as
+// inline SVG drawn in currentColor, so it follows the theme; strokes keep
+// their width however a figure is scaled. Prose comes from the project
+// page rules (_project.scss), since the page opens with .pj-head.
+// ─────────────────────────────────────────────────────────────
+.kg-fig {
+  margin: 1.6rem 0 2.4rem;
+  color: var(--ink);
+  .kg-ink { display: block; width: 100%; height: auto; }
+  .kg-ink path { vector-effect: non-scaling-stroke; }
+  figcaption { margin-top: .7rem; font: 400 .74rem/1.5 var(--mono); color: var(--ink-soft); }
+  bdi { font-family: var(--fa); }
+}
+.kg-fig--hero { margin-top: 0; padding: 1rem 0 .4rem; border-bottom: var(--hair) solid var(--rule); }
+.kg-fig--small .kg-ink { max-width: 420px; margin: 0 auto; }
+.kg-fig--tiny .kg-ink { max-width: 260px; margin: 0 auto; }
+.kg-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 1.6rem 0 1rem;
+  .kg-fig { margin: 0; }
+}
+@media (max-width: 560px) { .kg-pair { grid-template-columns: 1fr; } }
+.kg-table {
+  width: 100%;
+  td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+// The live demo: PenGPT's writing page, in the site's ink (_includes/kharchanggpt/demo.html, assets/kharchanggpt/pen.js).
+.kg-demo {
+  position: relative; margin: 1.6rem 0 2rem; transition: opacity .3s;
+  &.kg-waiting > :not(.kg-demo__wait) { opacity: .25; }
+}
+.kg-demo__text {
+  width: 100%; box-sizing: border-box; padding: .55rem .8rem; font: inherit; font-size: 1.15rem;
+  color: var(--ink); background: transparent; border: 1px solid var(--rule-strong); border-radius: 3px;
+  &:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+}
+.kg-demo__controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: .8rem 0;
+  font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .78rem; color: var(--ink-soft);
+  label { display: flex; align-items: center; gap: .45rem; }
+  button, select {
+    font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--rule-strong);
+    border-radius: 3px; padding: .3rem .7rem; cursor: pointer;
+    &:hover { border-color: var(--ink); }
+    &:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  }
+  input[type=range] { width: 100px; accent-color: var(--ink); }
+}
+.kg-demo__sheet {
+  border: 1px solid var(--rule); border-radius: 3px; padding: clamp(6px, 2vw, 16px); min-height: 160px;
+  svg { display: block; width: 100%; height: auto; color: var(--ink); }
+  path { fill: none; stroke: currentColor; stroke-width: .016; stroke-linecap: round; stroke-linejoin: round; }
+  path.dot { stroke-width: .046; }   // Persian lives on its dots: a dot is one point, so it gets a rounder pen
+  line { stroke: var(--rule); stroke-width: .006; }
+}
+.kg-demo__status { margin: .5rem 0 0; font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .72rem; color: var(--ink-soft); min-height: 1.2em; }
+.kg-demo__wait {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem;
+  font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .78rem; color: var(--ink); pointer-events: none;
+  i { width: 34px; height: 34px; border: 2px solid var(--rule); border-top-color: var(--ink); border-radius: 50%; animation: kg-turn .9s linear infinite; }
+}
+@keyframes kg-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .kg-demo__wait i { animation-duration: 4s; } }
