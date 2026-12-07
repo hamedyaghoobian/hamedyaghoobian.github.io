@@ -136,7 +136,7 @@ It writes single words well and sentences only word by word; it has no sense of 
 The code is open, under Apache 2.0 like PenGPT, with every step of the data preparation. The trained model is the 5 MB file the demo above runs, [kharchanggpt.npz]({{ '/assets/kharchanggpt/kharchanggpt.npz' | relative_url }}), in the packed form PenGPT's own pen reads; its writers appear only as random ids. The weights are released under the [AGPL-3.0]({{ '/assets/kharchanggpt/LICENSE.txt' | relative_url }}), at the request of POH-Db's authors. It was trained on POH-Db, made by the Speech and Language Technology Lab at Amirkabir University of Technology with DeepMine, from the handwriting of the people who wrote on [FarsiHandwriting.ir](https://farsihandwriting.ir/); my thanks to all of them, and to POH-Db's authors for agreeing to the release.
 {: data-t="p-stands"}
 
-{%- comment -%} p (or the button in the crumb) reads the page in Persian: the Readings pages' switch, and this page's Persian {%- endcomment -%}
+{% comment %} p (or the button in the crumb) reads the page in Persian: the Readings pages' switch, and this page's Persian {% endcomment %}
 <link rel="stylesheet" href="{{ '/readings-otherwise/lang.css' | relative_url }}">
 <script src="{{ '/readings-otherwise/lang.js' | relative_url }}"></script>
 <script src="{{ '/assets/kharchanggpt/fa.js' | relative_url }}"></script>
