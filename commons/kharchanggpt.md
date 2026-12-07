@@ -17,12 +17,13 @@ keep_case: true
 
 <div class="pj-head">
 <dl class="fp-spec pj-spec">
-  <dt>status</dt><dd><span class="pj-live"><span class="fp-live" title="still being made"></span>trained · weights not yet released</span></dd>
+  <dt>status</dt><dd><span class="pj-live"><span class="fp-live" title="still being made"></span>trained · runs in your browser</span></dd>
   <dt>model</dt><dd>5.9 million parameters · a decoder-only transformer · starts from PenGPT's English weights</dd>
   <dt>data</dt><dd>POH-Db: 49,080 handwritten Persian words by 236 writers, with numbers and the signs of sums</dd>
   <dt>after</dt><dd>Sam Greydanus, <a href="https://greydanus.github.io/2026/11/12/pengpt/">PenGPT</a>, of which it is a fork</dd>
   <dt>paper</dt><dd>in preparation</dd>
-  <dt>licence</dt><dd>Code: <a href="https://github.com/hamedyaghoobian/kharchanggpt/blob/main/LICENSE">Apache 2.0</a>, as PenGPT. The training data keeps its own terms.</dd>
+  <dt>licence</dt><dd>Code: <a href="https://github.com/hamedyaghoobian/kharchanggpt/blob/main/LICENSE">Apache 2.0</a>, as PenGPT. Weights: <a href="{{ '/assets/kharchanggpt/LICENSE.txt' | relative_url }}">AGPL-3.0</a>, as POH-Db asks.</dd>
+  <dt>trained on</dt><dd><a href="https://github.com/SLTLabAUT/POH-Db">POH-Db</a> (SLTLabAUT, Dec. 2023)</dd>
   <dt>code</dt><dd><a href="https://github.com/hamedyaghoobian/kharchanggpt">github.com/hamedyaghoobian/kharchanggpt</a></dd>
 </dl>
 </div>
@@ -35,6 +36,12 @@ keep_case: true
 Every Persian schoolchild has been told their writing is <bdi lang="fa">خط خرچنگ قورباغه</bdi>, *khat-e kharchang-ghoorbaghe*: crab-frog writing, a scrawl no one can read. KharchangGPT is named for it, because that is what its first pages looked like, and because it is still growing out of it.
 
 It is a small transformer that writes Persian by hand, one pen movement at a time. Given a word and a writer, it writes the word as that writer might: their stroke order, where their dots fall, how their letters join and where a word breaks into pieces. Shown three words by someone it has never seen, it picks up their hand. It is a fork of Sam Greydanus's [PenGPT](https://greydanus.github.io/2026/11/12/pengpt/), which learned to write English in many hands, and the question it asks is how far the same small recipe goes on a script that is cursive, runs right to left, and is written with a tenth of the ink.
+
+## Try it
+
+Type something in Persian and KharchangGPT writes it, one word after another, in the hand you choose. The model, 5 MB, runs in your browser: nothing you type leaves your device. *Another hand* picks one of its 207 writers at random; towards *loose* the ink wanders more.
+
+{% include kharchanggpt/demo.html %}
 
 ## How it works
 
@@ -104,4 +111,4 @@ It writes single words well and sentences only word by word; it has no sense of 
 
 ## Where it stands
 
-The code is open, under Apache 2.0 like PenGPT, with every step of the data preparation. The trained weights are not released yet; a demo that writes in your browser, as PenGPT's does, will follow them. The model was trained on POH-Db, made by the Speech and Language Technology Lab at Amirkabir University of Technology with DeepMine, from the handwriting of the people who wrote on [FarsiHandwriting.ir](https://farsihandwriting.ir/).
+The code is open, under Apache 2.0 like PenGPT, with every step of the data preparation. The trained model is the 5 MB file the demo above runs, [kharchanggpt.npz]({{ '/assets/kharchanggpt/kharchanggpt.npz' | relative_url }}), in the packed form PenGPT's own pen reads; its writers appear only as random ids. The weights are released under the [AGPL-3.0]({{ '/assets/kharchanggpt/LICENSE.txt' | relative_url }}), at the request of POH-Db's authors. It was trained on POH-Db, made by the Speech and Language Technology Lab at Amirkabir University of Technology with DeepMine, from the handwriting of the people who wrote on [FarsiHandwriting.ir](https://farsihandwriting.ir/); my thanks to all of them, and to POH-Db's authors for agreeing to the release.

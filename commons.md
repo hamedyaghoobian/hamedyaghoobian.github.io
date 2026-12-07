@@ -57,7 +57,7 @@ wide: true
   <summary class="fp-row__head">
     <span class="fp-row__n">08.2</span>
     <span class="fp-row__t"><span class="cm-crab cm-crab--mark" aria-hidden="true"></span>KharchangGPT <bdi lang="fa">خرچنگ</bdi></span>
-    <span class="fp-row__m"><span class="tl-status"><span class="fp-live" title="weights not yet released"></span>trained</span><span class="tl-kind">model</span></span>
+    <span class="fp-row__m"><span class="tl-status"><span class="fp-live" title="runs in your browser"></span>trained</span><span class="tl-kind">model</span></span>
     <span class="fp-row__x" aria-hidden="true">+</span>
   </summary>
   <div class="fp-row__body">
@@ -72,13 +72,14 @@ wide: true
       <li>Picks up a hand it has never seen from three of its words</li>
     </ul>
     <dl class="fp-spec tl-spec">
-      <dt>status</dt><dd>Trained. The code is open; the trained weights are not released yet. A paper is in preparation.</dd>
+      <dt>status</dt><dd>Trained, and running in the browser on its write-up page. The code and the trained model are open. A paper is in preparation.</dd>
       <dt>model</dt><dd>5.9 million parameters, small enough to run in a browser</dd>
       <dt>after</dt><dd>Sam Greydanus, <a href="https://greydanus.github.io/2026/11/12/pengpt/">PenGPT</a>, of which it is a fork</dd>
-      <dt>licence</dt><dd><a href="https://github.com/hamedyaghoobian/kharchanggpt/blob/main/LICENSE">Apache 2.0</a>, as PenGPT. The training data keeps its own terms.</dd>
+      <dt>licence</dt><dd>Code: <a href="https://github.com/hamedyaghoobian/kharchanggpt/blob/main/LICENSE">Apache 2.0</a>, as PenGPT. Weights: AGPL-3.0, as POH-Db asks.</dd>
+      <dt>data</dt><dd>Trained on <a href="https://github.com/SLTLabAUT/POH-Db">POH-Db</a> (SLTLabAUT, Dec. 2023)</dd>
       <dt>code</dt><dd><a href="https://github.com/hamedyaghoobian/kharchanggpt">github.com/hamedyaghoobian/kharchanggpt</a></dd>
     </dl>
-    <a class="tl-open" href="{{ '/commons/kharchanggpt/' | relative_url }}">Read the write-up <span aria-hidden="true">→</span></a>
+    <a class="tl-open" href="{{ '/commons/kharchanggpt/' | relative_url }}">Read the write-up and try it <span aria-hidden="true">→</span></a>
     <a class="tl-open" href="https://github.com/hamedyaghoobian/kharchanggpt" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
   </div>
 </details>

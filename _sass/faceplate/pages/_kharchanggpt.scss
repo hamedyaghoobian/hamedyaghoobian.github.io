@@ -55,6 +55,8 @@
   line { stroke: var(--rule); stroke-width: .006; }
 }
 .kg-demo__status { margin: .5rem 0 0; font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .72rem; color: var(--ink-soft); min-height: 1.2em; }
+.kg-demo__credit { margin: .25rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+.kg-demo__credit a { color: inherit; }
 .kg-demo__wait {
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem;
   font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .78rem; color: var(--ink); pointer-events: none;
