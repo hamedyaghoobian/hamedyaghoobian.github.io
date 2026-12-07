@@ -199,6 +199,8 @@ function add(x, y) {
   for (let i = 0; i < x.length; i++) x[i] += y[i]
 }
 
+const HAND = 'باران دریا سلام'   // "rain sea hello": what each hand writes first, to find its style (see Pen.hand)
+
 export function mulberry(seed) {
   let a = seed >>> 0
   return () => {
@@ -431,8 +433,36 @@ export class Pen {
     yield this.decode(tokens)
   }
 
+  // KharchangGPT barely heeds the writer's id: it takes a hand from the words before. So each hand first writes three
+  // words of its own, loosely, with a seed of its own, and every word it then writes comes after them, as a never-seen
+  // writer's words do; they are not shown. The same hand always writes them the same way, so it keeps one style.
+  hand(writer) {
+    this.hands = this.hands || new Map()
+    if (typeof writer !== 'string' || !writer) return null
+    if (!this.hands.has(writer)) {
+      let h = 0x811c9dc5, got = null
+      for (const c of writer) h = Math.imul(h ^ c.codePointAt(0), 16777619)
+      for (let k = 0; k < 8 && !got; k++) {
+        const tokens = this.tokens(HAND, writer, [], 0.8, null, mulberry(h + k))
+        if (tokens.length === 3 && tokens.every(t => t.length)) got = {text: HAND, tokens}
+      }
+      this.hands.set(writer, got)
+    }
+    return this.hands.get(writer)
+  }
+
   async *write(text, writer = '', temperature = 0, topK = null, seed = 0, nAtATime = 2) {
     const rng = mulberry(seed), texts = text.split(/\s+/).filter(Boolean), bytes = s => new TextEncoder().encode(s).length
+    const hand = this.hand(writer)
+    if (hand) {   // one word at a time, each after the hand's three: four words, as many as it trained on together
+      for (const word of texts) {
+        const after = bytes(hand.text + ' ' + word) <= this.max_text_length - 4 * !!this.hint
+        const tokens = (after && this.tokens(hand.text + ' ' + word, writer, hand.tokens, temperature, topK, rng)[0]) || this.tokens(word, writer, [], temperature, topK, rng)[0] || []
+        yield this.decode(tokens)
+        await tick()
+      }
+      return
+    }
     let prior = [], priorTokens = []
     for (let i = 0; i < texts.length; i += nAtATime) {
       const chunk = texts.slice(i, i + nAtATime)

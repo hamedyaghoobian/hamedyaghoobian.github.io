@@ -42,7 +42,7 @@ It is a small transformer that writes Persian by hand, one pen movement at a tim
 ## Try it
 {: data-t="h-try"}
 
-Type something in Persian and KharchangGPT writes it, one word after another, in the hand you choose. The model, 5 MB, runs in your browser: nothing you type leaves your device. *Another hand* picks one of its 207 writers at random; towards *loose* the ink wanders more.
+Type something in Persian and KharchangGPT writes it, one word after another, in the hand you choose. The model, 5 MB, runs in your browser: nothing you type leaves your device. *Another hand* picks one of its 207 writers at random; towards *loose* the ink wanders more. The model heeds a writer's name far less than the words before, so each hand first writes three words of its own, which are not shown, and takes its style from them.
 {: data-t="p-try"}
 
 {% include kharchanggpt/demo.html %}
