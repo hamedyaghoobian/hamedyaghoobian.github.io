@@ -670,6 +670,11 @@ if (typeof document !== 'undefined') {
   const worker = new Worker(import.meta.url, {type: 'module'})
   let dropped = false, ready = false, run = 0, timer = 0, last = 0, fast = false, paused = false, ltr = false
   let shown = [], before = [], queue = [], x = 0, ln = 0, width = 8
+  // the page may be read in Persian (p, ../../readings-otherwise/lang.js); the demo's own words follow it
+  const fa = () => !!(window.RO && RO.fa())
+  const n = (v, d = 0) => (+v).toLocaleString(fa() ? 'fa-IR' : 'en-US', {minimumFractionDigits: d, maximumFractionDigits: d})
+  let said = () => ''
+  const say = f => { said = f; status.textContent = f() }
 
   function persian(s) {
     s = s.normalize('NFC').replace(/[َ-ْٰ]/g, '')
@@ -737,7 +742,7 @@ if (typeof document !== 'undefined') {
   function pause(on) {
     paused = on
     worker.postMessage({pause: on})
-    $('kg-pause').textContent = on ? 'resume' : 'pause'
+    $('kg-pause').textContent = fa() ? (on ? 'ادامه' : 'مکث') : (on ? 'resume' : 'pause')
   }
 
   function make() {
@@ -745,7 +750,7 @@ if (typeof document !== 'undefined') {
     if (!ready || !asked.text) return
     pause(false)
     dropped = asked.dropped
-    status.textContent = 'writing…'
+    say(() => fa() ? 'در حال نوشتن…' : 'writing…')
     width = fits()
     ltr = isSum(asked.text.split(' '))
     page.replaceChildren()
@@ -754,7 +759,7 @@ if (typeof document !== 'undefined') {
     worker.postMessage({model: 'hand', file: FILE, id: ++run, text: asked.text, writer: hand.value, temperature: +$('kg-loose').value, seed: 0})
   }
 
-  function wait(on, said = 'Downloading the model (5 MB)') {
+  function wait(on, said = fa() ? 'بارگیری مدل (۵ مگابایت)' : 'Downloading the model (5 MB)') {
     $('kg-wait').hidden = !on
     $('kg-demo').classList.toggle('kg-waiting', on)
     $('kg-eta').textContent = said
@@ -766,9 +771,10 @@ if (typeof document !== 'undefined') {
       const now = performance.now()
       if (ready || !m.total || now - told < 2000 || now - asked < 500) return
       told = now
-      return wait(true, `Downloading the model (about ${Math.max(1, Math.round((m.total - m.got) / m.got * (now - asked) / 1000))} s)`)
+      const s = Math.max(1, Math.round((m.total - m.got) / m.got * (now - asked) / 1000))
+      return wait(true, fa() ? `بارگیری مدل (حدود ${n(s)} ثانیه)` : `Downloading the model (about ${s} s)`)
     }
-    if (m.error) return wait(false, status.textContent = `could not run the model: ${m.error}`)
+    if (m.error) return wait(false, say(() => (fa() ? 'مدل اجرا نشد: ' : 'could not run the model: ') + m.error))
     if (m.ready) {
       ready = true
       wait(false)
@@ -778,11 +784,15 @@ if (typeof document !== 'undefined') {
     }
     if (m.id !== run) return
     if (m.points) return place(m.points)
-    const how = `${fast ? 'WebAssembly SIMD' : 'plain JavaScript'}, in your browser`, words = shown.filter(p => p.length).length
-    status.textContent = `${words} word${words === 1 ? '' : 's'} in ${(m.ms / 1000).toFixed(2)} s · ${hand.length} hands · ${how}` +
-      (dropped ? ' · it knows only Persian letters, digits and a few signs, so the rest was left out' : '')
+    const words = shown.filter(p => p.length).length, ms = m.ms, left = dropped, engine = fast ? 'WebAssembly SIMD' : 'JavaScript'
+    say(() => fa()
+      ? `${n(words)} واژه در ${n(ms / 1000, 2)} ثانیه · ${n(hand.length)} خط · ${engine}، در مرورگر شما` +
+        (left ? ' · تنها حرف‌ها و رقم‌های فارسی و چند نشانه را می‌شناسد، پس باقی کنار گذاشته شد' : '')
+      : `${words} word${words === 1 ? '' : 's'} in ${(ms / 1000).toFixed(2)} s · ${hand.length} hands · ${fast ? 'WebAssembly SIMD' : 'plain JavaScript'}, in your browser` +
+        (left ? ' · it knows only Persian letters, digits and a few signs, so the rest was left out' : ''))
   }
-  worker.onerror = e => status.textContent = `could not start the model: ${e.message || 'this browser cannot run it'}`
+  worker.onerror = e => say(() => fa() ? 'مدل آغاز نشد: ' + (e.message || 'این مرورگر نمی‌تواند آن را اجرا کند') : `could not start the model: ${e.message || 'this browser cannot run it'}`)
+  document.addEventListener('ro-lang', () => { status.textContent = said(); pause(paused); $('kg-eta').textContent = fa() ? 'بارگیری مدل (۵ مگابایت)' : 'Downloading the model (5 MB)' })
 
   text.value = START
   text.addEventListener('input', () => {
@@ -809,6 +819,7 @@ if (typeof document !== 'undefined') {
     timer = setTimeout(() => Math.abs(fits() - width) > 0.3 && make(), 300)
   })
   requestAnimationFrame(frame)
+  if (fa()) $('kg-pause').textContent = 'مکث'
   wait(true)
   asked = performance.now()
   worker.postMessage({model: 'hand', file: FILE, id: 'hand'})
