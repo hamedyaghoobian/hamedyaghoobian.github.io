@@ -200,6 +200,9 @@ function add(x, y) {
 }
 
 const HAND = 'باران دریا سلام'   // "rain sea hello": what each hand writes first, to find its style (see Pen.hand)
+// for each writer, in the order of the weights' writer list, which of its first twelve seeds gives the hand that a
+// Persian handwriting reader reads best (ptrain/hand_seeds.mjs and tune_hands.py in the KharchangGPT repo, on words outside the benchmark)
+const HAND_SEED = '733a84a5a9b34579835a859b1266515443b949b51305b26321a296641a531906942852224908804a2981100573445657b4642174383000411132557b781774a0b01077547bb490724ba4064b08237317456b1b86475080a170249ba0aa29871936aa8934b52a245'
 
 export function mulberry(seed) {
   let a = seed >>> 0
@@ -442,8 +445,9 @@ export class Pen {
     if (!this.hands.has(writer)) {
       let h = 0x811c9dc5, got = null
       for (const c of writer) h = Math.imul(h ^ c.codePointAt(0), 16777619)
-      for (let k = 0; k < 8 && !got; k++) {
-        const tokens = this.tokens(HAND, writer, [], 0.8, null, mulberry(h + k))
+      const best = parseInt(HAND_SEED[this.writers.indexOf(writer) - 1] || '0', 16)
+      for (let j = 0; j < 12 && !got; j++) {
+        const tokens = this.tokens(HAND, writer, [], 0.8, null, mulberry(h + (best + j) % 12))
         if (tokens.length === 3 && tokens.every(t => t.length)) got = {text: HAND, tokens}
       }
       this.hands.set(writer, got)
