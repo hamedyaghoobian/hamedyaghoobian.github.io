@@ -124,10 +124,16 @@ PenGPT trains on up to four words by one writer at a time, so at writing time a 
 <figcaption data-t="c-alone"><bdi lang="fa">فردا به خانه برمی‌گردم</bdi>, "tomorrow I'm going home", with no writer (top), then after three words by each of three writers it never saw. The third turns <bdi lang="fa">خانه</bdi>, home, into <bdi lang="fa">خاله</bdi>, aunt, and loses the last word's ending.</figcaption>
 </figure>
 
+## Taught by a reader
+{: data-t="h-taught"}
+
+The model in the demo went one step further, after [Inkling's post-training for handwritten maths](https://pythonomar22.github.io/blog/post-training-inkling-2-mini-to-write-math-by-hand.html). It wrote each of a few thousand words several times; a second reader, trained apart from the one that scores the model and on words of its own, picked a writing it could read and one it could not; and over three rounds the model was taught to prefer the first, while still training on real ink. On the held-out words, which neither the training nor the second reader used, the scoring reader now reads its most likely writing exactly 37 times in a hundred, against 32 before, and as the demo writes, 38 against 29. The price is small: it finds new writers' real ink a little less likely (0.842 against 0.828 after three of their words), as it now writes more plainly than most people do. The figures above are from the model before this step.
+{: data-t="p-taught"}
+
 ## What it can't do
 {: data-t="h-cant"}
 
-It writes single words well and sentences only word by word; it has no sense of a line or a page. The reader reads about three in ten of its words exactly, against a little over four in ten for real ink. It writes the everyday hand of POH-Db's writers, close to naskh, not the calligrapher's nasta'liq, for which [Dastkhat]({{ '/commons/' | relative_url }}#dastkhat) is the engine. And its signs for sums are cleaner and more alike than anyone's real ones.
+It writes single words well and sentences only word by word; it has no sense of a line or a page. The reader reads a little under four in ten of its words exactly, against a little over four in ten for real ink. It writes the everyday hand of POH-Db's writers, close to naskh, not the calligrapher's nasta'liq, for which [Dastkhat]({{ '/commons/' | relative_url }}#dastkhat) is the engine. And its signs for sums are cleaner and more alike than anyone's real ones.
 {: data-t="p-cant"}
 
 ## Where it stands

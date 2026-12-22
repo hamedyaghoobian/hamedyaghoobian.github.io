@@ -202,7 +202,7 @@ function add(x, y) {
 const HAND = 'باران دریا سلام'   // "rain sea hello": what each hand writes first, to find its style (see Pen.hand)
 // for each writer, in the order of the weights' writer list, which of its first twelve seeds gives the hand that a
 // Persian handwriting reader reads best (ptrain/hand_seeds.mjs and tune_hands.py in the KharchangGPT repo, on words outside the benchmark)
-const HAND_SEED = '733a84a5a9b34579835a859b1266515443b949b51305b26321a296641a531906942852224908804a2981100573445657b4642174383000411132557b781774a0b01077547bb490724ba4064b08237317456b1b86475080a170249ba0aa29871936aa8934b52a245'
+const HAND_SEED = '5b7120b68810810478724475a1496a2b330381357555b68963a70711a111aa8021007915b205415068169075008a137b98236110300b306b8b27a37b29447565663a607a5578962437437730999451b24790068709480216a8a26156095785b7695ab8851765333'
 
 export function mulberry(seed) {
   let a = seed >>> 0
